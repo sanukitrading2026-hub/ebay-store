@@ -126,7 +126,8 @@
   function fillFdbk(f) {
     var n = d.getElementById("bst-nums"), a = d.getElementById("bst-asof"), r = d.getElementById("bst-revs");
     if (!n || !r) return;
-    n.innerHTML = "<span><b>" + tx(f.positivePercent) + "</b>" + bi("positive feedback (12 months)", "ポジティブ評価（過去12か月）") + "</span>" +
+    n.innerHTML = (f.feedbackScore ? "<span><b>" + tx(f.feedbackScore) + "</b>" + bi("eBay feedback score", "eBayの評価") + "</span>" : "") +
+      "<span><b>" + tx(f.positivePercent) + "</b>" + bi("positive feedback (12 months)", "ポジティブ評価（過去12か月）") + "</span>" +
       "<span><b>" + tx(f.positive12m) + "</b>" + bi("positive ratings in 12 months", "件の良い評価（過去12か月）") + "</span>" +
       (f.topRated ? "<span><b>Top Rated</b>" + bi("Seller on eBay", "eBayの最高評価出品者") + "</span>" : "");
     var dt = String(f.asOf || ""), m = dt.match(/(\d{4})-(\d{2})-(\d{2})/);
