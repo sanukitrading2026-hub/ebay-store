@@ -1,13 +1,13 @@
 {
   "_note": "ホームページの「買った方の声」。eBay の評価ページ（出品者として受け取った評価）から本物だけを写す。名前は伏せ字（最初と最後の1字）。自動の「評価の更新」が新しくする。",
-  "asOf": "2026-12-07",
-  "feedbackScore": 106,
+  "asOf": "2026-12-08",
+  "feedbackScore": 109,
   "positivePercent": "100%",
-  "positive12m": 130,
+  "positive12m": 133,
   "topRated": true,
   "reviews": [
+    {"text": "Fantastic seller! Great communication and constant updates. Packaged arrived in good time and packaged safe and securely! 10/10 seller!", "who": "c***9", "item": "King of Artist Luffy Elbaf Figure"},
     {"text": "Secure packaging, item arrived in condition described.", "who": "c***b", "item": "Mew ex FUR 135/103 M6a"},
-    {"text": "Bought these for a good friend of mine, and he was beyond happy with them! Great communication, fast shipping from Japan, secure packaging, and everything arrived exactly as described. Products were sealed and in excellent condition.", "who": "n***t", "item": "MEGA Start Deck 100 Battle Collection x5"},
-    {"text": "Instant communication was easy to make a deal with me and when I received my package it was very secured with many wrappings and bubble wrap I will continue to shop here I pulled the chase SAR", "who": "a***e", "item": "Storm Emeralda Booster Box x2"}
+    {"text": "Bought these for a good friend of mine, and he was beyond happy with them! Great communication, fast shipping from Japan, secure packaging, and everything arrived exactly as described. Products were sealed and in excellent condition.", "who": "n***t", "item": "MEGA Start Deck 100 Battle Collection x5"}
   ]
 }
