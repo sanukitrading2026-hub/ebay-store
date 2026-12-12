@@ -1,10 +1,10 @@
 {
   "_note": "ホームページの「買った方の声」。eBay の評価ページ（出品者として受け取った評価）から本物だけを写す。名前は伏せ字（最初と最後の1字）。自動の「評価の更新」が新しくする。",
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
   "feedbackScore": 111,
   "positivePercent": "100%",
   "positive12m": 135,
-  "topRated": true,
+  "topRated": false,
   "reviews": [
     {"text": "Good seller. Professional and dedicated packaging. The items arrived in excellent, safe condition.", "who": "n***7", "item": "30th Celebration Premium Deck Set Espeon Umbreon ex"},
     {"text": "Fantastic seller! Great communication and constant updates. Packaged arrived in good time and packaged safe and securely! 10/10 seller!", "who": "c***9", "item": "King of Artist Luffy Elbaf Figure"},
