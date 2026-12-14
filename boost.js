@@ -118,7 +118,7 @@
     fillFdbk(FB0);
     fetch("feedback.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.reviews && j.reviews.length) fillFdbk(j); }).catch(function () {});
   }
-  var FB0 = { asOf: "2026-11-23", positivePercent: "100%", positive12m: 122, topRated: true, reviews: [
+  var FB0 = { asOf: "2026-11-23", positivePercent: "100%", positive12m: 122, topRated: false, reviews: [
     { text: "Great communication and service. Cards came pristinely wrapped and shipped faster than expected.", who: "s***1", item: "Mega Rayquaza ex SAR" },
     { text: "An excellent seller! So pleased with the packaging and shipping! Thanks!", who: "y***4", item: "Pokemon 30th Promo Card Pack" },
     { text: "Fantastic seller. Fast delivery and continued communication. Packaged well, as described.", who: "n***2", item: "Godzilla Minus One figure" }] };
