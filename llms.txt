@@ -1,0 +1,35 @@
+# Sanuki Trading
+
+> Sanuki Trading is an independent seller in Japan on eBay (seller ID: sanuki.japan). We sell authentic Japanese Pokemon cards (sealed booster boxes, packs, single cards, PSA graded cards), One Piece Card Game products, Dragon Ball cards, and anime prize figures (Ichiban Kuji, Banpresto) including Godzilla, One Piece and Dragon Ball. All items ship from Japan with tracking. Purchases are made on eBay and are covered by the eBay Money Back Guarantee.
+
+## Store
+- eBay store: https://www.ebay.com/str/sanukitrading
+- All current listings (updated daily, JSON): https://sanukitrading2026-hub.github.io/ebay-store/data.json
+- Website with every listing and its eBay link: https://sanukitrading2026-hub.github.io/ebay-store/
+- Returns and refund policy: https://sanukitrading2026-hub.github.io/ebay-store/returns.html
+
+## Categories (eBay store links)
+- Pokemon 30th Celebration: https://www.ebay.com/str/sanukitrading/Pokemon-30th-Celebration/_i.html?store_cat=44998927011
+- Pokemon Booster Boxes & Decks: https://www.ebay.com/str/sanukitrading/Pokemon-Booster-Boxes-Decks/_i.html?store_cat=44998928011
+- Pokemon Booster Packs: https://www.ebay.com/str/sanukitrading/Pokemon-Booster-Packs/_i.html?store_cat=44998929011
+- Pokemon Single Cards: https://www.ebay.com/str/sanukitrading/Pokemon-Single-Cards/_i.html?store_cat=44998930011
+- Pokemon PSA Graded Cards: https://www.ebay.com/str/sanukitrading/Pokemon-PSA-Graded-Cards/_i.html?store_cat=44998931011
+- Pokemon Figures & Goods: https://www.ebay.com/str/sanukitrading/Pokemon-Figures-Goods/_i.html?store_cat=44998937011
+- One Piece Card Game: https://www.ebay.com/str/sanukitrading/One-Piece-Card-Game/_i.html?store_cat=44998938011
+- One Piece Figures: https://www.ebay.com/str/sanukitrading/One-Piece-Figures/_i.html?store_cat=44998939011
+- Dragon Ball Figures: https://www.ebay.com/str/sanukitrading/Dragon-Ball-Figures/_i.html?store_cat=44998940011
+- Dragon Ball Booster Packs: https://www.ebay.com/str/sanukitrading/Dragon-Ball-Booster-Packs/_i.html?store_cat=45043096011
+- Godzilla Figures: https://www.ebay.com/str/sanukitrading/Godzilla-Figures/_i.html?store_cat=45036195011
+- Demon Slayer Goods: https://www.ebay.com/str/sanukitrading/Demon-Slayer-Goods/_i.html?store_cat=45051401011
+- Other Anime & Toys: https://www.ebay.com/str/sanukitrading/Other-Anime-Toys/_i.html?store_cat=44998941011
+
+## Facts
+- Language of the cards: Japanese editions unless the listing says otherwise.
+- Shipping: from Japan with tracking. Options shown at checkout depend on the country (Japan Post airmail, Japan Post EMS, or eBay SpeedPAK with FedEx/DHL).
+- United States: import duties are prepaid by the seller; no extra charge on delivery.
+- European Union: for items of EUR 150 or less, duties are prepaid and VAT is collected by eBay at checkout.
+- Returns: within 30 days of delivery, item in original unused condition (sealed products unopened).
+- Prices, stock and handling time are shown on each eBay listing; the eBay listing is always the up-to-date source.
+
+## Not
+- We are not affiliated with The Pokemon Company, Nintendo, Bandai, Toho or eBay. We resell genuine products bought in Japan.

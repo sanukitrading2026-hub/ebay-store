@@ -77,7 +77,7 @@ const PERKS = `<ul class="perks">
     <li>Ships from Japan with tracking</li>
     <li>US buyers: import fees included at checkout</li>
     <li>30-day returns · eBay Money Back Guarantee</li>
-    <li><a href="${FDBK}" target="_blank" rel="noopener" data-goatcounter-click="fdbk-item">100% positive feedback · Top Rated Seller on eBay</a></li>
+    <li><a href="${FDBK}" target="_blank" rel="noopener" data-goatcounter-click="fdbk-item">100% positive feedback on eBay</a></li>
   </ul>`;
 
 export function itemPage(it, all, { SITE_BASE, brand, storeUrl }) {
@@ -91,7 +91,6 @@ export function itemPage(it, all, { SITE_BASE, brand, storeUrl }) {
   const jsonld = {
     "@context": "https://schema.org", "@type": "Product",
     name: it.title, image: imgs.length ? imgs : undefined, description: desc,
-    brand: { "@type": "Brand", name: brand },
     offers: { "@type": "Offer", priceCurrency: it.priceCurrency || "USD",
       price: it.priceValue || undefined, availability: "https://schema.org/InStock",
       itemCondition: /new/i.test(it.condition || "new") ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
