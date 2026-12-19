@@ -1,13 +1,13 @@
 {
   "_note": "ホームページの「買った方の声」。eBay の評価ページ（出品者として受け取った評価）から本物だけを写す。名前は伏せ字（最初と最後の1字）。自動の「評価の更新」が新しくする。",
-  "asOf": "2026-12-16",
-  "feedbackScore": 115,
+  "asOf": "2026-12-19",
+  "feedbackScore": 116,
   "positivePercent": "100%",
   "positive12m": 135,
   "topRated": false,
   "reviews": [
+    {"text": "Amazing service and very responsive", "who": "a***8", "item": "Sylveon ex SAR 130/103 M6a 30th Celebration"},
     {"text": "Extremely good communication. Postage was very quick. They even sent it via EMS as I needed it by a specific date.", "who": "p***e", "item": "Eevee & Snorlax GX Tag Bolt PSA 10"},
-    {"text": "Thank you! Came very fast despite being overseas ! :)", "who": "k***6", "item": "Marill AR 073/071 sv2P Snow Hazard"},
-    {"text": "Good seller. Professional and dedicated packaging. The items arrived in excellent, safe condition.", "who": "n***7", "item": "30th Celebration Premium Deck Set Espeon Umbreon ex"}
+    {"text": "Thank you! Came very fast despite being overseas ! :)", "who": "k***6", "item": "Marill AR 073/071 sv2P Snow Hazard"}
   ]
 }
