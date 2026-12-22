@@ -33,6 +33,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
 .btnRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.btnRow button{margin-top:0}.saveStatus{background:#eef7f5;border:1px solid #b9ddd6;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}.saveStatus.warn{background:#fff4d6;border-color:#ecd28a}.stepsBox{background:#fff8ee;border:1px solid var(--line);border-radius:14px;padding:14px 18px}.stepsBox li{margin:6px 0}.roleBox{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:12px;padding:12px 14px;margin-top:10px}button.danger{background:#fff;color:#9b2226;border:2px solid #d98c8c}input[type=file]{background:#fff}.photoPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photoPreview figure{margin:0;max-width:180px}.photoPreview img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.photoPreview figcaption{font-size:.78rem;color:var(--sub);word-break:break-all}.warnTag{display:inline-block;background:#fdecec;color:#9b2226;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.okTag{display:inline-block;background:#e6f4ea;color:#137333;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
+.dashGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dashNum{background:#fff8ee;border:1px solid var(--line);border-radius:12px;padding:12px}.dashNum .n{font-size:1.5rem;font-weight:800;color:var(--accent2)}.dashNum .l{font-size:.85rem;color:var(--sub)}.progress{height:14px;background:#eee5d5;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:var(--accent2);width:0;transition:width .3s}.honest{background:#fff4d6;border:1px solid #ecd28a;border-radius:12px;padding:12px 14px;margin:12px 0}
 </style>
 </head>
 <body>
@@ -50,7 +51,8 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>店ごとの決まりを育てられます。要求事項や店のやり方を追加して、テストしてから使います</li>
 <li>回収予約数と見込み売上を、毎月数字で出します</li>
 <li>現場対応トレーニングと、使い方マニュアルが付きます</li>
-<li>対応する声も選べます。規定の声か、本人の同意がある店の人の声です。文も声も、短く自然でAI感のない形にします</li>
+<li>対応する声も選べます。無料体験のサンプルは端末の読み上げで機械的に聞こえます。有料版は店の人の実際の声か自然な声を使う形で、無料体験の声とは分けます</li>
+<li>設定が終わったらダッシュボードで、今日の予約・回収できた予約・店の確認が要る希望受付・今月の数字を一画面で見られます</li>
 <li>メニュー表の写真から商品・価格・説明を取り込む方式と、自分で記入する方式の両方があります。100%正確な物だけ承認候補にし、少しでも曖昧な物は要確認にして自動で入れません</li>
 <li>設定は保存でき、ページを閉じて開き直しても残ります。無料版はこの端末の中、有料版は店のアカウントに保存して複数端末で使える形です</li>
 <li>ログイン、権限、プライバシー、セキュリティまで含め、店が管理画面で自分で管理できる形にします</li>
@@ -75,7 +77,12 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li><a href="#voice">声</a>を選ぶ（規定の声か、本人の同意がある店の人の声）</li>
 <li><a href="#guestCard">客側の体験でテスト</a>し、判定が店の決まりと合うか確かめる</li>
 <li>下の「今すぐ保存」を押し、保存できた表示を見る</li>
+<li><a href="#dashboard">ダッシュボード</a>を開き、今日の予約と今月の数字の見え方を確かめる</li>
 </ol></div>
+<h3>設定の進み具合</h3>
+<div class="progress" aria-label="設定の進み具合"><div id="setupBar"></div></div>
+<p id="setupProgressText" class="small">進み具合を確認しています。</p>
+<button type="button" id="finishSetupBtn">設定を終えてダッシュボードを見る</button>
 <h3>この無料体験での保存（実際に試せます）</h3>
 <p>設定を変えると、このブラウザの中へ自動保存します。ページを閉じて開き直しても、店の名前、営業時間、席、価格表、店の決まり、声の設定、取り込み候補、スタッフ表示名が戻ります。入力は送信されません。ただし、ブラウザの保存データを消す、別のブラウザや端末で開く、端末が壊れる場合は戻らないため、下の「設定の控えを書き出す」で控えを残してください。</p>
 <p class="small">保存しない物：パスワード、メニュー写真そのもの、声の録音、客側体験の希望内容、確定済み予約の体験データ。写真と声は、この体験では保存も送信もしません。</p>
@@ -214,7 +221,12 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <div class="card" id="voice">
 <h2>対応する声の設定（体験）</h2>
 <p>声は2つから選べます。ツールに入っている規定の声か、店の人の実際の声です。実際の声は、本人が短い文を少し話すだけで、その声で対応マニュアルの文面を読み上げる形にします。</p>
-<p class="small">この体験ページでは録音しません。声の保存も送信もありません。規定の声のサンプルだけ、この端末の読み上げ機能で実際に聞けます。</p>
+<div class="honest"><strong>正直に書きます。</strong>この無料体験の声サンプルは、この端末の読み上げ機能を使います。機械的で、AI感のある声に聞こえます。これは有料版の声ではありません。有料版は、店の人の実際の声か、自然に話す声を使う形にします。無料体験では録音・保存・送信をしません。</div>
+<h3>声の選び方</h3>
+<table><tr><th>選び方</th><th>向いている店</th><th>やること</th></tr>
+<tr><td>店の人の実際の声（有料版）</td><td>いつもの店の人の声で受けたい店</td><td>本人が同意し、短い文を少し話すだけ。その声で対応文を読み上げ、店が聞いて確認してから使います</td></tr>
+<tr><td>自然な規定の声（有料版）</td><td>録音したくない店、担当が交代する店</td><td>声の種類と速さ・間を選んで聞き比べ、店の言葉遣いに合う物を選びます</td></tr>
+<tr><td>無料体験のサンプル</td><td>文の短さと間の感じだけ確かめたい店</td><td>端末の読み上げで聞きます。声そのものは機械的です</td></tr></table>
 <div class="grid">
 <div><label>声の種類</label><select id="voiceType">
 <option value="politeFemale">規定の声：丁寧な女性</option>
@@ -233,7 +245,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <label class="check" style="margin-top:10px"><input type="checkbox" id="voiceShopPhrase" checked> 店の言い方を文の始めに入れる</label>
 <label class="check"><input type="checkbox" id="voiceShort" checked> 文を短くして、結論を先に言う</label>
 <label class="check"><input type="checkbox" id="voicePause" checked> 句読点で間を取る</label>
-<div style="margin-top:12px"><label>読み上げサンプルの文（変えられます）</label><input type="text" id="voiceSample" value="ありがとうございます。今夜7時、2名様で確定しました。確認番号はR0001です。"></div>
+<div style="margin-top:12px"><label>読み上げサンプルの文（変えられます）</label><input type="text" id="voiceSample" value="はい、ありがとうございます。今夜7時、2名様ですね。お席、取れました。"></div>
 <button id="voicePlayBtn">規定の声のサンプルを聞く</button>
 <button class="sub" id="voiceStopBtn">読み上げを止める</button>
 <div class="result wait" id="voiceResult"></div>
@@ -246,10 +258,12 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </ol>
 <p><strong>読み上げ文の例</strong></p>
 <ol>
-<li>「ありがとうございます。ご予約を承ります。希望の日時と人数を教えてください。」</li>
-<li>「申し訳ありません。その時間は満席です。代わりに7時なら取れます。」</li>
-<li>「希望を受け付けました。店で確認して連絡します。まだ確定ではありません。」</li>
+<li>「はい、ありがとうございます。ご予約ですね。いつ、何名様ですか。」</li>
+<li>「すみません、その時間はもういっぱいで。7時なら空いてますが、いかがですか。」</li>
+<li>「承りました。まだ確定ではないので、店で確認してご連絡しますね。」</li>
+<li>「お待たせしました。今夜7時、2名様でお席を取っておきます。」</li>
 </ol>
+<p class="small">同じ言い回しを繰り返さず、確定・取れない・希望受付で言い方を変えます。文は短く、結論を先に言います。</p>
 <label class="check"><input type="checkbox" id="voiceConsent"> 体験の確認：声を使うのは本人で、本人の同意がある場合だけにします（この体験では録音・保存・送信はしません）</label>
 <h3>客の性格・店の言葉遣いと声の組み合わせ</h3>
 <table>
@@ -372,6 +386,32 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <p class="small">計算式：回収予約見込み＝出られない時間×営業日数×1時間あたり問い合わせ×予約につながる割合。見込み売上＝回収予約見込み×平均客単価×平均人数。これは仮定の計算で、売上を保証するものではありません。</p>
 </div>
 
+<div class="card" id="dashboard">
+<h2>ダッシュボード（設定が終わった後に見る画面・体験）</h2>
+<p>設定が全部終わったら、店はこの画面を見ます。今日の予約、回収できた予約、店の確認が要るもの、今月の数字が一画面で分かります。</p>
+<p class="small">下の数字と予約は見え方の例です。見込み売上は仮定の計算で、売上を保証するものではありません。客側の体験で予約を確定すると、今日の予約に体験分が増えます。</p>
+<div class="dashGrid">
+<div class="dashNum"><div class="n" id="dashToday">3件</div><div class="l">今日の予約（例）</div></div>
+<div class="dashNum"><div class="n">3件</div><div class="l">回収できた予約（今月・例）</div></div>
+<div class="dashNum"><div class="n">21,000円</div><div class="l">見込み売上（今月・仮定の計算）</div></div>
+<div class="dashNum"><div class="n">2件</div><div class="l">希望受付で店の確認が要るもの（例）</div></div>
+<div class="dashNum"><div class="n">1件</div><div class="l">未回答の質問（例）</div></div>
+<div class="dashNum"><div class="n" id="dashSetup">設定中</div><div class="l">設定の状態</div></div>
+</div>
+<h3>今日の予約</h3>
+<ul id="dashBookings"><li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li></ul>
+<h3>店の確認が要るもの</h3>
+<ul><li>希望受付：明日19時・6名様。個室の人数条件を超えるため、店で確認してください（例）</li><li>希望受付：アレルギーの相談。判断せず店へつないでいます（例）</li><li>未回答の質問：「貸切はできますか」。答えを店が承認して追加できます（例）</li></ul>
+<h3>今月の数字（例）</h3>
+<table><tr><th>項目</th><th>数字</th></tr>
+<tr><td>回収できた予約</td><td>3件</td></tr>
+<tr><td>見込み売上</td><td>21,000円（回収予約×平均客単価×平均人数の仮定。保証ではありません）</td></tr>
+<tr><td>希望受付</td><td>5件（うち店の確認待ち2件）</td></tr>
+<tr><td>未回答の質問</td><td>1件</td></tr></table>
+<p id="dashShop" class="small"></p>
+<div class="btnRow"><a href="#accountSave"><button type="button" class="sub">設定に戻る</button></a><a href="#manual"><button type="button" class="sub">ダッシュボードの見方（マニュアル）</button></a></div>
+</div>
+
 <div class="card" id="manual">
 <h2>使い方マニュアル（全部ここにあります）</h2>
 <p>無料でも有料でも、このマニュアルで全部使えるようにします。専門用語は一言で説明し、次にやることを1つずつ書きます。</p>
@@ -383,6 +423,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li><a href="#m-photo">メニュー写真・自分で記入の取り込み方法</a></li>
 <li><a href="#m-voice">対応する声の設定方法</a></li>
 <li><a href="#m-guest">客側の使い方</a></li>
+<li><a href="#m-dashboard">ダッシュボードの見方</a></li>
 <li><a href="#m-daily">毎日の確認方法</a></li>
 <li><a href="#m-trouble">困ったとき</a></li>
 <li><a href="#m-line">できること／できないこと</a></li>
@@ -493,7 +534,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 
 
 <h3 id="m-voice">対応する声の設定方法</h3>
-<p>声は、規定の声と、店の人の実際の声から選べます。文も声もAI感を出さない形にします。ただしAI音声であることは聞かれたら隠さず、本人になりすます形にはしません。</p>
+<p>声は、規定の声と、店の人の実際の声から選べます。無料体験のサンプルは端末の読み上げで機械的に聞こえます。有料版は店の人の実際の声か自然な声を使う形で、無料体験の声とは分けます。文は短く自然な店の言葉にします。ただしAI音声であることは聞かれたら隠さず、本人になりすます形にはしません。</p>
 <h4>規定の声にする手順</h4>
 <ol>
 <li>声の種類を選びます。丁寧な女性、落ち着いた男性、明るい声、短く話す声の4つです。</li>
@@ -587,6 +628,17 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>結果は3つです。「取れます（確定）」は予約完了です。「取れません」は理由と代替時間が出ます。「希望受付」はまだ確定ではなく、店が確認します。</li>
 <li>確認番号は、確定した予約の目印です。当日はこの番号を伝えます。</li>
 </ol>
+
+<h3 id="m-dashboard">ダッシュボードの見方</h3>
+<p>ダッシュボードとは、設定が終わった後に店が毎日見る管理画面のことです。開くと、今日の予約、回収できた予約数、見込み売上、希望受付で店の確認が要るもの、未回答の質問、設定の状態、今月の数字が一画面で見えます。</p>
+<ol>
+<li>朝に開き、今日の予約と、店の確認が要る希望受付を見ます。</li>
+<li>希望受付は、取れるか店で決めて客へ連絡します。確定するまでは約束しません。</li>
+<li>未回答の質問は、答えを店が承認して追加すると、次から答えられるようになります。</li>
+<li>月末に、今月の回収予約数と見込み売上を見ます。見込み売上は仮定の計算で、保証ではありません。</li>
+<li>設定を直したい時は、ダッシュボードから設定へ戻り、直してテストしてから使います。</li>
+</ol>
+<p>新規の店は、設定の案内を順番に終え、保存を確認してからダッシュボードへ進みます。設定の進み具合は、はじめの欄の帯と文字で分かります。</p>
 
 <h3 id="m-daily">毎日の確認方法</h3>
 <ol>
@@ -935,8 +987,8 @@ document.getElementById("voicePlayBtn").addEventListener("click",function(){
   window.speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(spoken);
   u.lang=lang;
-  var rate=pace==="slow"?0.85:pace==="fast"?1.12:0.98;
-  var pitch=type==="politeFemale"?1.15:type==="calmMale"?0.8:type==="bright"?1.25:type==="shortVoice"?1.0:1.0;
+  var rate=pace==="slow"?0.88:pace==="fast"?1.08:0.96;
+  var pitch=type==="politeFemale"?1.05:type==="calmMale"?0.92:type==="bright"?1.08:type==="shortVoice"?1.0:1.0;
   if(persona==="hurry"||tone==="short")rate=Math.min(rate+0.12,1.3);
   if(persona==="anxious")rate=Math.max(rate-0.12,0.7);
   if(persona==="foreign"){var gl=val("guestLang");var bcpMap={"ja": "ja-JP", "en": "en-US", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "ko": "ko-KR", "th": "th-TH", "vi": "vi-VN", "id": "id-ID", "es": "es-ES", "fr": "fr-FR", "de": "de-DE", "pt": "pt-PT"};if(bcpMap[gl]){u.lang=bcpMap[gl];if(VOICE_SAMPLES[u.lang]&&(text.indexOf("ありがとう")>=0||text.indexOf("確定")>=0))spoken=VOICE_SAMPLES[u.lang];u.text=spoken;}}
@@ -949,9 +1001,17 @@ document.getElementById("voicePlayBtn").addEventListener("click",function(){
   if(type==="calmMale")picked=voices.filter(function(v){return male.test(v.name);})[0];
   if(!picked)picked=voices[0];
   if(picked)u.voice=picked;
-  window.speechSynthesis.speak(u);
+  var sentences=chk("voicePause")?u.text.split(/(?<=。|！|？)/).map(function(x){return x.trim();}).filter(Boolean):[u.text];
+  var pauseMs=pace==="slow"?650:pace==="fast"?180:380;
+  (function speakNext(i){
+    if(i>=sentences.length)return;
+    var part=new SpeechSynthesisUtterance(sentences[i]);
+    part.lang=u.lang;part.rate=u.rate;part.pitch=u.pitch;if(u.voice)part.voice=u.voice;
+    part.onend=function(){setTimeout(function(){speakNext(i+1);},pauseMs);};
+    window.speechSynthesis.speak(part);
+  })(0);
   var label=type==="own"?"店の人の声の設定確認用に、規定の声でサンプルを読み上げています。この体験では録音・保存・送信はしていません。":"規定の声のサンプルを読み上げています。";
-  el.innerHTML="<p>"+label+"</p><p><strong>読み上げ文：</strong>"+u.text+"</p><p class='small'>速さ "+rate.toFixed(2)+"、相手 "+persona+"、言葉遣い "+tone+" に合わせて調整しました。端末にある声で読み上げるため、声の種類は端末により変わります。</p>";
+  el.innerHTML="<p>"+label+"</p><p><strong>読み上げ文：</strong>"+u.text+"</p><p class='small'>速さ "+rate.toFixed(2)+"、相手 "+persona+"、言葉遣い "+tone+" に合わせて調整しました。これは端末の読み上げで機械的に聞こえます。有料版の自然な声・店の人の声とは違います。</p>";
 });
 
 var importCandidates=[
@@ -1247,6 +1307,34 @@ document.getElementById("addStaffBtn").addEventListener("click",function(){
 renderStaff();renderRolePreview();loadSavedSettings();
 
 }
+
+function updateDashboard(){
+  var done=val("setupComplete")==="yes";
+  var checks=[!!val("shopName").trim(),true,true,true,done];
+  var pct=Math.round(checks.filter(Boolean).length/checks.length*100);
+  var bar=document.getElementById("setupBar");if(bar)bar.style.width=pct+"%";
+  var t=document.getElementById("setupProgressText");
+  if(t)t.textContent=done?"設定は完了しています。ダッシュボードで今日の予約と今月の数字を見られます。":"設定の進み具合は約"+pct+"%です。順番に設定し、テストが終わったら「設定を終えてダッシュボードを見る」を押してください。";
+  var ds=document.getElementById("dashSetup");if(ds)ds.textContent=done?"設定完了":"設定中";
+  var shop=document.getElementById("dashShop");
+  if(shop)shop.textContent="店の名前："+(val("shopName").trim()||"未入力")+"／声の設定："+document.getElementById("voiceType").selectedOptions[0].textContent+"（無料体験のサンプルは端末読み上げです）";
+  var list=document.getElementById("dashBookings");
+  if(list&&typeof bookings!=="undefined"){
+    var extra=bookings.map(function(b){return "<li>"+b.date+"　"+b.slot+"　"+b.party+"名様　確認番号"+b.code+"（体験で確定）</li>";}).join("");
+    list.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li>"+extra;
+    var today=document.getElementById("dashToday");if(today)today.textContent=(3+bookings.length)+"件";
+  }
+}
+var finishBtn=document.getElementById("finishSetupBtn");
+if(finishBtn)finishBtn.addEventListener("click",function(){
+  document.getElementById("setupComplete").value="yes";
+  document.getElementById("setupComplete").dispatchEvent(new Event("change",{bubbles:true}));
+  updateDashboard();
+  document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
+});
+document.addEventListener("input",updateDashboard);
+document.addEventListener("change",updateDashboard);
+updateDashboard();
 </script>
 </body>
 </html>
