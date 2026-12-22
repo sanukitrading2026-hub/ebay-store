@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取りこぼし回収AI 無料テスト</title>
+<meta name="description" content="閉まっている時間・忙しい時間の予約希望を多言語で受け、店ごとの設定で取れる・取れないを正確に判定する無料テスト。">
+<style>
+:root{--ink:#1d2733;--sub:#5a6a7a;--bg:#f6f3ec;--card:#fff;--accent:#0f766e;--accent2:#e8590c;--line:#e3ddd0;--ok:#e6f4ea;--ng:#fdecec;--wait:#fff4d6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;border-radius:20px;padding:28px 24px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:1.7rem;line-height:1.35}
+.hero p{margin:6px 0}
+.price{font-size:1.25rem;font-weight:800;color:#ffd8a8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:1.2rem;border-left:5px solid var(--accent);padding-left:10px}
+h3{margin:16px 0 8px;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--sub);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+.check{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink)}
+.check input{width:auto}
+button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+button.sub{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.result{border-radius:14px;padding:16px;margin-top:14px;display:none}
+.result.ok{background:var(--ok);border:1px solid #9fd3ae}
+.result.ng{background:var(--ng);border:1px solid #f3b3b3}
+.result.wait{background:var(--wait);border:1px solid #ecd28a}
+.big{font-size:1.3rem;font-weight:800}
+.small{font-size:.85rem;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
+.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>取りこぼし回収AI</h1>
+<p>店が閉まっている時間・忙しい時間に来た問い合わせと予約希望を、多言語で受けます。回収できた予約数と見込み売上を、毎月数字で出します。</p>
+<p class="price">月額4,980円＋回収予約1件300円（案）</p>
+<p>有料版は準備中です。このページでは申込・決済は受け付けていません。まず無料テストで、店ごとの設定で予約が正確に判定できるか試してください。</p>
+</div>
+
+<div class="card">
+<h2>1. 店ごとの設定（体験用）</h2>
+<p class="small">設定を変えると、下の予約判定がその場で変わります。入力は保存・送信されません。</p>
+<div class="grid">
+<div><label>開店時間</label><input type="time" id="open" value="17:00"></div>
+<div><label>閉店時間</label><input type="time" id="close" value="23:00"></div>
+<div><label>定休日</label><select id="closedDay"><option value="-1">なし</option><option value="0">日曜</option><option value="1">月曜</option><option value="2">火曜</option><option value="3" selected>水曜</option><option value="4">木曜</option><option value="5">金曜</option><option value="6">土曜</option></select></div>
+<div><label>席数（同じ時間枠の上限）</label><input type="number" id="seats" value="12" min="1" max="200"></div>
+<div><label>時間枠（分）</label><select id="slotMin"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></div>
+<div><label>1組の人数上限</label><input type="number" id="maxParty" value="6" min="1" max="50"></div>
+<div><label>受け付けるコース</label><select id="course"><option value="standard">通常コース</option><option value="premium">プレミアムコース</option><option value="none">コースなし（席のみ）</option></select></div>
+<div><label>予約を受け付けない時間（開始）</label><input type="time" id="blackStart" value="21:00"></div>
+<div><label>予約を受け付けない時間（終了）</label><input type="time" id="blackEnd" value="22:00"></div>
+<div><label>キャンセル条件（何時間前まで無料）</label><input type="number" id="cancelHours" value="24" min="0" max="168"></div>
+<div><label>店の言葉遣い</label><select id="tone"><option value="polite">丁寧</option><option value="friendly">親しみ</option><option value="short">短く</option></select></div>
+</div>
+<h3>対応言語</h3>
+<div class="grid">
+<label class="check"><input type="checkbox" id="langJa" checked> 日本語</label>
+<label class="check"><input type="checkbox" id="langEn" checked> English</label>
+<label class="check"><input type="checkbox" id="langZh"> 中文</label>
+<label class="check"><input type="checkbox" id="langKo"> 한국어</label>
+</div>
+<h3>店へつなぐ設定</h3>
+<label class="check"><input type="checkbox" id="allergyHandoff" checked> アレルギー等の相談は店へつなぐ（AIは判断しない）</label>
+</div>
+
+<div class="card">
+<h2>2. 客側の体験</h2>
+<div class="grid">
+<div><label>客のタイプ</label><select id="persona">
+<option value="hurry">急いでいる人</option>
+<option value="polite">丁寧だが譲らない人</option>
+<option value="anxious">不安で何度も確認する人</option>
+<option value="foreign">外国人客（English）</option>
+</select></div>
+<div><label>希望日</label><input type="date" id="date"></div>
+<div><label>希望時間</label><input type="time" id="time" value="19:00"></div>
+<div><label>人数</label><input type="number" id="party" value="2" min="1" max="50"></div>
+<div><label>希望コース</label><select id="wantCourse"><option value="standard">通常コース</option><option value="premium">プレミアムコース</option><option value="none">コースなし（席のみ）</option></select></div>
+</div>
+<label class="check" style="margin-top:10px"><input type="checkbox" id="allergy"> アレルギーの相談がある</label>
+<button id="judgeBtn">予約できるか判定する</button>
+<button class="sub" id="resetBtn">確定済み予約をリセット</button>
+<div class="result" id="result"></div>
+<h3>確定済み予約（この体験の中だけ）</h3>
+<div id="bookings" class="small">まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。</div>
+</div>
+
+<div class="card">
+<h2>3. 取りこぼし診断（無料）</h2>
+<div class="grid">
+<div><label>電話に出られない時間（1日・時間）</label><input type="number" id="missHours" value="3" min="0" max="24" step="0.5"></div>
+<div><label>営業日数（月）</label><input type="number" id="openDays" value="25" min="1" max="31"></div>
+<div><label>1時間あたりの問い合わせ見込み（件）</label><input type="number" id="perHour" value="1" min="0" max="20" step="0.1"></div>
+<div><label>予約につながる割合（%）</label><input type="number" id="convRate" value="40" min="0" max="100"></div>
+<div><label>平均客単価（円）</label><input type="number" id="avgSpend" value="4500" min="0" step="100"></div>
+<div><label>平均人数（人）</label><input type="number" id="avgParty" value="2.5" min="1" step="0.1"></div>
+</div>
+<button id="diagBtn">回収見込みを計算する</button>
+<div class="result wait" id="diagResult"></div>
+<p class="small">計算式：回収予約見込み＝出られない時間×営業日数×1時間あたり問い合わせ×予約につながる割合。見込み売上＝回収予約見込み×平均客単価×平均人数。これは仮定の計算で、売上を保証するものではありません。</p>
+</div>
+
+<div class="card">
+<h2>料金・解約・返金の考え方</h2>
+<table>
+<tr><th>料金案</th><td>月額4,980円＋回収予約1件300円。有料版は準備中で、申込・決済は受け付けていません。</td></tr>
+<tr><th>解約</th><td>画面で即完了。引き止め画面は作りません。</td></tr>
+<tr><th>返金</th><td>申込前に条件を大きく表示します。効果の保証はしません。</td></tr>
+<tr><th>個人情報</th><td>この体験の入力は保存・送信されません。有料版でも予約に必要な最小限だけにします。</td></tr>
+<tr><th>口コミ</th><td>口コミと引き換えの特典は付けません。</td></tr>
+</table>
+<dl class="faq">
+<dt>AIであることは隠しますか</dt>
+<dd>隠しません。聞かれたら自動応対であることを答えます。文は短く自然にしますが、騙す作りにはしません。</dd>
+<dt>取れない予約を約束しませんか</dt>
+<dd>しません。店の設定に合わない場合は理由を明記して断り、代替時間を提案します。確定できない物は「希望受付」と明記します。</dd>
+<dt>アレルギーの判断はしますか</dt>
+<dd>しません。店へつないで、店が確認します。</dd>
+<dt>店ごとに設定を変えられますか</dt>
+<dd>営業時間、定休日、席数、時間枠、人数上限、コース、受け付けない時間、キャンセル条件、対応言語、言葉遣いを店ごとに変えられます。このページで実際に試せます。</dd>
+</dl>
+</div>
+<p class="small">会社・店舗でのトライアル希望は、告知投稿への返信でお知らせください。個人情報は書かないでください。</p>
+</div>
+
+<script>
+"use strict";
+function toMin(t){var p=String(t).split(":");return Number(p[0])*60+Number(p[1]||0);}
+function toTime(m){var h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0");}
+function judge(s,g,bookings){
+  var reasons=[];
+  var day=new Date(g.date+"T00:00:00").getDay();
+  var t=toMin(g.time),open=toMin(s.open),close=toMin(s.close);
+  var slotStart=open+Math.floor((t-open)/s.slotMin)*s.slotMin;
+  if(s.closedDay>=0&&day===s.closedDay)return{status:"ng",reason:"定休日のため取れません",slot:slotStart};
+  if(t<open||t>=close)return{status:"ng",reason:"営業時間外のため取れません（営業 "+s.open+"〜"+s.close+"）",slot:slotStart};
+  if(s.blackStart&&s.blackEnd&&t>=toMin(s.blackStart)&&t<toMin(s.blackEnd))return{status:"ng",reason:"予約を受け付けない時間のため取れません（"+s.blackStart+"〜"+s.blackEnd+"）",slot:slotStart,alt:findAlt(s,g,bookings)};
+  if(g.party>s.maxParty)return{status:"ng",reason:"1組の人数上限（"+s.maxParty+"人）を超えているため取れません",slot:slotStart};
+  if(g.course!==s.course)return{status:"ng",reason:"そのコースは受け付けていないため取れません",slot:slotStart};
+  if(g.persona==="foreign"&&!s.langEn)return{status:"wait",reason:"英語対応が設定されていないため、希望受付として店へつなぎます",slot:slotStart};
+  if(g.allergy&&s.allergyHandoff)return{status:"wait",reason:"アレルギーの相談があるため、希望受付として店が確認します",slot:slotStart};
+  var used=bookings.filter(function(b){return b.date===g.date&&b.slot===slotStart;}).reduce(function(a,b){return a+b.party;},0);
+  if(used+g.party>s.seats)return{status:"ng",reason:"その時間枠は満席のため取れません（確定済み "+used+"人／席数 "+s.seats+"人）",slot:slotStart,alt:findAlt(s,g,bookings)};
+  return{status:"ok",reason:"予約が取れます",slot:slotStart,used:used};
+}
+function findAlt(s,g,bookings){
+  var open=toMin(s.open),close=toMin(s.close);
+  for(var m=open;m<close;m+=s.slotMin){
+    var gg=Object.assign({},g,{time:toTime(m)});
+    var day=new Date(g.date+"T00:00:00").getDay();
+    if(s.closedDay>=0&&day===s.closedDay)return null;
+    if(s.blackStart&&m>=toMin(s.blackStart)&&m<toMin(s.blackEnd))continue;
+    var used=bookings.filter(function(b){return b.date===g.date&&b.slot===m;}).reduce(function(a,b){return a+b.party;},0);
+    if(used+g.party<=s.seats&&g.party<=s.maxParty&&g.course===s.course)return toTime(m);
+  }
+  return null;
+}
+function replyText(s,g,r,code){
+  var when=g.date+" "+toTime(r.slot),party=g.party;
+  if(g.persona==="foreign"){
+    if(r.status==="ok")return "Booked: "+when+", "+party+" guests. Confirmation: "+code+". Please arrive on time.";
+    if(r.status==="wait")return "Request received for "+when+", "+party+" guests. The restaurant will confirm. This is not a confirmed booking yet.";
+    return "Sorry, "+when+" is not available. "+(r.alt?"How about "+r.alt+"?":"Please try another day.");
+  }
+  var tone=s.tone;
+  if(g.persona==="hurry"||tone==="short"){
+    if(r.status==="ok")return when+"、"+party+"名で確定しました。確認番号 "+code+" です。";
+    if(r.status==="wait")return when+"、"+party+"名で希望受付です。店から確認します。まだ確定ではありません。";
+    return when+"は取れません。"+(r.alt?"代わりに"+r.alt+"なら取れます。":"別の日でお願いします。");
+  }
+  if(g.persona==="anxious"){
+    if(r.status==="ok")return "ご安心ください。"+when+"、"+party+"名で確定しました。確認番号は "+code+" です。当日はこの番号をお伝えください。キャンセルは"+s.cancelHours+"時間前まで無料です。";
+    if(r.status==="wait")return "ありがとうございます。"+when+"、"+party+"名で希望を受け付けました。店が確認して連絡します。まだ確定ではありませんので、確定の連絡をお待ちください。";
+    return "申し訳ありません。"+when+"は取れませんでした。"+(r.alt?"代わりに"+r.alt+"なら取れます。そちらで進めてよいか教えてください。":"別の日なら確認できます。");
+  }
+  if(tone==="friendly"){
+    if(r.status==="ok")return when+"、"+party+"名で予約できました。確認番号は "+code+" です。当日お待ちしています。";
+    if(r.status==="wait")return when+"、"+party+"名で希望を受け付けました。店から確認しますね。まだ確定ではありません。";
+    return "ごめんなさい、"+when+"は取れません。"+(r.alt?r.alt+"なら大丈夫です。":"別の日を教えてください。");
+  }
+  if(r.status==="ok")return "ありがとうございます。"+when+"、"+party+"名様で確定いたしました。確認番号は "+code+" です。";
+  if(r.status==="wait")return "ありがとうございます。"+when+"、"+party+"名様で希望を受け付けました。店より確認いたします。まだ確定ではございません。";
+  return "申し訳ございません。"+when+"はお取りできません。"+(r.alt?"代わりに"+r.alt+"でしたらお取りできます。":"別の日をご指定ください。");
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={judge:judge,findAlt:findAlt,replyText:replyText,toMin:toMin,toTime:toTime};}
+
+if(typeof document!=="undefined"){
+var bookings=[],seq=0;
+function val(id){return document.getElementById(id).value;}
+function num(id){return Number(val(id));}
+function chk(id){return document.getElementById(id).checked;}
+function settings(){return{open:val("open"),close:val("close"),closedDay:num("closedDay"),seats:num("seats"),slotMin:num("slotMin"),maxParty:num("maxParty"),course:val("course"),blackStart:val("blackStart"),blackEnd:val("blackEnd"),cancelHours:num("cancelHours"),tone:val("tone"),langEn:chk("langEn"),allergyHandoff:chk("allergyHandoff")};}
+function renderBookings(){
+  var el=document.getElementById("bookings");
+  if(!bookings.length){el.textContent="まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。";return;}
+  el.innerHTML=bookings.map(function(b){return "<span class='tag'>"+b.code+"</span>"+b.date+" "+toTime(b.slot)+" "+b.party+"名";}).join("<br>");
+}
+var d=new Date();d.setDate(d.getDate()+1);
+document.getElementById("date").value=d.toISOString().slice(0,10);
+document.getElementById("judgeBtn").addEventListener("click",function(){
+  var s=settings();
+  var g={persona:val("persona"),date:val("date"),time:val("time"),party:num("party"),course:val("wantCourse"),allergy:chk("allergy")};
+  var r=judge(s,g,bookings);
+  var code="";
+  if(r.status==="ok"){seq++;code="R"+String(seq).padStart(4,"0");bookings.push({date:g.date,slot:r.slot,party:g.party,code:code});renderBookings();}
+  var el=document.getElementById("result");
+  el.className="result "+r.status;el.style.display="block";
+  var title=r.status==="ok"?"取れます（確定）":(r.status==="wait"?"希望受付（まだ確定ではありません）":"取れません");
+  el.innerHTML="<div class='big'>"+title+"</div><p>"+r.reason+"</p><p><strong>客への返信：</strong>"+replyText(s,g,r,code)+"</p>"+(r.alt&&r.status==="ng"?"<p>代替時間の提案："+r.alt+"</p>":"");
+});
+document.getElementById("resetBtn").addEventListener("click",function(){bookings=[];seq=0;renderBookings();document.getElementById("result").style.display="none";});
+document.getElementById("diagBtn").addEventListener("click",function(){
+  var miss=num("missHours"),days=num("openDays"),per=num("perHour"),rate=num("convRate")/100,spend=num("avgSpend"),party=num("avgParty");
+  var rec=miss*days*per*rate;
+  var sales=rec*spend*party;
+  var el=document.getElementById("diagResult");el.style.display="block";
+  el.innerHTML="<div class='big'>回収予約見込み 月"+rec.toFixed(1)+"件</div><p>見込み売上 月"+Math.round(sales).toLocaleString()+"円</p><p class='small'>計算："+miss+"時間×"+days+"日×"+per+"件×"+(rate*100)+"%＝"+rec.toFixed(1)+"件。"+rec.toFixed(1)+"件×"+spend.toLocaleString()+"円×"+party+"人＝"+Math.round(sales).toLocaleString()+"円。仮定の計算で、売上を保証しません。</p>";
+});
+}
+</script>
+</body>
+</html>
