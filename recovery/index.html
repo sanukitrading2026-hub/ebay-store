@@ -117,6 +117,39 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 <div class="result wait" id="accountFlowResult"></div>
 
+<h3>申込・ログインを実際に試す（体験）</h3>
+<div class="honest"><strong>ここは体験です。</strong>実際のIDもパスワードも送信・保存しません。入力したパスワードはこの画面の中だけで「読めない形」に変えて比べ、欄はすぐ空にします。本物のパスワードは入れないでください。有料版を始める前に、サーバー側の実装と規約が必要です。今はまだ未実装です。</div>
+<p><strong>どこで入れるか：</strong>新規申込は申込画面でメールアドレスとパスワードを設定します。次からはログイン画面で入れます。パスワード変更は、ログイン後の管理画面の設定欄で行います。</p>
+<h4>1. 新規申込（体験）</h4>
+<div class="grid">
+<div><label>メールアドレス（体験用）</label><input type="email" id="demoEmail" placeholder="例：shop@example.jp" autocomplete="off"></div>
+<div><label>パスワード（体験用・8文字以上）</label><input type="password" id="demoPw" autocomplete="new-password"></div>
+</div>
+<button type="button" id="demoSignupBtn">申込を試す</button>
+<div class="result wait" id="demoSignupResult"></div>
+<h4>2. ログインと二段階認証（体験）</h4>
+<div class="grid">
+<div><label>メールアドレス</label><input type="email" id="demoLoginEmail" autocomplete="off"></div>
+<div><label>パスワード</label><input type="password" id="demoLoginPw" autocomplete="current-password"></div>
+<div><label>二段階認証の数字（申込時に表示された例）</label><input type="text" id="demoCode" inputmode="numeric" autocomplete="one-time-code"></div>
+</div>
+<button type="button" id="demoLoginBtn">ログインを試す</button>
+<div class="result wait" id="demoLoginResult"></div>
+<h4>3. パスワード変更（体験）</h4>
+<div class="grid">
+<div><label>今のパスワード</label><input type="password" id="demoOldPw" autocomplete="current-password"></div>
+<div><label>新しいパスワード（8文字以上）</label><input type="password" id="demoNewPw" autocomplete="new-password"></div>
+</div>
+<button type="button" id="demoChangeBtn">パスワード変更を試す</button>
+<div class="result wait" id="demoChangeResult"></div>
+<h3>セキュリティは誰が守るか</h3>
+<table>
+<tr><th>守る側</th><th>やること</th></tr>
+<tr><td>仕組み側</td><td>通信を暗号化する。店ごとにデータを分け、他の店から見えなくする。パスワードはそのまま保存せず読めない形に変えて保存するので、運営側も客のパスワードを見られません。不正ログインを止める仕組み、操作記録、データの控えを用意します</td></tr>
+<tr><td>店側</td><td>他のサービスと同じパスワードを使い回さない。二段階認証を使う。退職したスタッフはすぐ削除する。共用端末ではログアウトする</td></tr>
+</table>
+<p class="small">無料体験ではIDもパスワードも集めません。有料版開始前に、サーバー側でアカウント・暗号化・控えを実装し、利用規約と個人情報の扱いを決める必要があります。そこは未実装です。</p>
+
 <h3>スタッフの権限と管理（体験）</h3>
 <p>有料版では、店長がスタッフを招待し、権限を分けます。退職したら店長がその人を削除し、その人のログインも止めます。ここでは表示名だけを端末内に保存して、追加・削除を試せます。メールアドレスやパスワードは入れないでください。</p>
 <div class="grid">
@@ -735,6 +768,18 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <tr><td>共用端末で使った</td><td>使い終わったら必ずログアウトします。長く使わないと自動でもログアウトします</td></tr>
 </table>
 <p>権限は店長、管理スタッフ、スタッフ（予約確認だけ）、閲覧だけに分けます。料金、解約、データ書き出し、スタッフ削除は店長だけです。</p>
+<h4>IDとパスワードはどこで入れるか</h4>
+<ul>
+<li>新規申込：申込画面で店のメールアドレスとパスワードを設定します。</li>
+<li>ログイン：ログイン画面でメールアドレスとパスワード、二段階認証の数字を入れます。</li>
+<li>パスワード変更：ログイン後の管理画面の設定欄で、今のパスワードと新しいパスワードを入れます。</li>
+<li>パスワードはそのまま保存せず、読めない形に変えて保存します。運営側も客のパスワードを見られません。</li>
+</ul>
+<h4>セキュリティの分担</h4>
+<table><tr><th>守る側</th><th>やること</th></tr>
+<tr><td>仕組み側</td><td>通信の暗号化、店ごとのデータ分離、不正ログイン対策、操作記録、データの控え</td></tr>
+<tr><td>店側</td><td>パスワードを使い回さない、二段階認証、退職者の削除、共用端末でログアウト</td></tr></table>
+<p>無料体験ではIDもパスワードも集めません。有料版開始前にサーバー側の実装と規約が必要で、今は未実装です。体験画面では申込・ログイン・二段階認証・パスワード変更の流れだけを実際に試せます。</p>
 
 <h3 id="m-manage">ダウンロード後の管理、更新、ホーム画面への追加</h3>
 <ol>
@@ -1342,6 +1387,47 @@ if(finishBtn)finishBtn.addEventListener("click",function(){
 document.addEventListener("input",updateDashboard);
 document.addEventListener("change",updateDashboard);
 updateDashboard();
+
+var demoAccount=null;
+function demoHash(text){
+  var h1=0x811c9dc5,h2=0x01000193;
+  for(var i=0;i<text.length;i++){h1^=text.charCodeAt(i);h1=Math.imul(h1,0x01000193)>>>0;h2=(Math.imul(h2^text.charCodeAt(i),31)+i)>>>0;}
+  return ("0000000"+h1.toString(16)).slice(-8)+("0000000"+h2.toString(16)).slice(-8);
+}
+function demoShow(id,msg){var e=document.getElementById(id);e.style.display="block";e.innerHTML=msg;}
+var signupBtn=document.getElementById("demoSignupBtn");
+if(signupBtn)signupBtn.addEventListener("click",function(){
+  var email=document.getElementById("demoEmail").value.trim();
+  var pw=document.getElementById("demoPw").value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){demoShow("demoSignupResult","<p>メールアドレスの形が違います。例：shop@example.jp</p>");return;}
+  if(pw.length<8){demoShow("demoSignupResult","<p>パスワードは8文字以上にしてください。</p>");return;}
+  var code=String(100000+Math.floor(Math.random()*900000));
+  demoAccount={email:email,hash:demoHash(email+"|"+pw),code:code};
+  document.getElementById("demoPw").value="";
+  demoShow("demoSignupResult","<p><strong>申込できました（体験）。</strong></p><p>パスワードはそのまま保存せず、読めない形「"+demoAccount.hash.slice(0,8)+"…」に変えました。運営側も元のパスワードは見られません。これは体験用の変換で、本番の方式ではありません。</p><p>二段階認証の数字の例：<strong>"+code+"</strong>（本番では認証アプリに表示されます）</p><p>次に、下のログインを試してください。</p>");
+});
+var loginBtn=document.getElementById("demoLoginBtn");
+if(loginBtn)loginBtn.addEventListener("click",function(){
+  if(!demoAccount){demoShow("demoLoginResult","<p>先に上の新規申込を試してください。</p>");return;}
+  var email=document.getElementById("demoLoginEmail").value.trim();
+  var pw=document.getElementById("demoLoginPw").value;
+  var code=document.getElementById("demoCode").value.trim();
+  document.getElementById("demoLoginPw").value="";
+  if(email!==demoAccount.email||demoHash(email+"|"+pw)!==demoAccount.hash){demoShow("demoLoginResult","<p>メールアドレスかパスワードが違います。ログインできません。</p>");return;}
+  if(code!==demoAccount.code){demoShow("demoLoginResult","<p>パスワードは合いました。二段階認証の数字が違います。ログインできません。</p>");return;}
+  demoShow("demoLoginResult","<p><strong>ログインできました（体験）。</strong>自分の店のダッシュボードだけが開きます。</p><p><a href='#dashboard'>ダッシュボードを見る</a></p>");
+});
+var changeBtn=document.getElementById("demoChangeBtn");
+if(changeBtn)changeBtn.addEventListener("click",function(){
+  if(!demoAccount){demoShow("demoChangeResult","<p>先に上の新規申込を試してください。</p>");return;}
+  var oldPw=document.getElementById("demoOldPw").value;
+  var newPw=document.getElementById("demoNewPw").value;
+  document.getElementById("demoOldPw").value="";document.getElementById("demoNewPw").value="";
+  if(demoHash(demoAccount.email+"|"+oldPw)!==demoAccount.hash){demoShow("demoChangeResult","<p>今のパスワードが違います。変更できません。</p>");return;}
+  if(newPw.length<8){demoShow("demoChangeResult","<p>新しいパスワードは8文字以上にしてください。</p>");return;}
+  demoAccount.hash=demoHash(demoAccount.email+"|"+newPw);
+  demoShow("demoChangeResult","<p><strong>パスワードを変更しました（体験）。</strong>新しいパスワードも読めない形で保存し、古いパスワードではログインできません。</p>");
+});
 </script>
 </body>
 </html>
