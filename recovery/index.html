@@ -3,1675 +3,764 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>取りこぼし回収AI 無料テスト</title>
-<meta name="description" content="閉まっている時間・忙しい時間の予約希望を多言語で受け、店ごとの設定で取れる・取れないを正確に判定する無料テスト。">
+<title>取りこぼし回収AI 管理画面（無料テスト）</title>
+<meta name="description" content="閉まっている時間の予約希望をAIが12言語で受けて、回収できた金額を毎月数字で出す。無料テストの管理画面です。">
 <style>
-:root{--ink:#1d2733;--sub:#5a6a7a;--bg:#f6f3ec;--card:#fff;--accent:#0f766e;--accent2:#e8590c;--line:#e3ddd0;--ok:#e6f4ea;--ng:#fdecec;--wait:#fff4d6}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
-.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;border-radius:20px;padding:28px 24px;margin-bottom:18px}
-.hero h1{margin:0 0 8px;font-size:1.7rem;line-height:1.35}
-.hero p{margin:6px 0}
-.price{font-size:1.25rem;font-weight:800;color:#ffd8a8}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
-h2{margin:0 0 12px;font-size:1.2rem;border-left:5px solid var(--accent);padding-left:10px}
-h3{margin:16px 0 8px;font-size:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-label{display:block;font-size:.85rem;color:var(--sub);margin-bottom:4px}
-input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
-.check{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink)}
-.check input{width:auto}
-button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
-button.sub{background:#fff;color:var(--accent);border:2px solid var(--accent)}
-.result{border-radius:14px;padding:16px;margin-top:14px;display:none}
-.result.ok{background:var(--ok);border:1px solid #9fd3ae}
-.result.ng{background:var(--ng);border:1px solid #f3b3b3}
-.result.wait{background:var(--wait);border:1px solid #ecd28a}
-.big{font-size:1.3rem;font-weight:800}
-.small{font-size:.85rem;color:var(--sub)}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
-.btnRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.btnRow button{margin-top:0}.saveStatus{background:#eef7f5;border:1px solid #b9ddd6;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}.saveStatus.warn{background:#fff4d6;border-color:#ecd28a}.stepsBox{background:#fff8ee;border:1px solid var(--line);border-radius:14px;padding:14px 18px}.stepsBox li{margin:6px 0}.roleBox{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:12px;padding:12px 14px;margin-top:10px}button.danger{background:#fff;color:#9b2226;border:2px solid #d98c8c}input[type=file]{background:#fff}.photoPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photoPreview figure{margin:0;max-width:180px}.photoPreview img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.photoPreview figcaption{font-size:.78rem;color:var(--sub);word-break:break-all}.warnTag{display:inline-block;background:#fdecec;color:#9b2226;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.okTag{display:inline-block;background:#e6f4ea;color:#137333;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
-.dashGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dashNum{background:#fff8ee;border:1px solid var(--line);border-radius:12px;padding:12px}.dashNum .n{font-size:1.5rem;font-weight:800;color:var(--accent2)}.dashNum .l{font-size:.85rem;color:var(--sub)}.progress{height:14px;background:#eee5d5;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:var(--accent2);width:0;transition:width .3s}.honest{background:#fff4d6;border:1px solid #ecd28a;border-radius:12px;padding:12px 14px;margin:12px 0}
-.topnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:10px 0;overflow-x:auto}.topnav a{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 6px;color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}.topnav a.main{background:var(--accent2);color:#fff;border-color:var(--accent2)}
-.stepGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stepCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.stepCard .no{display:inline-block;background:var(--accent2);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-weight:800}.stepCard a{color:var(--ink);font-weight:700;text-decoration:none}.stepCard p{margin:6px 0 0;font-size:.85rem;color:var(--sub)}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpi .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi .box.alert{background:#fdecec;border-color:#f3b3b3}.kpi .n{font-size:1.9rem;font-weight:800;line-height:1.1}.kpi .alert .n{color:#c92a2a}.kpi .l{font-size:.85rem;color:var(--sub);font-weight:700}
-.dashCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}.actionBox{background:#fff4d6;border:1px solid #ecd28a;border-radius:14px;padding:14px}.timeBox{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:14px;padding:14px}.actionBox li,.timeBox li{margin:8px 0}
-
-html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
-.topnav{overflow:visible}.topnav a{flex:1 1 0;min-width:0;padding:9px 2px;font-size:.92rem}
-.kpi .box{padding:16px}.kpi .sub{font-size:.85rem;color:var(--sub);margin-top:6px;line-height:1.5}
-.checkList{list-style:none;padding:0;margin:10px 0}.checkList li{margin:8px 0}.checkList label{display:flex;gap:8px;align-items:flex-start;font-size:.95rem;color:var(--ink)}.checkList input{width:auto;margin-top:4px}
-@media(max-width:640px){
- .topnav{display:grid;grid-template-columns:1fr 1fr;gap:6px}.topnav a{white-space:normal}
- table,tr,th,td{display:block;width:100%}tr{border-bottom:2px solid var(--line);padding:6px 0}th{border:0;padding:4px 6px;background:#f7f9fb}td{border:0;padding:4px 6px;overflow-wrap:anywhere}
- .kpi{grid-template-columns:1fr}.dashCols{grid-template-columns:1fr}
+:root{--red:#c8102e;--red2:#e63950;--dark:#3a0d14;--ink:#2b1a1c;--muted:#7a5c60;--bg:#fff7f3;--card:#ffffff;--line:#f0d9d4;--ok:#0f7a4d;--warn:#b45309;--shadow:0 10px 30px rgba(120,20,35,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
+a{color:var(--red)}button,input,select,textarea{font:inherit}
+.layout{display:flex;min-height:100vh}
+/* 左メニュー */
+.sidebar{width:264px;flex:0 0 264px;background:linear-gradient(180deg,#4a0e18,#7a1224 55%,#a3162f);color:#fff;position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px 90px}
+.brand{font-size:1.35rem;font-weight:900;line-height:1.3;letter-spacing:.02em}
+.brand span{color:#ffd9de}
+.brand-sub{font-size:.82rem;color:#ffc9d1;margin:6px 0 18px}
+.plan-badge{display:inline-block;background:#fff;color:var(--red);font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 12px;margin-bottom:18px}
+.nav-group{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:#ffb3bd;margin:18px 8px 6px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#ffe9ec;padding:11px 12px;border-radius:12px;cursor:pointer;font-weight:700;font-size:.98rem}
+.nav button:hover{background:rgba(255,255,255,.12)}
+.nav button.active{background:#fff;color:var(--red);box-shadow:var(--shadow)}
+.nav .ico{width:1.4em;text-align:center;flex:0 0 1.4em}
+.nav .count{margin-left:auto;background:var(--red2);color:#fff;border-radius:999px;font-size:.75rem;padding:0 8px;font-weight:800}
+.nav button.active .count{background:var(--red)}
+.side-foot{margin-top:22px;font-size:.8rem;color:#ffc9d1;line-height:1.6}
+/* メイン */
+.main{flex:1;min-width:0;padding:0 28px 110px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,247,243,.94);backdrop-filter:blur(6px);display:flex;align-items:center;gap:14px;padding:16px 2px 12px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.topbar h1{font-size:1.55rem;margin:0;font-weight:900}
+.shop-name{color:var(--muted);font-weight:700}
+.save-status{margin-left:auto;font-size:.85rem;color:var(--ok);font-weight:700}
+.view{display:none;padding-top:22px;max-width:1180px}
+.view.active{display:block}
+.view h2{font-size:1.5rem;margin:0 0 6px;font-weight:900}
+.view .lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h3{margin:0 0 12px;font-size:1.12rem;font-weight:900}
+.grid{display:grid;gap:16px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+label{display:block;font-weight:800;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #e3c4bd;border-radius:12px;background:#fffdfc;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffc9d1;border-color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(200,16,46,.28)}
+.btn:hover{background:var(--red2)}
+.btn.sub{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none}
+.btn.small{padding:7px 16px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:.87rem;color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:800}
+.badge.ok{background:#e2f4ea;color:var(--ok)}.badge.warn{background:#fdf0dd;color:var(--warn)}.badge.red{background:#fde3e8;color:var(--red)}.badge.gray{background:#f1e7e4;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.85rem;color:var(--muted);letter-spacing:.05em}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+/* ダッシュボード */
+.alert{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;border-radius:20px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+.alert .big{font-size:2.1rem;font-weight:900;line-height:1.25}
+.alert ul{margin:10px 0 0;padding-left:1.2em;font-size:1.05rem;font-weight:700}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
+.kpi .l{font-size:.9rem;font-weight:800;color:var(--muted)}
+.kpi .n{font-size:2.6rem;font-weight:900;color:var(--red);line-height:1.2}
+.kpi .sub{font-size:.88rem;color:var(--muted)}
+.booking-list{list-style:none;margin:0;padding:0}
+.booking-list li{display:flex;gap:16px;align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);font-size:1.12rem}
+.booking-list .time{font-size:1.45rem;font-weight:900;color:var(--red);min-width:3.4em}
+.progress{height:16px;background:#f6e3de;border-radius:999px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--red),var(--red2));transition:width .3s}
+.check-list{list-style:none;margin:10px 0 0;padding:0}
+.check-list li{padding:8px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.check-list .done{color:var(--ok)}
+.result{border-radius:16px;padding:18px 20px;margin-top:16px;display:none}
+.result.show{display:block}
+.result.ok{background:#e9f7ef;border:2px solid var(--ok)}
+.result.ng{background:#fdeef0;border:2px solid var(--red)}
+.result.hope{background:#fdf3e0;border:2px solid var(--warn)}
+.seat-map{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.seat-box{border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:#fffdfc;font-weight:800;text-align:center;min-width:120px}
+.seat-box b{display:block;font-size:1.3rem;color:var(--red)}
+details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:900;cursor:pointer;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #e3c4bd;border-radius:999px;padding:5px 14px;font-weight:700;font-size:.9rem;background:#fff;cursor:pointer}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.confirm-box{display:none;background:#fdf3e0;border:2px solid var(--warn);border-radius:16px;padding:16px 18px;margin-top:14px}
+.confirm-box.show{display:block}
+.msg{font-weight:800;margin-top:10px}.msg.ok{color:var(--ok)}.msg.ng{color:var(--red)}
+textarea.out{min-height:130px}
+footer{color:var(--muted);font-size:.85rem;padding:26px 2px}
+/* 携帯：下部メニュー */
+@media(max-width:860px){
+ .sidebar{display:none}
+ .main{padding:0 16px 120px}
+ body{font-size:16.5px}
+ .alert .big{font-size:1.65rem}.kpi .n{font-size:2.1rem}
+ .bottom-nav{display:flex}
 }
-
-/* PC wide layout 2026-12-22: dashboard and settings side by side on desktop, stacked on mobile */
-@media(min-width:1024px){
- body{font-size:18px;line-height:1.75}
- .wrap{max-width:1320px;padding:28px 36px 80px}
- .hero{padding:40px 44px;border-radius:24px}
- .hero h1{font-size:2.5rem}
- .price{font-size:1.45rem}
- .topnav{gap:10px;padding:14px 0}
- .topnav a{font-size:1.05rem;padding:13px 10px}
- .card{padding:30px 34px;margin-bottom:24px;border-radius:20px;box-shadow:0 8px 28px rgba(29,39,51,.07)}
- h2{font-size:1.55rem;border-left-width:7px;padding-left:14px;margin-bottom:18px}
- h3{font-size:1.15rem}
- .grid{grid-template-columns:repeat(3,1fr);gap:18px}
- .stepGrid{grid-template-columns:repeat(3,1fr);gap:16px}
- .stepCard{padding:18px}
- .kpi{grid-template-columns:repeat(4,1fr);gap:16px}
- .kpi .box{padding:22px}
- .kpi .n{font-size:2.4rem}
- .dashCols{grid-template-columns:1fr 1fr;gap:20px}
- .dashGrid{grid-template-columns:repeat(4,1fr);gap:14px}
- .btnRow{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
- label{font-size:.95rem}
- input,select{padding:13px 14px;font-size:1.05rem}
- button{padding:16px 24px;font-size:1.08rem}
- table{font-size:1.02rem}
- th,td{padding:12px 10px}
- .small{font-size:.95rem}
- .checkList{columns:2;column-gap:36px}
- .checkList li{break-inside:avoid}
-}
-@media(min-width:1500px){.wrap{max-width:1440px}}
-@media(max-width:640px){
- body{font-size:17px}
- .wrap{padding:16px 14px 56px}
- .card{padding:20px 18px}
- h2{font-size:1.3rem}
- .grid,.stepGrid{grid-template-columns:1fr}
-}
-
-
-/* dashboard clear layout 2026-12-22 */
-#dashboard{padding:26px 22px}
-.dashAlert{background:#c92a2a;color:#fff;border-radius:18px;padding:22px 24px;margin:0 0 18px}
-.dashAlert .t{font-size:1.15rem;font-weight:800;letter-spacing:.04em}
-.dashAlert .big{font-size:2.6rem;font-weight:900;line-height:1.15;margin:2px 0}
-.dashAlert ul{margin:10px 0 0;padding-left:1.3em;font-size:1.08rem;font-weight:700}
-.dashAlert li{margin:7px 0}
-.dashAlert .why{font-weight:400;font-size:.95rem;opacity:.92}
-#dashboard .kpi{grid-template-columns:repeat(3,1fr)}
-#dashboard .kpi .box{padding:22px;text-align:center}
-#dashboard .kpi .n{font-size:2.6rem}
-#dashboard .kpi .l{font-size:1rem}
-.timeBox ul{list-style:none;margin:0;padding:0}
-.timeBox li{font-size:1.35rem;font-weight:800;padding:14px 6px;border-bottom:2px solid #d9e2ec;margin:0}
-.timeBox li:last-child{border-bottom:0}
-.actionBox,.timeBox{padding:20px 22px}
-.actionBox h3,.timeBox h3{font-size:1.3rem}
-@media(min-width:1024px){
- #dashboard{padding:36px 40px}
- .dashAlert{padding:30px 36px}
- .dashAlert .big{font-size:3.4rem}
- .dashAlert ul{font-size:1.25rem;columns:1}
- #dashboard .kpi .n{font-size:3.2rem}
- .timeBox li{font-size:1.6rem;padding:18px 8px}
-}
-@media(max-width:640px){
- #dashboard .kpi{grid-template-columns:1fr}
- .dashAlert .big{font-size:2.2rem}
- .timeBox li{font-size:1.2rem}
-}
-
-
-/* nav current + hero start 2026-12-22 */
-.heroStart{display:inline-block;background:#ffd8a8;color:#134e4a;font-weight:900;font-size:1.15rem;text-decoration:none;border-radius:14px;padding:16px 26px}
-.topnav a.current{background:var(--accent2);color:#fff;border-color:var(--accent2)}
-#deleteResult{font-size:1.05rem}
-@media(min-width:1024px){.stepGrid{grid-template-columns:repeat(4,1fr)}}
-
-
-/* audit fixes 2026-12-22 */
-.hero .small{color:#e6fff8;font-size:.98rem;font-weight:700}
-.filePick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
-.filePick input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.filePick label{display:inline-block;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:12px 18px;font-size:1rem;font-weight:800;cursor:pointer;margin:0}
-.filePick .fileName{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
-.exampleTag{display:inline-block;background:#fff4d6;color:#7a4a00;border:1px solid #ecd28a;border-radius:999px;padding:2px 12px;font-size:.9rem;font-weight:900;vertical-align:middle;margin-left:8px}
-.linkBtn{display:block;text-align:center;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:13px 20px;font-weight:800;text-decoration:none}
-.dangerConfirm{background:#fdecec;border:2px solid #d98c8c;border-radius:12px;padding:14px;margin-top:12px}
-button:disabled{opacity:.55;cursor:not-allowed}
-:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
-
-body{overflow-wrap:break-word}.result,.saveStatus,.fileName{overflow-wrap:anywhere}img{max-width:100%}
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);overflow-x:auto;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav button{flex:0 0 auto;background:transparent;border:0;font-weight:800;font-size:.82rem;color:var(--muted);padding:8px 12px;border-radius:12px;cursor:pointer}
+.bottom-nav button.active{background:#fde3e8;color:var(--red)}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="hero">
-<h1>取りこぼし回収AI</h1>
-<p>店が閉まっている時間・忙しい時間に来た問い合わせと予約希望を、多言語で受けます。回収できた予約数と見込み売上を、毎月数字で出します。</p>
-<p class="price">月額4,980円＋回収予約1件300円（案・税込／税別は申込開始時に明示）</p>
-<p>有料版は準備中です。申込・決済は受け付けていません。</p>
-<p><a href="#accountSave" class="heroStart">▶ まずここから設定を始める</a></p>
-<p class="small">12言語対応。確定できない予約は約束せず希望受付にします。詳しくは下のマニュアルにあります。</p>
-</div>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand">取りこぼし<span>回収AI</span></div>
+ <div class="brand-sub">閉まっている時間の予約希望をAIが受けて、回収できた金額を毎月数字で出します。</div>
+ <span class="plan-badge">無料テスト公開中</span>
+ <nav class="nav" id="sideNav" aria-label="管理メニュー"></nav>
+ <div class="side-foot">有料版案：月額4,980円＋回収予約1件300円（準備中・申込と決済は受け付けていません。税込・税別は申込開始時に明示します）<br><br><a href="https://sanukitrading2026-hub.github.io/ebay-store/recovery-home/" style="color:#fff">専用ホームページへ</a></div>
+</aside>
+<div class="main">
+ <div class="topbar"><h1 id="viewTitle">ダッシュボード</h1><span class="shop-name" id="topShopName"></span><span class="save-status" id="saveStatus" role="status"></span></div>
 
+ <!-- ダッシュボード -->
+ <section class="view" id="view-dashboard">
+  <p class="lead">今日やることと数字が一目で分かります。下の数字と予約は<strong>見え方の例</strong>です。</p>
+  <div class="alert"><div class="big">今日やること <span id="todoCount">3</span>件</div>
+   <ul id="todoList"></ul></div>
+  <div class="grid grid3">
+   <div class="kpi"><div class="l">今日の予約（例）</div><div class="n"><span id="kpiToday">3</span>件</div><div class="sub">客側テストで確定すると増えます</div></div>
+   <div class="kpi"><div class="l">回収できた予約・今月（例）</div><div class="n">3件</div><div class="sub">閉まっている時間にAIが受けた予約</div></div>
+   <div class="kpi"><div class="l">見込み売上・今月（仮定）</div><div class="n">33,750円</div><div class="sub">3件 × 平均客単価4,500円 × 平均人数2.5人。4,500円は価格表の通常コースと診断の平均客単価に、2.5人は診断の平均人数に合わせた例です。仮定の計算で、売上を保証しません。</div></div>
+  </div>
+  <div class="grid grid2" style="margin-top:18px">
+   <div class="card"><h3>今日の予約（時間順・例）</h3><ul class="booking-list" id="dashBookings"></ul></div>
+   <div class="card"><h3>設定の進み具合</h3>
+    <div class="progress" aria-hidden="true"><div id="progressBar" style="width:0%"></div></div>
+    <p><strong id="progressText">0%</strong>　<span class="small" id="progressRemain"></span></p>
+    <ul class="check-list" id="checkList"></ul>
+    <p style="margin-top:14px"><button class="btn" data-goto="settings">▶ まずここから設定を始める</button></p>
+   </div>
+  </div>
+  <div class="card"><h3>今月の数字（例）</h3>
+   <div class="table-wrap"><table><tr><th>項目</th><th>数字</th><th>説明</th></tr>
+   <tr><td>回収できた予約</td><td>3件</td><td>閉まっている時間に受けた予約</td></tr>
+   <tr><td>見込み売上（仮定）</td><td>33,750円</td><td>3件×4,500円×2.5人。保証ではありません</td></tr>
+   <tr><td>希望受付</td><td>5件（確認待ち2件）</td><td>店の確認が要る希望</td></tr>
+   <tr><td>未回答の質問</td><td>1件</td><td>店の決まりに足すと次から答えられます</td></tr>
+   </table></div></div>
+ </section>
 
-<nav class="topnav" aria-label="手順の順番"><a href="#accountSave" data-nav="accountSave">1 設定</a><a href="#guestCard" data-nav="guestCard">2 客側テスト</a><a href="#dashboard" data-nav="dashboard">3 ダッシュボード</a><a href="#manual" data-nav="manual">4 マニュアル</a></nav>
-<div class="card" id="accountSave">
-<h2>はじめに：設定の保存・ログイン・管理</h2>
-<p><strong>ページを閉じても、設定し直しにはなりません。</strong>無料版・有料版とも、店ごとに設定を保存して後から修正できます。</p>
-<div id="saveStatus" class="saveStatus" role="status" aria-live="polite">保存状態を確認しています。</div>
-<div class="grid">
-<div><label>店の名前（この体験では端末内だけに保存）</label><input type="text" id="shopName" placeholder="例：さぬき食堂" autocomplete="organization"></div>
-<div><label>設定の進み具合</label><select id="setupComplete"><option value="no">設定中</option><option value="yes">設定を終えてテスト済み</option></select></div>
-</div>
-<h3>新規の店は、ここから順番に設定してください</h3>
-<div class="stepGrid">
-<div class="stepCard"><span class="no">1</span> <a href="#settingsCard">店の基本と決まり</a><p>種類・営業時間・定休日・言語・言葉遣い</p></div>
-<div class="stepCard"><span class="no">2</span> <a href="#voice">声</a><p>規定の声か店の人の声</p></div>
-<div class="stepCard"><span class="no">3</span> <a href="#layoutCard">席と価格表</a><p>レイアウト・商品・説明</p></div>
-<div class="stepCard"><span class="no">4</span> <a href="#guestCard">客側テスト</a><p>判定を確かめる</p></div>
-<div class="stepCard"><span class="no">5</span> <a href="#promoCard">宣伝</a><p>SNS宣伝文を作る</p></div>
-<div class="stepCard"><span class="no">6</span> <a href="#diagCard">診断</a><p>取りこぼし診断</p></div>
-<div class="stepCard"><span class="no">7</span> <a href="#dashboard">ダッシュボード</a><p>保存して、今日の画面へ</p></div>
-</div>
-<p class="small">上から順に1つずつ進めます。設定を変えると自動で保存します。</p>
-<h3>設定の進み具合</h3>
-<div class="progress" aria-label="設定の進み具合"><div id="setupBar"></div></div>
-<p id="setupProgressText" class="small">進み具合を確認しています。</p>
-<p class="small">下の7つを全部終えてチェックを入れると100%になります。最初は0%です。</p>
-<ul class="checkList">
-<li><label><input type="checkbox" id="checkStep1"> 1. 店の名前と基本・決まりを設定した（営業時間・定休日・言語）</label></li>
-<li><label><input type="checkbox" id="checkStep2"> 2. 声を選んでサンプルを聞いた</label></li>
-<li><label><input type="checkbox" id="checkStep3"> 3. 席と価格表を確認した</label></li>
-<li><label><input type="checkbox" id="checkStep4"> 4. 客側テストで判定を確かめた</label></li>
-<li><label><input type="checkbox" id="checkStep5"> 5. 宣伝文を作ってみた</label></li>
-<li><label><input type="checkbox" id="checkStep6"> 6. 取りこぼし診断を計算した</label></li>
-<li><label><input type="checkbox" id="checkStep7"> 7. 保存できていることとダッシュボードを確認した</label></li>
-</ul>
-<button type="button" id="finishSetupBtn">設定を終えてダッシュボードを見る</button>
-<h3>この無料体験での保存（実際に試せます）</h3>
-<p>設定を変えると、このブラウザの中へ自動保存します。ページを閉じて開き直しても、店の名前、営業時間、席、価格表、店の決まり、声の設定、取り込み候補、スタッフ表示名が戻ります。入力は送信されません。ただし、ブラウザの保存データを消す、別のブラウザや端末で開く、端末が壊れる場合は戻らないため、下の「設定の控えを書き出す」で控えを残してください。</p>
-<p class="small">保存しない物：パスワード、メニュー写真そのもの、声の録音、客側体験の希望内容、確定済み予約の体験データ。写真と声は、この体験では保存も送信もしません。</p>
-<div class="btnRow">
-<button type="button" id="saveNowBtn">今すぐ保存</button>
-<button type="button" class="sub" id="restoreSavedBtn">保存した設定を読み直す</button>
-<button type="button" class="sub" id="exportSettingsBtn">設定の控えを書き出す</button>
-<button type="button" class="danger" id="deleteSavedBtn">この端末の保存を消す</button>
-</div>
-<div id="deleteConfirm" class="dangerConfirm" style="display:none" role="alert">
-<p><strong>この端末に保存した店の設定を消しますか。</strong>消すと画面も初期設定に戻ります。設定の控えを書き出していないと、戻せません。</p>
-<div class="btnRow"><button type="button" class="danger" id="deleteConfirmYes">はい、保存を消す</button><button type="button" class="sub" id="deleteConfirmNo">やめる</button></div>
-</div>
-<div id="deleteResult" class="saveStatus" role="status" aria-live="polite" style="display:none"></div>
-<div style="margin-top:12px"><label>設定の控えから戻す（書き出したファイルを選ぶ）</label><div class="filePick"><label for="importSettingsFile">控えファイルを選ぶ</label><input type="file" id="importSettingsFile" accept="application/json,.json"><span class="fileName" id="importSettingsName">まだ選ばれていません</span></div></div>
-<p class="small">控えファイルには店の設定が入ります。他の店や知らない人に渡さないでください。戻す前に、今の設定と入れ替わることを確認します。</p>
+ <!-- 予約 -->
+ <section class="view" id="view-reservations">
+  <h2>予約</h2><p class="lead">確定した予約と、店の確認が要る希望受付の一覧です。例と、客側テストで確定した分が出ます。</p>
+  <div class="card"><h3>確定した予約</h3><div class="table-wrap"><table><thead><tr><th>日時</th><th>人数</th><th>席</th><th>確認番号</th><th>状態</th><th></th></tr></thead><tbody id="bookingTable"></tbody></table></div></div>
+  <div class="card"><h3>希望受付（店の確認が要るもの）</h3><div class="table-wrap"><table><thead><tr><th>日時</th><th>人数</th><th>理由</th><th>状態</th></tr></thead><tbody id="hopeTable"></tbody></table></div>
+  <p class="small">希望受付は「取れた約束」ではありません。店が確認してから客へ連絡します。</p></div>
+ </section>
 
-<h3>ログインとパスワード（有料版の設計）</h3>
-<p>有料版は店ごとのアカウントを作り、設定と予約データを店のアカウントに保存します。携帯とパソコンなど複数端末で同じ設定を使えます。この無料体験ではアカウントを作らず、実際のメールアドレスやパスワードは集めません。</p>
-<table>
-<tr><th>項目</th><th>やり方</th></tr>
-<tr><td>新規登録</td><td>店のメールアドレスを登録し、確認メールで本人確認をしてから、パスワードと店の初期設定へ進みます</td></tr>
-<tr><td>ログイン</td><td>メールアドレスとパスワードで入ります。パスワードはそのまま保存せず、元に戻せない形に変えて保存します</td></tr>
-<tr><td>二段階認証</td><td>パスワードに加え、認証アプリや端末の確認など、もう1つの確認を使えます。店長アカウントでは最初から有効にする形を基本にします</td></tr>
-<tr><td>パスワード再設定</td><td>登録メールへ期限付きの再設定案内を送ります。古い案内は使えず、再設定後は他の端末のログインを止められます</td></tr>
-<tr><td>ログイン状態</td><td>長く使わないと自動でログアウトします。共用端末では使い終わったら必ずログアウトします</td></tr>
-</table>
-<div class="btnRow">
-<button type="button" class="sub" data-account-flow="login">ログインの流れを見る</button>
-<button type="button" class="sub" data-account-flow="reset">パスワード再設定の流れ</button>
-<button type="button" class="sub" data-account-flow="mfa">二段階認証の流れ</button>
+ <!-- 客側テスト -->
+ <section class="view" id="view-guest">
+  <h2>客側テスト</h2><p class="lead">客の予約希望を入れて、店の設定と決まり通りに「取れる・取れない・希望受付」を判定します。同じ設定・同じ希望なら、いつも同じ判定です。</p>
+  <div class="card"><div class="grid grid3">
+   <div><label for="gDate">希望日</label><input type="date" id="gDate"></div>
+   <div><label for="gTime">希望時間</label><input type="time" id="gTime" value="19:00"></div>
+   <div><label for="gParty">人数</label><input type="number" id="gParty" value="2" min="1" max="100"></div>
+   <div><label for="gSeat">席の希望</label><select id="gSeat"><option value="counter">カウンター</option><option value="table">テーブル</option><option value="private">個室</option><option value="any">どこでもよい</option></select></div>
+   <div><label for="gCourse">コース</label><select id="gCourse"></select></div>
+   <div><label for="gLang">客の言語</label><select id="gLang"></select></div>
+   <div><label for="gPersona">客の様子</label><select id="gPersona"><option value="hurry">急いでいる</option><option value="polite">丁寧だが譲らない</option><option value="anxious">不安で何度も聞く</option><option value="regular">常連</option></select></div>
+   <div><label for="gAllergy">アレルギー相談</label><select id="gAllergy"><option value="no">なし</option><option value="yes">あり（店へ回す）</option></select></div>
+   <div><label for="gNote">その他の希望</label><input type="text" id="gNote" placeholder="例：窓側がよい"></div>
+  </div>
+  <p style="margin-top:16px"><button class="btn" id="judgeBtn">判定する</button></p>
+  <div class="result" id="judgeResult" role="status"></div></div>
+  <div class="card"><h3>対応できる言語（12言語）</h3><div class="chips" id="langChips"></div>
+  <p class="small">設定で有効にした言語だけ確定まで進みます。有効でない言語と12言語の外は、希望受付にして店へ回します。分からないことは作らず、希望受付にします。</p></div>
+ </section>
+
+ <!-- 店の設定 -->
+ <section class="view" id="view-settings">
+  <h2>店の設定</h2><p class="lead">新規の店は、ここから順番に設定してください。設定はこの端末に自動で保存され、閉じて開き直しても残ります。修正もできます。</p>
+  <div class="card"><h3>1. 店の基本</h3><div class="grid grid2">
+   <div><label for="shopName">店の名前</label><input type="text" id="shopName" placeholder="例：さぬき食堂"></div>
+   <div><label for="shopType">店の種類</label><select id="shopType"><option>飲食</option><option>美容</option><option>整体</option><option>宿泊</option></select></div>
+   <div><label for="openTime">営業開始</label><input type="time" id="openTime" value="17:00"></div>
+   <div><label for="closeTime">営業終了</label><input type="time" id="closeTime" value="23:00"></div>
+   <div><label for="closedDay">定休日</label><select id="closedDay"><option value="-1">なし</option><option value="0">日曜</option><option value="1">月曜</option><option value="2">火曜</option><option value="3" selected>水曜</option><option value="4">木曜</option><option value="5">金曜</option><option value="6">土曜</option></select></div>
+   <div><label for="lastReception">予約受付の締切（分前）</label><input type="number" id="lastReception" value="60" min="0" max="1440"></div>
+   <div><label for="tone">言葉遣い</label><select id="tone"><option value="polite">丁寧</option><option value="short">短く結論から</option><option value="warm">温かく丁寧</option></select></div>
+  </div></div>
+  <div class="card"><h3>2. 対応する言語</h3><div class="chips" id="langSettingChips"></div>
+  <p class="small">押して有効・無効を切り替えます。有効な言語だけ、客側テストで確定まで進みます。</p></div>
+  <div class="card"><h3>保存</h3>
+   <p id="saveInfo" class="small">設定を変えると自動で保存します。</p>
+   <p><button class="btn small" id="saveNowBtn">今すぐ保存</button>
+   <button class="btn sub small" id="exportBtn">設定の控えを書き出す</button>
+   <label class="btn sub small" for="importFile" style="display:inline-block;margin:0">控えファイルを選ぶ</label>
+   <input type="file" id="importFile" accept=".json,application/json" hidden>
+   <span class="small" id="importName"></span></p>
+   <p><button class="btn sub small" id="deleteBtn">この端末の保存を消す</button></p>
+   <div class="confirm-box" id="deleteConfirm"><p><strong>本当に、この端末に保存した設定を消しますか？</strong><br>店名・営業時間・席・価格表・決まり・声・取り込み候補・スタッフ表示名が初期設定に戻ります。元に戻せません。</p>
+   <button class="btn small" id="deleteYesBtn">はい、保存を消す</button>
+   <button class="btn sub small" id="deleteNoBtn">やめる</button></div>
+   <p class="msg" id="deleteMsg" role="status"></p>
+   <p class="small">無料テストの保存はこの端末の中だけです。送信しません。パスワード・メニュー写真そのもの・声の録音・客側テストの希望内容は保存しません。別の端末では控えファイルで引き継ぎます。有料版は店のアカウントに保存して複数端末で使える形です（サーバー側は未実装）。</p>
+  </div>
+ </section>
+
+ <!-- 席とレイアウト -->
+ <section class="view" id="view-layout">
+  <h2>席とレイアウト</h2><p class="lead">席の種類ごとの数と、座れる人数を設定します。予約判定はこの数で席の空きを見ます。</p>
+  <div class="card"><div class="grid grid3">
+   <div><label for="counterSeats">カウンター席数</label><input type="number" id="counterSeats" value="6" min="0" max="200"></div>
+   <div><label for="tableSeats">テーブル席数（人数）</label><input type="number" id="tableSeats" value="12" min="0" max="500"></div>
+   <div><label for="privateSeats">個室の人数</label><input type="number" id="privateSeats" value="8" min="0" max="200"></div>
+  </div>
+  <div class="seat-map" id="seatMap"></div>
+  <p class="small">同じ時間に確定した人数の合計が席の人数を超えると、その時間は取れません（二重予約を防ぎます）。</p></div>
+ </section>
+
+ <!-- メニューと価格表 -->
+ <section class="view" id="view-menu">
+  <h2>メニューと価格表</h2><p class="lead">客への答えは、この価格表にある物だけを使います。表にない物は答えず、希望受付にして店へ回します。</p>
+  <div class="card"><h3>価格表</h3><div class="table-wrap"><table><thead><tr><th>商品名</th><th>価格（税込・円）</th><th>説明</th><th>英語の説明</th><th></th></tr></thead><tbody id="menuTable"></tbody></table></div>
+  <p style="margin-top:12px"><button class="btn sub small" id="addMenuBtn">商品を足す</button></p></div>
+  <div class="card"><h3>メニューの取り込み</h3>
+   <p>取り込み方は2つあります。①メニュー写真を読む　②店の人が手で入れる。どちらも確認画面を通ってから価格表に入ります。</p>
+   <p><label class="btn sub small" for="photoFile" style="display:inline-block;margin:0">メニュー写真を選ぶ</label>
+   <input type="file" id="photoFile" accept="image/*" hidden> <span class="small" id="photoName"></span></p>
+   <div id="photoPreview"></div>
+   <p class="small">無料テストでは写真はこの端末に表示するだけです。保存も送信も、実際の読み取りもしません。読み取ったふりはしません。実際の読み取りは有料版で実装します。写真は明るい所で、正面から、メニュー全体が入るように撮ってください。個人情報が写った写真は使わないでください。</p>
+   <h3 style="margin-top:20px">確認画面（候補）</h3>
+   <p class="small"><strong>100%正確な物だけ</strong>承認できます。価格の数字、税込・税別、商品名の一部、説明の欠けなど、少しでも曖昧な物は全部「要確認」になり、自動では価格表に入りません。税別価格も税込に直すまで要確認です（自動で税計算しません）。要確認はその場でも後でも店の人が直せます。</p>
+   <div class="table-wrap"><table><thead><tr><th>商品名</th><th>価格（円）</th><th>税込・税別</th><th>正確さ</th><th>説明</th><th>判定</th><th>承認</th></tr></thead><tbody id="candidateTable"></tbody></table></div>
+   <p style="margin-top:12px"><button class="btn sub small" id="addCandidateBtn">手入力の行を足す</button>
+   <button class="btn small" id="approveBtn">承認した物を価格表へ入れる</button></p>
+   <p class="msg" id="approveMsg" role="status"></p>
+  </div>
+ </section>
+
+ <!-- 店の決まり -->
+ <section class="view" id="view-rules">
+  <h2>店の決まり</h2><p class="lead">店ごとの要求事項とやり方をここに足します。足した決まりは、店が承認した物だけ判定と答えに使います。勝手に学習して増やすことはしません。</p>
+  <div class="card"><div class="grid grid2">
+   <div><label for="privateMin">個室は最少何名から（0で個室なし）</label><input type="number" id="privateMin" value="4" min="0" max="50"></div>
+   <div><label for="courseDeadline">コース予約は何日前まで</label><input type="number" id="courseDeadline" value="2" min="0" max="30"></div>
+   <div><label for="childrenRule">子どもの来店</label><select id="childrenRule"><option>可</option><option>不可</option><option>要相談</option></select></div>
+   <div><label for="petsRule">ペットの同伴</label><select id="petsRule"><option>不可</option><option>可</option><option>要相談</option></select></div>
+   <div><label for="parkingRule">駐車場の案内</label><input type="text" id="parkingRule" value="店の前に2台分あります"></div>
+   <div><label for="paymentRule">支払い方法</label><input type="text" id="paymentRule" value="現金・クレジットカード"></div>
+  </div>
+  <label for="faqRule">よくある質問への答え（店の言い方で）</label>
+  <textarea id="faqRule" rows="3">貸切は20名様から承ります。まずは希望受付でお知らせください。</textarea></div>
+  <div class="card"><h3>決まりを自由に足す</h3>
+   <div class="grid grid2"><div><label for="customRuleText">決まりの内容</label><input type="text" id="customRuleText" placeholder="例：飲み物の持ち込みは不可"></div>
+   <div><label>&nbsp;</label><button class="btn small" id="addRuleBtn">決まりを足す</button></div></div>
+   <ul class="check-list" id="customRuleList"></ul>
+   <p class="small">足した決まりは「テスト」表示で確認してから使います。季節や価格が変わったら、ここを直すと判定と答えに反映します。週に1回、未回答の質問を見て決まりに足すと、店に合った形に育ちます。</p></div>
+ </section>
+
+ <!-- 声 -->
+ <section class="view" id="view-voice">
+  <h2>声</h2><p class="lead">対応する声を選べます。規定の声か、店の人の実際の声かです。</p>
+  <div class="card"><h3>声の選び方</h3>
+   <div class="grid grid2">
+   <div><label for="voiceKind">声の種類</label><select id="voiceKind"><option value="preset-woman">規定の声：丁寧な女性</option><option value="preset-man">規定の声：落ち着いた男性</option><option value="preset-bright">規定の声：明るい声</option><option value="preset-short">規定の声：短く話す声</option><option value="own">店の人の実際の声</option></select></div>
+   <div><label for="voiceLang">サンプルの言語</label><select id="voiceLang"></select></div>
+   <div><label for="voiceSpeed">話す速さ</label><input type="range" id="voiceSpeed" min="0.7" max="1.3" step="0.05" value="1"></div>
+   <div><label for="voicePause">文と文の間</label><input type="range" id="voicePause" min="0" max="1200" step="100" value="400"></div>
+   <div><label for="voicePitch">抑揚</label><input type="range" id="voicePitch" min="0.7" max="1.3" step="0.05" value="1"></div>
+   </div>
+   <p style="margin-top:14px"><button class="btn" id="voicePlayBtn">サンプルを聞く</button> <button class="btn sub" id="voiceStopBtn">止める</button></p>
+   <p class="msg" id="voiceMsg" role="status"></p>
+   <p class="small">無料テストのサンプルは端末の読み上げで、機械的でAI感があります。有料版は店の人の実際の声か自然な声を使い、無料テストとは分けます。聞こえ方は端末によって違います。</p></div>
+  <div class="card"><h3>店の人の声にする流れ</h3>
+   <ol><li>店の人が短い読み上げ文を3文だけ話します。</li><li>その声で、対応マニュアルの文面を読み上げます。</li><li>文は短く結論から、店の言い方を入れ、句読点で間を取り、同じ言い回しを繰り返しません。</li></ol>
+   <label><input type="checkbox" id="voiceConsent" style="width:auto"> 本人の同意があります（同意なしでは使えません）</label>
+   <p class="small">他人の声は使えません。声のデータは契約中だけ保存し、解約時と同意をやめたときに削除します。削除は画面からできます。AIの声であることは、聞かれたら隠しません。なりすましは禁止です。実際の声の登録は有料版で実装します（無料テストでは録音・保存・送信をしません）。</p></div>
+ </section>
+
+ <!-- 宣伝 -->
+ <section class="view" id="view-promo">
+  <h2>宣伝</h2><p class="lead">空き時間や新メニューの宣伝文を作ります。価格は価格表と合わせます。投稿は店が確認してから行います（自動では投稿しません）。</p>
+  <div class="card"><div class="grid grid2">
+   <div><label for="promoType">宣伝の種類</label><select id="promoType"><option value="empty">空き時間のお知らせ</option><option value="new">新メニュー</option><option value="season">季節の商品</option></select></div>
+   <div><label for="promoItem">商品</label><select id="promoItem"></select></div>
+  </div>
+  <p style="margin-top:14px"><button class="btn" id="promoBtn">宣伝文を作る</button></p>
+  <label for="promoJa">日本語</label><textarea class="out" id="promoJa" readonly></textarea>
+  <label for="promoEn">英語</label><textarea class="out" id="promoEn" readonly></textarea>
+  <p class="small">作った文は店が確認してから投稿してください。口コミへの見返りなど、規約に反する使い方はしません。</p></div>
+ </section>
+
+ <!-- 診断 -->
+ <section class="view" id="view-diagnosis">
+  <h2>取りこぼし診断</h2><p class="lead">電話に出られない時間から、取りこぼしている予約と見込み売上を仮定で計算します。売上を保証するものではありません。</p>
+  <div class="card"><div class="grid grid3">
+   <div><label for="dMiss">出られない時間（1日・時間）</label><input type="number" id="dMiss" value="3" min="0" max="24" step="0.5"></div>
+   <div><label for="dDays">営業日数（月）</label><input type="number" id="dDays" value="25" min="1" max="31"></div>
+   <div><label for="dPer">1時間あたりの問い合わせ</label><input type="number" id="dPer" value="1" min="0" step="0.1"></div>
+   <div><label for="dRate">予約につながる割合（%）</label><input type="number" id="dRate" value="40" min="0" max="100"></div>
+   <div><label for="dSpend">平均客単価（円）</label><input type="number" id="dSpend" value="4500" min="0"></div>
+   <div><label for="dParty">平均人数（人）</label><input type="number" id="dParty" value="2.5" min="1" step="0.1"></div>
+  </div>
+  <p style="margin-top:14px"><button class="btn" id="diagBtn">診断する</button></p>
+  <div class="result" id="diagResult" role="status"></div>
+  <p class="small">計算式：回収予約見込み＝出られない時間×営業日数×1時間あたり問い合わせ×予約につながる割合。見込み売上＝回収予約見込み×平均客単価×平均人数。これは仮定の計算です。</p></div>
+ </section>
+
+ <!-- アカウントとセキュリティ -->
+ <section class="view" id="view-account">
+  <h2>アカウントとセキュリティ</h2><p class="lead">セキュリティが一番大事です。IDとパスワードをどこで入れ、どう保存し、誰が何を守るかを示します。</p>
+  <div class="card"><h3>申込・ログインの体験（実際に動きます）</h3>
+   <p class="small">IDとパスワードの入れる場所：申込は申込画面、次からはログイン画面、変更はログイン後の管理画面の設定欄です。無料テストでは実際のパスワードを送信も保存もしません。体験の間だけ、この画面の中で確かめます。</p>
+   <div class="grid grid2">
+   <div><label for="suEmail">申込：メールアドレス</label><input type="email" id="suEmail" placeholder="shop@example.jp" autocomplete="off"></div>
+   <div><label for="suPass">申込：パスワード（8文字以上）</label><input type="password" id="suPass" autocomplete="new-password"></div>
+   </div>
+   <p><button class="btn small" id="signupBtn">申込を試す</button></p>
+   <p class="msg" id="signupMsg" role="status"></p>
+   <div class="grid grid3">
+   <div><label for="liEmail">ログイン：メールアドレス</label><input type="email" id="liEmail" autocomplete="off"></div>
+   <div><label for="liPass">ログイン：パスワード</label><input type="password" id="liPass" autocomplete="current-password"></div>
+   <div><label for="liCode">二段階認証の数字</label><input type="text" id="liCode" inputmode="numeric" autocomplete="one-time-code"></div>
+   </div>
+   <p><button class="btn small" id="loginBtn">ログインを試す</button></p>
+   <p class="msg" id="loginMsg" role="status"></p>
+   <div class="grid grid2">
+   <div><label for="cpCurrent">パスワード変更：現在のパスワード</label><input type="password" id="cpCurrent" autocomplete="current-password"></div>
+   <div><label for="cpNew">パスワード変更：新しいパスワード（8文字以上）</label><input type="password" id="cpNew" autocomplete="new-password"></div>
+   </div>
+   <p><button class="btn small" id="changePassBtn">パスワード変更を試す</button></p>
+   <p class="msg" id="changePassMsg" role="status"></p>
+  </div>
+  <div class="card"><h3>スタッフと権限</h3>
+   <div class="grid grid3">
+   <div><label for="staffName">スタッフ表示名</label><input type="text" id="staffName" placeholder="例：店長"></div>
+   <div><label for="staffRole">権限</label><select id="staffRole"><option>店長（全部）</option><option>管理スタッフ</option><option>スタッフ（予約確認だけ）</option><option>閲覧だけ</option></select></div>
+   <div><label>&nbsp;</label><button class="btn small" id="addStaffBtn">スタッフを足す</button></div>
+   </div>
+   <ul class="check-list" id="staffList"></ul>
+   <p class="small">退職した人は削除してログインを止めます。店長交代もここから行います。無料テストでは表示名だけをこの端末に保存します。</p></div>
+  <div class="card"><h3>セキュリティの分担</h3>
+   <div class="table-wrap"><table><tr><th>誰が</th><th>何を守るか</th></tr>
+   <tr><td>仕組み側</td><td>通信の暗号化（途中で読めない形にする）、店ごとにデータを分けて他の店から見えない形、パスワードをそのまま保存せず読めない形に変えて保存（運営側も見られません）、不正ログイン対策、操作記録、控え</td></tr>
+   <tr><td>店側</td><td>パスワードを使い回さない、二段階認証を使う、退職者を削除する、使い終わったらログアウトする</td></tr>
+   </table></div>
+   <p class="small">客の個人情報は必要最小限にします。メニュー写真は確認後削除を基本とし、声は同意がある場合だけ契約中保存します。保存期間と削除方法は申込前に明示します。無料体験ではIDもパスワードも集めません。有料版のアカウント・ログイン・パスワード保存のサーバー側実装と規約・決済は未実装です。案と実装を混ぜません。</p></div>
+  <div class="card"><h3>ダウンロード後の管理</h3>
+   <p>管理は店が自分で管理画面で行います。設定・修正、予約確認、月次レポート確認、スタッフ管理、データ書き出し、解約まで画面でできます。更新は自動で、再ダウンロードは不要です。設定と予約データは更新後も残ります。携帯のホーム画面に追加してアプリのように使えます。端末を変えた時は控えファイルで引き継ぎます。困ったときは自動案内とマニュアル、障害時は画面でお知らせします。解約前と解約後30日間はデータを書き出せて、その後は削除します。</p></div>
+ </section>
+
+ <!-- マニュアル -->
+ <section class="view" id="view-manual">
+  <h2>マニュアル</h2><p class="lead">無料版も有料版も、使い方マニュアル付きです。分からない所はここを見てください。</p>
+  <details open><summary>始め方</summary><p>新規の店は「店の設定」から順番に設定してください。1店の基本、2対応言語、3席とレイアウト、4メニューと価格表、5店の決まり、6声、7客側テスト。ダッシュボードの進み具合で残りが分かります。全部終えると100%です。</p></details>
+  <details><summary>設定の意味と入力例</summary><p>営業開始・終了は予約を受け付ける時間です。例：17:00〜23:00。定休日はその曜日の予約を取れません。予約受付の締切は、開始の何分前まで受けるかです。例：60分前。言葉遣いは客への答えの形です。急いでいる客には短く結論から、不安な客には確認を丁寧に、外国人客には母語で答えます。</p></details>
+  <details><summary>保存と修正</summary><p>設定を変えると自動で保存し、保存日時を表示します。閉じて開き直しても戻ります。修正はそのまま直してください。控えファイルの書き出しと読み戻しで、端末を変えた時も引き継げます。保存を消す時は画面内の確認で「はい、保存を消す」を押してください。完了表示が出て、初期設定に戻ります。</p></details>
+  <details><summary>ログインとパスワード</summary><p>申込画面でメールとパスワードを設定し、次からはログイン画面で入ります。パスワードはそのまま保存せず、読めない形に変えて保存するので、運営側も見られません。二段階認証は、パスワードに加えて数字の確認を足す仕組みです。パスワード再設定は期限付きです。他の端末からのログアウトと自動ログアウトもあります。無料テストではIDもパスワードも集めません。</p></details>
+  <details><summary>セキュリティとプライバシー</summary><p>店ごとにデータを分け、他の店からは見えません。通信は暗号化します。客の個人情報は必要最小限です。写真は確認後削除を基本とし、声は同意がある場合だけ契約中保存して、解約時と同意をやめたときに削除します。保存期間と削除方法は申込前に明示します。</p></details>
+  <details><summary>ダッシュボードの見方</summary><p>一番上の赤い帯が今日やることです。数字カードは今日の予約、回収できた予約、見込み売上です。見込み売上は回収予約数×平均客単価×平均人数の仮定計算で、実際の売上とは分けて見ます。今日の予約は時間順です。</p></details>
+  <details><summary>予約判定の決まり</summary><p>定休日、営業時間外、席の人数超え、個室の最少人数未満、コース締切を過ぎた希望は「取れない」と理由付きで答えます。アレルギー相談、有効でない言語、価格表にない物は「希望受付」にして店へ回します。取れる時は確認番号を出します。同じ設定・同じ希望ならいつも同じ判定です。設定の間違いや曖昧な希望では確定せず、希望受付にします。100%確実とは言いません。</p></details>
+  <details><summary>メニュー取り込み</summary><p>写真を読む方法と手入力の2つがあります。確認画面で、100%正確な物だけ承認できます。曖昧な物は全部「要確認」で、店の人が直してから承認します。承認した物だけ価格表に入り、客への答えに使います。</p></details>
+  <details><summary>店に合った形に育てる</summary><p>最初の1週間は希望受付と未回答の質問を毎日見てください。答えられなかった質問は「店の決まり」に足し、テストしてから使います。間違えたら直して戻せます。週に1回見直し、季節や価格の変更も反映します。店が承認した物だけ増えます。</p></details>
+  <details><summary>宣伝文の作り方</summary><p>空き時間、新メニュー、季節の商品から選び、価格表の価格で日本語と英語の文を作ります。投稿は店が確認してから行います。口コミへの見返りなど規約に反する使い方はしません。</p></details>
+  <details><summary>困ったとき</summary><p>設定が戻らない時は、保存日時表示を確認してください。判定が思った通りでない時は、定休日・営業時間・席・個室最少人数・コース締切を見直してください。声が聞けない時は端末の読み上げ設定を確認してください。分からない時は希望受付にして店へ回す形が安全です。</p></details>
+  <details><summary>料金・解約・返金</summary><p>無料テストは0円で、申込も決済もありません。有料版案は月額4,980円＋回収予約1件300円です。回収できた予約1件ごとに300円で、回収できなければその分はかかりません。税込・税別は申込開始時に明示します。解約は画面で即時に完了し、引き止め画面は出しません。返金条件は申込前に大きく明示します。有料版は準備中で、申込と決済は受け付けていません。</p></details>
+  <details><summary>個人情報の扱い</summary><p>無料テストでは個人情報を集めません。設定はこの端末の中だけに保存し、送信しません。有料版では、集める情報、保存期間、削除方法を申込前に明示します。解約後は書き出し期間の後に削除します。</p></details>
+  <details><summary>できること・できないこと</summary><p>できること：閉まっている時間の予約希望を12言語で受ける、店の決まり通りに判定する、回収予約数と見込み売上を毎月数字で出す、宣伝文を作る。できないこと：アレルギーの判断、価格表にない物の答え、100%確実な確定。分からないことは希望受付にして店へ回します。</p></details>
+ </section>
+ <footer>取りこぼし回収AI 無料テスト　有料版案 月額4,980円＋回収予約1件300円（準備中・申込と決済は受け付けていません）　<a href="https://sanukitrading2026-hub.github.io/ebay-store/recovery-home/">専用ホームページ</a></footer>
 </div>
-<div class="result wait" id="accountFlowResult"></div>
-
-<h3>申込・ログインを実際に試す（体験）</h3>
-<div class="honest"><strong>ここは体験です。</strong>実際のIDもパスワードも送信・保存しません。入力したパスワードはこの画面の中だけで「読めない形」に変えて比べ、欄はすぐ空にします。本物のパスワードは入れないでください。有料版を始める前に、サーバー側の実装と規約が必要です。今はまだ未実装です。</div>
-<p><strong>どこで入れるか：</strong>新規申込は申込画面でメールアドレスとパスワードを設定します。次からはログイン画面で入れます。パスワード変更は、ログイン後の管理画面の設定欄で行います。</p>
-<h4>1. 新規申込（体験）</h4>
-<div class="grid">
-<div><label>メールアドレス（体験用）</label><input type="email" id="demoEmail" placeholder="例：shop@example.jp" autocomplete="off"></div>
-<div><label>パスワード（体験用・8文字以上）</label><input type="password" id="demoPw" autocomplete="new-password"></div>
 </div>
-<button type="button" id="demoSignupBtn">申込を試す</button>
-<div class="result wait" id="demoSignupResult"></div>
-<h4>2. ログインと二段階認証（体験）</h4>
-<div class="grid">
-<div><label>メールアドレス</label><input type="email" id="demoLoginEmail" autocomplete="off"></div>
-<div><label>パスワード</label><input type="password" id="demoLoginPw" autocomplete="current-password"></div>
-<div><label>二段階認証の数字（申込時に表示された例）</label><input type="text" id="demoCode" inputmode="numeric" autocomplete="one-time-code"></div>
-</div>
-<button type="button" id="demoLoginBtn">ログインを試す</button>
-<div class="result wait" id="demoLoginResult"></div>
-<h4>3. パスワード変更（体験）</h4>
-<div class="grid">
-<div><label>今のパスワード</label><input type="password" id="demoOldPw" autocomplete="current-password"></div>
-<div><label>新しいパスワード（8文字以上）</label><input type="password" id="demoNewPw" autocomplete="new-password"></div>
-</div>
-<button type="button" id="demoChangeBtn">パスワード変更を試す</button>
-<div class="result wait" id="demoChangeResult"></div>
-<h3>セキュリティは誰が守るか</h3>
-<table>
-<tr><th>守る側</th><th>やること</th></tr>
-<tr><td>仕組み側</td><td>通信を暗号化する。店ごとにデータを分け、他の店から見えなくする。パスワードはそのまま保存せず読めない形に変えて保存するので、運営側も客のパスワードを見られません。不正ログインを止める仕組み、操作記録、データの控えを用意します</td></tr>
-<tr><td>店側</td><td>他のサービスと同じパスワードを使い回さない。二段階認証を使う。退職したスタッフはすぐ削除する。共用端末ではログアウトする</td></tr>
-</table>
-<p class="small">無料体験ではIDもパスワードも集めません。有料版開始前に、サーバー側でアカウント・暗号化・控えを実装し、利用規約と個人情報の扱いを決める必要があります。そこは未実装です。</p>
-
-<h3>スタッフの権限と管理（体験）</h3>
-<p>有料版では、店長がスタッフを招待し、権限を分けます。退職したら店長がその人を削除し、その人のログインも止めます。ここでは表示名だけを端末内に保存して、追加・削除を試せます。メールアドレスやパスワードは入れないでください。</p>
-<div class="grid">
-<div><label>権限の見え方を試す</label><select id="rolePreview"><option value="owner">店長：全部できる</option><option value="manager">管理スタッフ：設定と予約確認</option><option value="staff">スタッフ：予約確認だけ</option><option value="viewer">閲覧だけ：レポート確認</option></select></div>
-<div><label>スタッフ表示名（例：Aさん）</label><input type="text" id="staffName" placeholder="個人名は入れないでください"></div>
-<div><label>スタッフ権限</label><select id="staffRole"><option value="manager">管理スタッフ</option><option value="staff">スタッフ（予約確認だけ）</option><option value="viewer">閲覧だけ</option></select></div>
-</div>
-<button type="button" class="sub" id="addStaffBtn">スタッフ表示名を追加する（体験）</button>
-<div id="rolePreviewResult" class="roleBox"></div>
-<div id="staffList" class="small" style="margin-top:10px"></div>
-<table>
-<tr><th>権限</th><th>できること</th><th>できないこと</th></tr>
-<tr><td>店長</td><td>設定、料金、スタッフ招待・削除、データ書き出し、解約</td><td>他の店のデータを見ること</td></tr>
-<tr><td>管理スタッフ</td><td>設定修正、予約確認、月次レポート確認</td><td>料金、解約、店長の削除</td></tr>
-<tr><td>スタッフ</td><td>予約と希望受付の確認</td><td>設定変更、料金、データ書き出し</td></tr>
-<tr><td>閲覧だけ</td><td>月次レポートの確認</td><td>予約や設定の変更</td></tr>
-</table>
-
-<h3>ダウンロード・インストール後の管理方法</h3>
-<ul>
-<li><strong>管理画面で店が自分で管理します。</strong>設定・修正、予約と希望受付の確認、月次レポート確認、スタッフ追加・削除、データ書き出し、解約まで店側でできます。運営側が店ごとに手作業で直す形にはしません。</li>
-<li><strong>更新は自動です。</strong>ウェブページ型のため、店が再ダウンロードし直す必要はありません。更新後も設定と予約データは残ります。大きな変更は事前に画面とメールで知らせます。</li>
-<li><strong>携帯のホーム画面に追加できます。</strong>iPhoneはSafariの共有ボタンから「ホーム画面に追加」、AndroidはChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。アイコンから管理画面を開けます。</li>
-<li><strong>端末を変えた時：</strong>有料版は新しい端末でログインすれば同じ店の設定が開きます。無料版は設定の控えを書き出し、新しい端末で控えから戻します。</li>
-<li><strong>控え：</strong>設定と予約データは管理画面から書き出せます。書き出したファイルは店の大切な情報として保管し、知らない人に渡さないでください。</li>
-<li><strong>困ったとき：</strong>まず画面の自動案内とよくある質問を見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にして、間違って約束しません。</li>
-<li><strong>解約時：</strong>解約前に設定と予約データを書き出せます。設計案として、解約後30日間は書き出しだけできる期間を置き、その後に店のデータを削除します。最終条件は申込前に大きく表示します。</li>
-</ul>
-
-<h3>プライバシーとセキュリティ</h3>
-<table>
-<tr><th>守り方</th><th>意味とやり方</th></tr>
-<tr><td>店ごとにデータを分ける</td><td>店のアカウントごとに設定と予約データを分け、他の店からは見えません。スタッフも自分の店の権限範囲だけ見られます</td></tr>
-<tr><td>通信の暗号化</td><td>暗号化とは、途中で読めない形に変えて送ることです。ログインと管理画面は暗号化された通信を使います</td></tr>
-<tr><td>保存時の保護</td><td>有料版の保存データは暗号化して守る設計にします。パスワードはそのまま保存せず、元に戻せない形で保存します</td></tr>
-<tr><td>客の個人情報</td><td>予約に必要な最小限だけにします。不要な情報は集めず、保存期間と削除方法を申込前に明記します</td></tr>
-<tr><td>写真と声</td><td>メニュー写真は読み取りと確認に必要な間だけ扱い、確認後削除を基本にします。声は本人の同意がある場合だけ契約中保存し、同意撤回・解約時に削除します</td></tr>
-<tr><td>操作記録</td><td>誰がいつ設定を変えたか、スタッフを追加・削除したかを記録し、店長が確認できます。設計案として1年間保存し、最終条件は申込前に明記します</td></tr>
-<tr><td>保存期間と削除</td><td>設定は利用中保存します。予約データ、操作記録、写真、声の保存期間と削除方法は申込前に明記し、画面から削除や書き出しができる形にします。法律で保存が必要な記録は、その範囲だけ分けます</td></tr>
-<tr><td>不正ログイン対策</td><td>二段階認証、ログイン試行の制限、パスワード再設定時の他端末ログアウト、退職者削除で守ります</td></tr>
-</table>
-<p class="small">セキュリティに絶対はありません。だからこそ、権限を分け、記録を残し、異常があれば知らせ、店がすぐパスワード変更とスタッフ削除をできる形にします。</p>
-</div>
-
-<div class="card" id="settingsCard">
-<h2>1. 店ごとの設定（体験用）</h2>
-<p class="small">設定を変えると、下の予約判定がその場で変わり、このブラウザの中へ自動保存します。送信はされません。ページを閉じて開き直しても設定が戻ります。</p>
-<div class="grid">
-<div><label>開店時間</label><input type="time" id="open" value="17:00"></div>
-<div><label>閉店時間</label><input type="time" id="close" value="23:00"></div>
-<div><label>定休日</label><select id="closedDay"><option value="-1">なし</option><option value="0">日曜</option><option value="1">月曜</option><option value="2">火曜</option><option value="3" selected>水曜</option><option value="4">木曜</option><option value="5">金曜</option><option value="6">土曜</option></select></div>
-<div><label>席数（同じ時間枠の上限）</label><input type="number" id="seats" value="12" min="1" max="200"></div>
-<div><label>時間枠（分）</label><select id="slotMin"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></div>
-<div><label>1組の人数上限</label><input type="number" id="maxParty" value="6" min="1" max="50"></div>
-<div><label>受け付けるコース</label><select id="course"><option value="standard">通常コース</option><option value="premium">プレミアムコース</option><option value="none">コースなし（席のみ）</option></select></div>
-<div><label>予約を受け付けない時間（開始）</label><input type="time" id="blackStart" value="21:00"></div>
-<div><label>予約を受け付けない時間（終了）</label><input type="time" id="blackEnd" value="22:00"></div>
-<div><label>受付終了（閉店の何分前まで受けるか）</label><input type="number" id="lastAccept" value="60" min="0" max="720"></div>
-<div><label>コースの最少人数</label><input type="number" id="courseMin" value="1" min="1" max="50"></div>
-<div><label>キャンセル条件（何時間前まで無料）</label><input type="number" id="cancelHours" value="24" min="0" max="168"></div>
-<div><label>店の言葉遣い</label><select id="tone"><option value="polite">丁寧</option><option value="friendly">親しみ</option><option value="short">短く</option></select></div>
-</div>
-<h3>対応言語（12言語）</h3>
-<p class="small">店が答えられる言語にチェックを入れます。対応言語は日本語、英語、中国語（簡体・繁体）、韓国語、タイ語、ベトナム語、インドネシア語、スペイン語、フランス語、ドイツ語、ポルトガル語です。チェックのない言語と、この12言語にない言語は、確定せず希望受付にして店へつなぎます。</p>
-<div class="grid">
-<label class="check"><input type="checkbox" id="langJa" checked> 日本語</label>
-<label class="check"><input type="checkbox" id="langEn" checked> English（英語）</label>
-<label class="check"><input type="checkbox" id="langZhHans"> 简体中文（中国語・簡体）</label>
-<label class="check"><input type="checkbox" id="langZhHant"> 繁體中文（中国語・繁体）</label>
-<label class="check"><input type="checkbox" id="langKo"> 한국어（韓国語）</label>
-<label class="check"><input type="checkbox" id="langTh"> ไทย（タイ語）</label>
-<label class="check"><input type="checkbox" id="langVi"> Tiếng Việt（ベトナム語）</label>
-<label class="check"><input type="checkbox" id="langId"> Bahasa Indonesia（インドネシア語）</label>
-<label class="check"><input type="checkbox" id="langEs"> Español（スペイン語）</label>
-<label class="check"><input type="checkbox" id="langFr"> Français（フランス語）</label>
-<label class="check"><input type="checkbox" id="langDe"> Deutsch（ドイツ語）</label>
-<label class="check"><input type="checkbox" id="langPt"> Português（ポルトガル語）</label>
-</div>
-<h3>店へつなぐ設定</h3>
-<label class="check"><input type="checkbox" id="allergyHandoff" checked> アレルギー等の相談は店へつなぐ（AIは判断しない）</label>
-<h3>店の種類（初期設定が変わります）</h3>
-<select id="shopType"><option value="food">飲食</option><option value="beauty">美容</option><option value="seitai">整体</option><option value="hotel">宿泊</option></select>
-<h3>店の決まりを追加する（テスト表示）</h3>
-<p class="small"><span class="tag">テスト</span>追加した決まりは、客側の体験で試してから使います。合わなければ直して試し直します。</p>
-<div class="grid">
-<div><label>個室は最少何名から（0で個室なし）</label><input type="number" id="privateMin" value="4" min="0" max="50"></div>
-<div><label>コース予約は何日前まで</label><input type="number" id="courseLead" value="2" min="0" max="30"></div>
-<div><label>駐車場案内</label><input type="text" id="parking" value="店の前に3台あります"></div>
-<div><label>支払い方法</label><input type="text" id="payment" value="現金とカードが使えます"></div>
-</div>
-<label class="check"><input type="checkbox" id="childrenOk" checked> 子連れ可</label>
-<label class="check"><input type="checkbox" id="petsOk"> ペット可</label>
-<label class="check"><input type="checkbox" id="byobOk"> 持ち込み可</label>
-<h3>よくある質問と答えを追加する</h3>
-<div class="grid">
-<div><label>質問</label><input type="text" id="faqQ" value="駐車場はありますか"></div>
-<div><label>答え</label><input type="text" id="faqA" value="店の前に3台あります"></div>
-</div>
-<h3>例外対応・言葉遣いを追加する</h3>
-<div class="grid">
-<div><label>例外対応（例：大人数は希望受付）</label><input type="text" id="exceptionNote" value="大人数は希望受付にして店が確認"></div>
-<div><label>店の言い方（例：いつもありがとうございます）</label><input type="text" id="shopPhrase" value="いつもありがとうございます"></div>
-</div>
-</div>
-
-
-<div class="card" id="voice">
-<h2>2. 対応する声の設定（体験）</h2>
-<p>声は2つから選べます。ツールに入っている規定の声か、店の人の実際の声です。実際の声は、本人が短い文を少し話すだけで、その声で対応マニュアルの文面を読み上げる形にします。</p>
-<div class="honest"><strong>正直に書きます。</strong>この無料体験の声サンプルは、この端末の読み上げ機能を使います。機械的で、AI感のある声に聞こえます。これは有料版の声ではありません。有料版は、店の人の実際の声か、自然に話す声を使う形にします。無料体験では録音・保存・送信をしません。</div>
-<h3>声の選び方</h3>
-<table><tr><th>選び方</th><th>向いている店</th><th>やること</th></tr>
-<tr><td>店の人の実際の声（有料版）</td><td>いつもの店の人の声で受けたい店</td><td>本人が同意し、短い文を少し話すだけ。その声で対応文を読み上げ、店が聞いて確認してから使います</td></tr>
-<tr><td>自然な規定の声（有料版）</td><td>録音したくない店、担当が交代する店</td><td>声の種類と速さ・間を選んで聞き比べ、店の言葉遣いに合う物を選びます</td></tr>
-<tr><td>無料体験のサンプル</td><td>文の短さと間の感じだけ確かめたい店</td><td>端末の読み上げで聞きます。声そのものは機械的です</td></tr></table>
-<div class="grid">
-<div><label>声の種類</label><select id="voiceType">
-<option value="politeFemale">規定の声：丁寧な女性</option>
-<option value="calmMale">規定の声：落ち着いた男性</option>
-<option value="bright">規定の声：明るい声</option>
-<option value="shortVoice">規定の声：短く話す声</option>
-<option value="own">店の人の実際の声（本人の同意が必須）</option>
-</select></div>
-<div><label>話す速さと間</label><select id="voicePace">
-<option value="slow">ゆっくり、間を多めに</option>
-<option value="normal" selected>普通の速さ、自然な間</option>
-<option value="fast">短く、少し速めに</option>
-</select></div>
-<div><label>サンプルの言語（12言語）</label><select id="voiceLang"><option value="ja-JP">日本語</option><option value="en-US">English（英語）</option><option value="zh-CN">简体中文（中国語・簡体）</option><option value="zh-TW">繁體中文（中国語・繁体）</option><option value="ko-KR">한국어（韓国語）</option><option value="th-TH">ไทย（タイ語）</option><option value="vi-VN">Tiếng Việt（ベトナム語）</option><option value="id-ID">Bahasa Indonesia（インドネシア語）</option><option value="es-ES">Español（スペイン語）</option><option value="fr-FR">Français（フランス語）</option><option value="de-DE">Deutsch（ドイツ語）</option><option value="pt-PT">Português（ポルトガル語）</option></select></div>
-</div>
-<label class="check" style="margin-top:10px"><input type="checkbox" id="voiceShopPhrase" checked> 店の言い方を文の始めに入れる</label>
-<label class="check"><input type="checkbox" id="voiceShort" checked> 文を短くして、結論を先に言う</label>
-<label class="check"><input type="checkbox" id="voicePause" checked> 句読点で間を取る</label>
-<div style="margin-top:12px"><label>読み上げサンプルの文（変えられます）</label><input type="text" id="voiceSample" value="今夜7時、2名様ですね。お席、取れました。"></div>
-<button type="button" id="voicePlayBtn">規定の声のサンプルを聞く</button>
-<button type="button" class="sub" id="voiceStopBtn">読み上げを止める</button>
-<div class="result wait" id="voiceResult"></div>
-<h3>店の人の実際の声にする流れ</h3>
-<ol>
-<li>声を使う本人が、自分の声を使うことに同意します。他人の声は使えません。</li>
-<li>本人が、次の短い読み上げ文を少し話します。長い録音はいりません。</li>
-<li>その声で、対応マニュアルの文面（予約確定、取れない場合の案内、代替時間の提案など）を読み上げます。</li>
-<li>店がサンプルを聞いて確認してから使い始めます。合わなければ規定の声に戻せます。</li>
-</ol>
-<p><strong>読み上げ文の例</strong></p>
-<ol>
-<li>「はい、ありがとうございます。ご予約ですね。いつ、何名様ですか。」</li>
-<li>「すみません、その時間はもういっぱいで。7時なら空いてますが、いかがですか。」</li>
-<li>「承りました。まだ確定ではないので、店で確認してご連絡しますね。」</li>
-<li>「お待たせしました。今夜7時、2名様でお席を取っておきます。」</li>
-</ol>
-<p class="small">同じ言い回しを繰り返さず、確定・取れない・希望受付で言い方を変えます。文は短く、結論を先に言います。</p>
-<label class="check"><input type="checkbox" id="voiceConsent"> 体験の確認：声を使うのは本人で、本人の同意がある場合だけにします（この体験では録音・保存・送信はしません）</label>
-<h3>客の性格・店の言葉遣いと声の組み合わせ</h3>
-<table>
-<tr><th>相手・設定</th><th>文と声の合わせ方</th></tr>
-<tr><td>急いでいる人／言葉遣い「短く」</td><td>結論だけ短く言い、間を少なく、少し速めに話します</td></tr>
-<tr><td>不安で何度も確認する人</td><td>ゆっくり話し、確定か希望受付かと確認番号をはっきり言います</td></tr>
-<tr><td>丁寧だが譲らない人</td><td>丁寧な声で、理由と代替時間を順番に言います</td></tr>
-<tr><td>外国人客</td><td>客の言語に合わせた声で、短い文に分けて話します。対応言語は日本語、英語、中国語（簡体・繁体）、韓国語、タイ語、ベトナム語、インドネシア語、スペイン語、フランス語、ドイツ語、ポルトガル語です。対応できない言語は希望受付にして店へつなぎます</td></tr>
-<tr><td>言葉遣い「親しみ」</td><td>店の言い方を入れ、明るい声か店の人の声で話します</td></tr>
-</table>
-<h3>AI感を出さない決まり</h3>
-<ul>
-<li>文は短くします。結論を先に言い、長い説明を続けません。</li>
-<li>店の言い方を入れます。どの店でも同じ文にしません。</li>
-<li>句読点で間を取り、速すぎず、抑揚を付けすぎません。</li>
-<li>同じ言い回しを繰り返さず、確定・希望受付・取れない場合で言い方を変えます。</li>
-<li>分からないことは作らず、希望受付にして店へつなぎます。</li>
-</ul>
-<p class="small">ただし、AI音声であることは聞かれたら隠さず答えます。本人になりすます形にはしません。声のデータは契約中のみ保存し、解約したときと同意をやめたときに消します。削除は画面から申し込めます。</p>
-</div>
-
-<div class="card" id="layoutCard">
-<h2>3. 店のレイアウトと商品・価格表（追加・変更できます）</h2>
-<p class="small"><span class="tag">テスト</span>変更したら客側の体験で試してから使います。回答と判定は、ここに入れたデータから直接出します。</p>
-<h3>席の種類と席数</h3>
-<div class="grid">
-<div><label>カウンター席数</label><input type="number" id="seatCounter" value="6" min="0" max="100"></div>
-<div><label>テーブル席数</label><input type="number" id="seatTable" value="12" min="0" max="200"></div>
-<div><label>個室席数</label><input type="number" id="seatPrivate" value="8" min="0" max="100"></div>
-<div><label>カウンターの1組上限</label><input type="number" id="counterMax" value="2" min="1" max="20"></div>
-</div>
-<div id="layoutView" class="small"></div>
-<h3>商品・メニュー価格表と説明</h3>
-<div id="menuEditor"></div>
-<p class="small">説明にない材料・アレルギー情報は断定せず、店へつなぎます。価格表にない物は答えず、店へつなぎます。</p>
-<h3>商品・価格・説明の取り込み（2つの方式）</h3>
-<p><strong>決まり：100%正確に入った物だけを承認候補にします。</strong>価格の数字、税込・税別、商品名の一部、説明の欠けなど、少しでも曖昧な物は全て「要確認」にして、自動では価格表に入れません。要確認の物は店側の人が後で修正できます。承認した物だけが価格表に入り、客への回答に使われます。要確認のままの物は回答に使いません。</p>
-<div class="grid">
-<div><label>取り込み方式</label><select id="importMethod"><option value="photo">写真で取り込む方式</option><option value="manual">自分で記入する方式</option></select></div>
-</div>
-<div id="photoImportPanel">
-<h4>写真で取り込む方式</h4>
-<p class="small">有料版では、店のメニュー表の写真から商品名・価格・説明を読み取り、下の確認画面に一覧で出します。<strong>この無料体験では実際の読み取りはしません。</strong>写真はこの端末の中だけで表示し、保存も送信もしません。読み取ったふりはしません。下の一覧は、確認画面の形を示す例です。</p>
-<label>メニュー表の写真を選ぶ（複数枚可）</label><div class="filePick"><label for="menuPhoto">写真を選ぶ</label><input type="file" id="menuPhoto" accept="image/*" multiple><span class="fileName" id="menuPhotoName">まだ選ばれていません</span></div>
-<button class="sub" id="clearPhotoBtn" type="button">選んだ写真を消す</button>
-<div id="photoPreview" class="photoPreview"></div>
-<div id="photoStatus" class="small">写真はまだ選ばれていません。選んでも保存・送信されません。</div>
-<p class="small"><strong>写真の撮り方：</strong>明るい場所で、メニュー表の正面から、全体が入るように撮ります。光の反射で文字が白くならないようにし、斜めから撮りません。メニューが多い店は、ページごとに分けて複数枚撮ります。人の顔、住所、電話番号など個人情報が写った写真は使わないでください。</p>
-</div>
-<div id="manualImportPanel" style="display:none">
-<h4>自分で記入する方式</h4>
-<p class="small">写真を使わず、店の人が商品名・価格・税込か税別か・説明を自分で記入できます。記入した物も、下の確認画面を通してから価格表に入れます。空欄や曖昧な所がある物は要確認のままです。</p>
-</div>
-<h4>読み取り・記入結果の確認画面（例）</h4>
-<p class="small">1つずつ確認してください。正確さが「100%正確」で、商品名・価格・税込価格・説明が全部入った物だけ、承認のチェックができます。要確認の物は、その場でも後でも直せます。直す前と直した後が分かるように、比較表示を出します。</p>
-<div id="importCandidates"></div>
-<button class="sub" id="addCandidateBtn" type="button">自分で記入する行を足す</button>
-<button class="sub" id="compareImportBtn" type="button">取り込む前と後を比べる</button>
-<button id="approveImportBtn" type="button">承認した物だけ価格表に入れる</button>
-<div class="result wait" id="importCompare"></div>
-<p class="small">価格が読めない物、税込・税別が分からない物、税別価格のままの物、商品名の一部が曖昧な物、説明が欠けた物は「要確認」です。店側の人が正しい内容に直し、正確さを「100%正確」にしてから承認してください。承認していない物と要確認の物は、価格表にも客への回答にも使いません。</p>
-</div>
-
-<div class="card" id="guestCard">
-<h2>4. 客側の体験（テスト）</h2>
-<div class="grid">
-<div><label>客のタイプ</label><select id="persona">
-<option value="hurry">急いでいる人</option>
-<option value="polite">丁寧だが譲らない人</option>
-<option value="anxious">不安で何度も確認する人</option>
-<option value="foreign">外国人客</option>
-</select></div>
-<div><label>客の言語</label><select id="guestLang"><option value="ja">日本語</option><option value="en">English（英語）</option><option value="zh-Hans">简体中文（中国語・簡体）</option><option value="zh-Hant">繁體中文（中国語・繁体）</option><option value="ko">한국어（韓国語）</option><option value="th">ไทย（タイ語）</option><option value="vi">Tiếng Việt（ベトナム語）</option><option value="id">Bahasa Indonesia（インドネシア語）</option><option value="es">Español（スペイン語）</option><option value="fr">Français（フランス語）</option><option value="de">Deutsch（ドイツ語）</option><option value="pt">Português（ポルトガル語）</option><option value="other">その他の言語（対応外の例）</option></select></div>
-<div><label>希望日</label><input type="date" id="date"></div>
-<div><label>希望時間</label><input type="time" id="time" value="19:00"></div>
-<div><label>人数</label><input type="number" id="party" value="2" min="1" max="50"></div>
-<div><label>希望コース</label><select id="wantCourse"><option value="standard">通常コース</option><option value="premium">プレミアムコース</option><option value="none">コースなし（席のみ）</option></select></div>
-</div>
-<div class="grid" style="margin-top:10px">
-<div><label>席の希望</label><select id="seatType"><option value="counter">カウンター</option><option value="table" selected>テーブル</option><option value="private">個室</option></select></div>
-<div><label>質問（任意）</label><select id="guestQ"><option value="">なし</option><option value="parking">駐車場はありますか</option><option value="payment">支払い方法は</option><option value="faq">よくある質問の内容</option><option value="menu1">商品1の価格と説明</option><option value="menu2">商品2の価格と説明</option><option value="menu3">商品3の価格と説明</option><option value="menuX">価格表にない商品</option></select></div>
-</div>
-<label class="check" style="margin-top:10px"><input type="checkbox" id="allergy"> アレルギーの相談がある</label>
-<label class="check"><input type="checkbox" id="withChildren"> 子連れ</label>
-<label class="check"><input type="checkbox" id="withPet"> ペット同伴</label>
-<label class="check"><input type="checkbox" id="byob"> 持ち込み希望</label>
-<button type="button" id="judgeBtn">予約できるか判定する</button>
-<button type="button" class="sub" id="resetBtn">確定済み予約をリセット</button>
-<div class="result" id="result"></div>
-<h3>確定済み予約（この体験の中だけ）</h3>
-<div id="bookings" class="small">まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。</div>
-</div>
-
-<div class="card" id="promoCard">
-<h2>5. 店の宣伝をSNSで作る（体験）</h2>
-<p class="small">店が承認した商品・価格・空き状況から宣伝文を作ります。店が確認してから投稿します。勝手に投稿しません。この体験では実際のSNS投稿はしません。</p>
-<div class="grid">
-<div><label>宣伝の種類</label><select id="promoType"><option value="vacancy">空き枠</option><option value="new">新メニュー</option><option value="season">季節商品</option></select></div>
-<div><label>商品</label><select id="promoItem"><option value="0">商品1</option><option value="1">商品2</option><option value="2">商品3</option></select></div>
-<div><label>空きの案内（例：本日19時から空きがあります）</label><input type="text" id="promoVacancy" value="本日19時から空きがあります"></div>
-</div>
-<button type="button" id="promoBtn">宣伝文を作る（日本語と英語）</button>
-<div class="result wait" id="promoResult"></div>
-<p class="small">決まり：大量投稿と同じ文の繰り返しは禁止。誇張・作り話は禁止。価格は価格表と一致させます。PR表記が必要な場合は入れます。効果は投稿ごとの表示、予約ページへの移動、回収予約数と結び付けて毎月レポートします。</p>
-</div>
-
-<div class="card" id="diagCard">
-<h2>6. 取りこぼし診断（無料）</h2>
-<div class="grid">
-<div><label>電話に出られない時間（1日・時間）</label><input type="number" id="missHours" value="3" min="0" max="24" step="0.5"></div>
-<div><label>営業日数（月）</label><input type="number" id="openDays" value="25" min="1" max="31"></div>
-<div><label>1時間あたりの問い合わせ見込み（件）</label><input type="number" id="perHour" value="1" min="0" max="20" step="0.1"></div>
-<div><label>予約につながる割合（%）</label><input type="number" id="convRate" value="40" min="0" max="100"></div>
-<div><label>平均客単価（円）</label><input type="number" id="avgSpend" value="4500" min="0" step="100"></div>
-<div><label>平均人数（人）</label><input type="number" id="avgParty" value="2.5" min="1" step="0.1"></div>
-</div>
-<button type="button" id="diagBtn">回収見込みを計算する</button>
-<div class="result wait" id="diagResult"></div>
-<p class="small">計算式：回収予約見込み＝出られない時間×営業日数×1時間あたり問い合わせ×予約につながる割合。見込み売上＝回収予約見込み×平均客単価×平均人数。これは仮定の計算で、売上を保証するものではありません。</p>
-</div>
-
-<div class="card" id="dashboard">
-<h2>7. ダッシュボード<span class="exampleTag">見え方の例</span></h2>
-<div class="dashAlert">
-<div class="t">今日やること（店の確認が要るもの）</div>
-<div class="big">3件</div>
-<ul>
-<li>希望受付：明日19時・6名様 <span class="why">個室の人数確認（例）</span></li>
-<li>希望受付：アレルギーの相談 <span class="why">判断せず店へつないでいます（例）</span></li>
-<li>未回答の質問：「貸切はできますか」 <span class="why">答えを承認して追加できます（例）</span></li>
-</ul>
-</div>
-<div class="kpi">
-<div class="box"><div class="l">今日の予約</div><div class="n" id="dashToday">3件</div></div>
-<div class="box"><div class="l">回収できた予約（今月）</div><div class="n">3件</div></div>
-<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">33,750円</div><div class="sub">3件 × 平均客単価4,500円 × 平均人数2.5人。4,500円は価格表の通常コースと診断の平均客単価に、2.5人は診断の平均人数に合わせた例です。仮定の計算で、売上を保証しません。</div></div>
-</div>
-<div class="dashCols">
-<div class="timeBox"><h3 style="margin-top:0">今日の予約（時間順）</h3>
-<ul id="dashBookings"><li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　4名様　個室（例）</li></ul></div>
-<div class="actionBox"><h3 style="margin-top:0">今月の数字（例）</h3>
-<table>
-<tr><td>希望受付</td><td>5件（確認待ち2件）</td></tr>
-<tr><td>未回答の質問</td><td>1件</td></tr>
-<tr><td>設定の状態</td><td id="dashSetup">設定中</td></tr>
-</table>
-<p id="dashShop" class="small"></p>
-</div></div>
-<p class="small">上の数字カードと予約は見え方の例です。客側の体験で予約を確定すると、今日の予約に体験分が増えます。見込み売上の平均客単価4,500円は価格表の通常コース4,500円と診断の平均客単価4,500円に、平均人数2.5人は診断の平均人数2.5人に合わせています（3件×4,500円×2.5人＝33,750円）。</p>
-<div class="btnRow"><a class="linkBtn" href="#accountSave">設定に戻る</a><a class="linkBtn" href="#m-dashboard">ダッシュボードの見方（マニュアル）</a></div>
-</div>
-
-<div class="card" id="manual">
-<h2>使い方マニュアル（全部ここにあります）</h2>
-<p>無料でも有料でも、このマニュアルで全部使えるようにします。専門用語は一言で説明し、次にやることを1つずつ書きます。</p>
-<h3>目次</h3>
-<ol>
-<li><a href="#m-start">始め方</a></li>
-<li><a href="#m-settings">各設定項目の意味と入力例</a></li>
-<li><a href="#m-lang">言語設定のやり方</a></li>
-<li><a href="#m-add">要求事項・店のやり方の追加方法</a></li>
-<li><a href="#m-layout">レイアウト・価格表・商品説明・予約情報</a></li>
-<li><a href="#m-photo">メニュー写真・自分で記入の取り込み方法</a></li>
-<li><a href="#m-promo">店の宣伝をSNSでする</a></li>
-<li><a href="#m-voice">対応する声の設定方法</a></li>
-<li><a href="#m-grow">店に合ったツールに育てるやり方</a></li>
-<li><a href="#m-guest">客側の使い方</a></li>
-<li><a href="#m-dashboard">ダッシュボードの見方</a></li>
-<li><a href="#m-daily">毎日の確認方法</a></li>
-<li><a href="#m-trouble">困ったとき</a></li>
-<li><a href="#m-line">できること／できないこと</a></li>
-<li><a href="#m-accuracy">正確さの仕組み</a></li>
-<li><a href="#m-auto">完全自動化の範囲</a></li>
-<li><a href="#m-save">保存と修正、控えと引き継ぎ</a></li>
-<li><a href="#m-account">ログイン、パスワード、二段階認証、権限</a></li>
-<li><a href="#m-manage">ダウンロード後の管理、更新、ホーム画面への追加</a></li>
-<li><a href="#m-privacy">プライバシーとセキュリティ</a></li>
-<li><a href="#m-money">料金・解約・返金・個人情報</a></li>
-</ol>
-
-<h3 id="m-start">始め方（この順番で1つずつ）</h3>
-<ol>
-<li>営業時間と定休日を入れる。</li>
-<li>席数と時間枠を入れる。時間枠とは、予約を受ける時間の区切りです。</li>
-<li>1組の人数上限と、受け付けるコースを入れる。</li>
-<li>予約を受け付けない時間がある店は、その時間を入れる。</li>
-<li>キャンセル条件、対応言語、店の言葉遣いを選ぶ。</li>
-<li>客側の体験で、取れる時間と取れない時間を1つずつ試す。</li>
-<li>判定が店の決まりと合ったら、使い始めます。合わなければ設定を直して、もう一度試します。</li>
-<li>「今すぐ保存」を押し、保存できた日時を確認します。次に開いた時は保存した設定から始まります。</li>
-</ol>
-
-<h3 id="m-settings">各設定項目の意味と入力例</h3>
-<table>
-<tr><th>項目</th><th>意味</th><th>入力例</th></tr>
-<tr><td>営業時間</td><td>予約を受け付ける時間</td><td>17:00〜23:00</td></tr>
-<tr><td>定休日</td><td>休みの曜日。その日は取れませんと答えます</td><td>水曜</td></tr>
-<tr><td>席数</td><td>同じ時間枠で受けられる人数の上限</td><td>12人</td></tr>
-<tr><td>時間枠</td><td>予約の区切り。60分なら17時、18時、19時の枠</td><td>60分</td></tr>
-<tr><td>人数上限</td><td>1組で受けられる人数</td><td>6人まで</td></tr>
-<tr><td>コース</td><td>受け付けるコース。違うコースは取れません</td><td>通常コース</td></tr>
-<tr><td>受付不可時間</td><td>忙しくて予約を受けない時間</td><td>21:00〜22:00</td></tr>
-<tr><td>キャンセル条件</td><td>何時間前まで無料か</td><td>24時間前まで無料</td></tr>
-<tr><td>対応言語</td><td>答えられる言語は日本語、英語、中国語（簡体・繁体）、韓国語、タイ語、ベトナム語、インドネシア語、スペイン語、フランス語、ドイツ語、ポルトガル語の12言語です。店が答えられる言語だけにチェックを入れます。チェックのない言語と12言語にない言語は、確定せず希望受付にして店へつなぎます</td><td>日本語、英語、中国語（簡体）</td></tr>
-<tr><td>言葉遣い</td><td>丁寧、親しみ、短く、の3つ</td><td>丁寧</td></tr>
-</table>
-
-<h3 id="m-lang">言語設定のやり方</h3>
-<ol>
-<li>対応言語は日本語、英語、中国語（簡体・繁体）、韓国語、タイ語、ベトナム語、インドネシア語、スペイン語、フランス語、ドイツ語、ポルトガル語の12言語です。</li>
-<li>店が実際に答えられる言語だけにチェックを入れます。全部にチェックを入れる必要はありません。</li>
-<li>客側の体験で「客の言語」を選び、予約判定と客への返信文がその言語で出るか試します。</li>
-<li>チェックのない言語と、12言語にない言語は確定しません。希望受付にして店へつなぎ、店が確認して連絡します。</li>
-<li>声のサンプル言語も同じ12言語から選べます。端末にその言語の声がない場合は読み上げ文を表示します。</li>
-</ol>
-<h3 id="m-add">要求事項・店のやり方の追加方法</h3>
-<ol>
-<li>追加したい決まりを1つ書きます。例：「金曜は2時間制」「子連れは座敷を案内」「駐車場は3台まで」。</li>
-<li>よくある質問と答えを書きます。例：質問「駐車場はありますか」答え「店の前に3台あります」。</li>
-<li>例外対応を書きます。例：「アレルギーは店へつなぐ」「大人数は希望受付にする」。</li>
-<li>言葉遣いの例を書きます。店がいつも使う言い方を1文入れるだけです。</li>
-<li>追加したら、客側の体験でその決まりを試します。取れる・取れない・希望受付が店の決まりと合うか確認します。</li>
-<li>合ったら使い始めます。合わなければ決まりの書き方を直して、もう一度試します。</li>
-</ol>
-<p>決まりは、店が承認した物だけを使います。書いていないことは勝手に答えず、希望受付にして店へつなぎます。</p>
-
-<h3 id="m-layout">レイアウト・価格表・商品説明・予約情報の追加と変更</h3>
-<ol>
-<li>レイアウト：カウンター、テーブル、個室の席数と、席ごとの人数条件を入れます。客が席を選ぶと、その席の空きで判定します。</li>
-<li>価格表：商品名、価格、コース内容、人数条件、締切を入れます。客の質問には価格表から答え、価格表にない物は答えず店へつなぎます。</li>
-<li>商品説明：内容、材料、辛さ、量、おすすめの相手を書きます。英語の説明も書けます。説明にない材料・アレルギー情報は断定せず店へつなぎます。</li>
-<li>店の決まり、よくある質問、例外対応、言葉遣いも、同じ欄で追加・変更できます。</li>
-<li>追加・変更したら、客側の体験でテストします。回答と判定が追加した内容と合うか確認してから使います。</li>
-<li>予約一覧：確定した予約の時間、人数、席、確認番号が見えます。キャンセルすると空きに戻ります。</li>
-</ol>
-<p>各事業・店が、追加事項として自分で追加・変更できる形です。追加した内容が回答と判定に反映されます。</p>
-<h3 id="m-photo">メニュー写真・自分で記入の取り込み方法</h3>
-<p>商品・価格・説明の取り込みは、写真で取り込む方式と、店の人が自分で記入する方式の両方から選べます。どちらの方式でも、確認画面を通してから価格表に入れます。</p>
-<h4>写真で取り込む手順</h4>
-<ol>
-<li>メニュー表を明るい場所で、正面から、全体が入るように撮ります。反射で文字が白くならないようにします。</li>
-<li>メニューが多い場合は、ページごとに分けて複数枚撮ります。人の顔、住所、電話番号など個人情報が写った写真は使いません。</li>
-<li>写真を選びます。有料版では商品名・価格・説明を読み取り、確認画面に一覧で出します。この無料体験では実際の読み取りはせず、写真の保存も送信もしません。</li>
-<li>読み取り結果を1つずつ確認します。100%正確な物だけ承認候補です。</li>
-<li>少しでも曖昧な物は要確認です。店側の人が後で修正できます。修正前と修正後を比べてから承認します。</li>
-<li>承認した物だけ価格表に入ります。要確認のままの物は価格表に入らず、客への回答にも使いません。</li>
-</ol>
-<h4>自分で記入する手順</h4>
-<ol>
-<li>取り込み方式で「自分で記入する方式」を選びます。</li>
-<li>「自分で記入する行を足す」を押し、商品名・価格・税込か税別か・説明を書きます。</li>
-<li>書いた内容を1つずつ確認します。空欄や曖昧な所がある物は要確認のままです。</li>
-<li>全部正確に書けたら、正確さを「100%正確」にして承認します。</li>
-<li>承認した物だけ価格表に入ります。</li>
-</ol>
-<h4>要確認になる物と直し方</h4>
-<table>
-<tr><th>要確認になる場合</th><th>直し方</th></tr>
-<tr><td>価格の数字が読めない・曖昧</td><td>メニュー表を見て正しい価格を入れ直します</td></tr>
-<tr><td>税込・税別が分からない</td><td>店で確認し、税込価格を入れて「税込価格」と選びます</td></tr>
-<tr><td>税別価格のまま</td><td>税込価格に直してから承認します。勝手に税額を計算して入れません</td></tr>
-<tr><td>商品名の一部が曖昧・欠けている</td><td>正式な商品名に直します</td></tr>
-<tr><td>説明が欠けている</td><td>内容、材料、辛さ、量、おすすめなどを書き足します</td></tr>
-</table>
-<p>間違いに気付いたら、価格表に入れる前は確認画面で直します。入れた後に気付いたら、価格表の欄を直接直し、客側の体験で回答を試してから使います。要確認の物は、直して承認するまで回答に使いません。</p>
-<h4>写真の保存と削除</h4>
-<p>この無料体験では写真を保存も送信もしません。有料版では、読み取りと確認に必要な間だけ写真を扱い、確認が終わったら消す形を基本にします。保存期間と削除方法は申込前に明記し、画面から削除を申し込める形にし、解約時にも消します。個人情報が写った写真は使わず、写っていたら撮り直してください。</p>
-<h3 id="m-promo">店の宣伝をSNSでする（追加事項）</h3>
-<ol>
-<li>宣伝の種類を選びます。空き枠、新メニュー、季節商品の3つです。</li>
-<li>商品を選びます。価格と説明は価格表から自動で入ります。</li>
-<li>宣伝文を作り、店が確認します。価格、空き、言葉が店の決まりと合うか見ます。</li>
-<li>合ったら投稿します。勝手に投稿しません。</li>
-<li>効果を見ます。投稿ごとの表示、予約ページへの移動、回収予約数を毎月レポートで確認します。</li>
-</ol>
-<p>決まり：大量投稿と同じ文の繰り返しは禁止。誇張・作り話は禁止。価格は価格表と一致させ、PR表記が必要な場合は入れます。</p>
-
-
-<h3 id="m-voice">対応する声の設定方法</h3>
-<p>声は、規定の声と、店の人の実際の声から選べます。無料体験のサンプルは端末の読み上げで機械的に聞こえます。有料版は店の人の実際の声か自然な声を使う形で、無料体験の声とは分けます。文は短く自然な店の言葉にします。ただしAI音声であることは聞かれたら隠さず、本人になりすます形にはしません。</p>
-<h4>規定の声にする手順</h4>
-<ol>
-<li>声の種類を選びます。丁寧な女性、落ち着いた男性、明るい声、短く話す声の4つです。</li>
-<li>話す速さと間を選びます。ゆっくり、普通、短く速めの3つです。</li>
-<li>「規定の声のサンプルを聞く」で聞きます。店の言葉遣いに合うか確認します。</li>
-<li>合わなければ声の種類と速さを変えて、もう一度聞きます。</li>
-</ol>
-<h4>店の人の実際の声にする手順</h4>
-<ol>
-<li>声を使う本人が同意します。本人の同意が必須で、他人の声は使えません。</li>
-<li>本人が短い読み上げ文を少し話します。読み上げ文の例は、声の設定欄にある4文です。長い録音はいりません。</li>
-<li>その声で対応マニュアルの文面を読み上げるサンプルを作ります。予約確定、取れない場合の案内、代替時間の提案、希望受付の案内です。</li>
-<li>本人がサンプルを聞いて確認します。合ったら使い始めます。合わなければ規定の声に戻します。</li>
-</ol>
-<h4>同意の取り方</h4>
-<ol>
-<li>声を使う本人に、自分の声で自動応対が話すこと、使う範囲はその店の予約対応だけであることを説明します。</li>
-<li>本人が画面で同意します。同意がない声は登録できません。</li>
-<li>同意をやめたいときは、画面から同意を取り消せます。取り消すとその声は使えなくなり、声のデータを消します。</li>
-</ol>
-<h4>声を変える・消す方法</h4>
-<ol>
-<li>声を変える：声の種類を選び直し、サンプルを聞いて確認してから切り替えます。</li>
-<li>声を消す：画面から削除を申し込みます。声のデータは契約中のみ保存し、解約したときと同意をやめたときに消します。</li>
-<li>削除が終わったら、その旨を表示します。消した声は戻せません。再び使う場合は、本人の同意と読み上げからやり直します。</li>
-</ol>
-<h4>AI感を出さない文と声の決まり</h4>
-<ul>
-<li>文は短く、結論を先に言います。長い説明や同じ言い回しの繰り返しをしません。</li>
-<li>店の言い方を文に入れます。店ごとに言い回しを変え、どの店でも同じ文にしません。</li>
-<li>句読点で間を取り、速すぎず、抑揚を付けすぎません。</li>
-<li>急ぐ人には短く速めに、不安な人にはゆっくり確認をはっきり、外国人客には客の言語で短い文に分けて話します。声のサンプル言語も12言語（日本語、英語、中国語（簡体・繁体）、韓国語、タイ語、ベトナム語、インドネシア語、スペイン語、フランス語、ドイツ語、ポルトガル語）から選べます。端末にその言語の声がない場合は、読み上げ文を表示して店が確認します。</li>
-<li>分からないことは作らず、希望受付にして店へつなぎます。</li>
-<li>AI音声であることは聞かれたら隠さず答えます。なりすましは禁止です。</li>
-</ul>
-<h4>声で困ったとき</h4>
-<table>
-<tr><th>困りごと</th><th>やること</th></tr>
-<tr><td>声が店に合わない</td><td>声の種類と速さを変え、サンプルを聞いて確認します。店の人の声が合わなければ規定の声に戻します。</td></tr>
-<tr><td>速すぎる・間が変</td><td>話す速さと間の設定を変え、句読点で間を取る設定を確認します。</td></tr>
-<tr><td>本人が声の使用をやめたい</td><td>画面から同意を取り消します。その声は使えなくなり、声のデータを消します。</td></tr>
-<tr><td>他人の声を使いたいと言われた</td><td>使えません。本人の同意がある声だけです。</td></tr>
-<tr><td>客に「本人の声か」と聞かれた</td><td>隠さず、自動応対の音声であることを答えます。</td></tr>
-</table>
-
-<h3 id="m-grow">店に合ったツールに育てるやり方</h3>
-<p>勝手に覚えて間違える形にはしません。店が承認した物だけが増えます。</p>
-<h4>最初の1週間</h4>
-<ol>
-<li>1日目：営業時間、定休日、席数、時間枠を入れる。</li>
-<li>2日目：レイアウトを入れる。カウンター、テーブル、個室の席数と人数条件。</li>
-<li>3日目：価格表を入れる。商品名、価格、コース内容。</li>
-<li>4日目：商品説明を入れる。内容、材料、辛さ、量、おすすめの相手。英語も書く。</li>
-<li>5日目：よくある質問と答えを入れる。駐車場、支払い、子連れ等。</li>
-<li>6日目：客側の体験で、取れる・取れない・希望受付を試す。</li>
-<li>7日目：合わない所を直して、もう一度試してから使い始める。</li>
-</ol>
-<h4>答えられなかった質問の追加</h4>
-<ol>
-<li>答えられなかった質問を一覧で見る。</li>
-<li>店が答えを書き、承認する。</li>
-<li>よくある質問に追加し、体験で試す。</li>
-<li>合ったら使い始める。例外対応も同じ手順で追加する。</li>
-<li>言葉遣いは、店の言い方を1文変えて、体験で確認する。</li>
-</ol>
-<h4>間違えた決まりの直し方と戻し方</h4>
-<ol>
-<li>間違えた決まりを止める。その間は希望受付にして店へつなぐ。</li>
-<li>決まりを直し、体験で試す。</li>
-<li>合わなければ、前の決まりに戻す。</li>
-</ol>
-<h4>週1回の見直し</h4>
-<ol>
-<li>回収予約数と見込み売上を見る。</li>
-<li>答えられなかった質問を見る。店が承認して追加する。</li>
-<li>宣伝の効果を見る。表示、予約ページへの移動、回収予約数。</li>
-<li>季節、新メニュー、価格変更を反映し、古い決まりは削除する。</li>
-</ol>
-<h4>店の種類ごとの例</h4>
-<table>
-<tr><th>種類</th><th>育て方の例</th></tr>
-<tr><td>飲食</td><td>個室の人数、コースの締切、子連れ、ペット、駐車場を入れる</td></tr>
-<tr><td>美容</td><td>メニュー時間、指名の可否、キャンセル条件を入れる</td></tr>
-<tr><td>整体</td><td>施術時間、初回の案内、体の相談は店へつなぐ決まりを入れる</td></tr>
-<tr><td>宿泊</td><td>チェックイン時間、人数上限、食事の締切を入れる</td></tr>
-</table>
-<h3 id="m-guest">客側の使い方</h3>
-<ol>
-<li>希望日、希望時間、人数、コースを入れます。</li>
-<li>「予約できるか判定する」を押します。</li>
-<li>結果は3つです。「取れます（確定）」は予約完了です。「取れません」は理由と代替時間が出ます。「希望受付」はまだ確定ではなく、店が確認します。</li>
-<li>確認番号は、確定した予約の目印です。当日はこの番号を伝えます。</li>
-</ol>
-
-<h3 id="m-dashboard">ダッシュボードの見方</h3>
-<p>ダッシュボードとは、設定が終わった後に店が毎日見る管理画面のことです。開くと、今日の予約、回収できた予約数、見込み売上、希望受付で店の確認が要るもの、未回答の質問、設定の状態、今月の数字が一画面で見えます。</p>
-<ol>
-<li>朝に開き、今日の予約と、店の確認が要る希望受付を見ます。</li>
-<li>希望受付は、取れるか店で決めて客へ連絡します。確定するまでは約束しません。</li>
-<li>未回答の質問は、答えを店が承認して追加すると、次から答えられるようになります。</li>
-<li>月末に、今月の回収予約数と見込み売上を見ます。見込み売上は仮定の計算で、保証ではありません。</li>
-<li>設定を直したい時は、ダッシュボードから設定へ戻り、直してテストしてから使います。</li>
-</ol>
-<p>新規の店は、設定の案内を順番に終え、保存を確認してからダッシュボードへ進みます。設定の進み具合は、はじめの欄の帯と文字で分かります。</p>
-
-<h3 id="m-daily">毎日の確認方法</h3>
-<ol>
-<li>回収予約数を見ます。閉まっている時間や忙しい時間に受けて確定した予約の数です。</li>
-<li>見込み売上を見ます。回収予約数×平均客単価×平均人数の仮定計算です。実際の売上とは分けて見ます。</li>
-<li>希望受付が残っていないか見ます。残っていたら店が確認して、確定か断りかを客へ伝えます。</li>
-<li>設定と違う判定があったら、設定を直して体験で試し直します。修正は保存され、次に開いた時も残ります。</li>
-<li>保存状態の日時と、希望受付の残りを確認します。スタッフが退職したら、その人の権限を削除します。</li>
-</ol>
-
-<h3 id="m-trouble">困ったとき</h3>
-<table>
-<tr><th>困りごと</th><th>やること</th></tr>
-<tr><td>設定を間違えた</td><td>設定を直し、客側の体験で同じ希望を試し直します。確定済みの予約は店が客へ連絡して確認します。</td></tr>
-<tr><td>客の希望が曖昧</td><td>確定せず希望受付にします。店が確認してから確定します。</td></tr>
-<tr><td>アレルギーの相談</td><td>AIは判断しません。希望受付にして店へつなぎます。</td></tr>
-<tr><td>通信が切れた</td><td>確定しません。希望受付として残し、店が確認します。</td></tr>
-<tr><td>メニュー写真が読み取れない</td><td>明るい場所で正面から全体を撮り直します。反射を避け、ページごとに分けて撮ります。それでも曖昧な物は要確認のままにし、自分で記入する方式で直します。</td></tr>
-<tr><td>価格や税込・税別が曖昧</td><td>自動で入れません。要確認として残し、店側の人が正しい税込価格に直してから承認します。</td></tr>
-<tr><td>設定が戻らない</td><td>同じ端末・同じブラウザで開いているか確認します。無料版はブラウザの保存データを消すと設定も消えるため、設定の控えから戻します。有料版はログインした店のアカウントが合っているか確認します。</td></tr>
-<tr><td>ログインできない</td><td>登録メールとパスワードを確認します。忘れた場合は再設定案内を使います。二段階認証の端末を失くした場合は、店長の確認手順で再設定します。</td></tr>
-<tr><td>退職したスタッフが残っている</td><td>店長が管理画面でその人を削除します。削除と同時にログインも止めます。</td></tr>
-<tr><td>障害が起きた</td><td>管理画面上部と登録メールの知らせを見ます。確定できない予約は希望受付として残し、復旧後に店が確認します。</td></tr>
-<tr><td>料金・解約の質問</td><td>このページの料金・解約・返金の欄を見ます。解約は画面で即完了します。</td></tr>
-</table>
-<p>困ったときは、まずこのマニュアルとよくある質問を見ます。個別対応にしない作りにして、クレームを防ぎます。</p>
-
-<h3 id="m-line">できること／できないこと</h3>
-<table>
-<tr><th>できること</th><th>できないこと</th></tr>
-<tr><td>店の設定に照らして、取れる・取れない・希望受付を判定する</td><td>設定が間違っていた場合まで正しくすること</td></tr>
-<tr><td>満席、定休日、人数上限、受付時間外の理由を明記して断る</td><td>曖昧な希望を勝手に確定すること</td></tr>
-<tr><td>代替時間を提案する</td><td>アレルギー等の判断をすること</td></tr>
-<tr><td>確定したら確認番号を出す</td><td>通信切断のときに確定すること</td></tr>
-</table>
-<p>店の設定に照らした判定は確実にします。ただし100%確実とは書きません。設定間違い、曖昧な希望、通信切断では確定せず、希望受付にして店へつなぎます。</p>
-
-<h3 id="m-accuracy">正確さの仕組み</h3>
-<p>予約判定は決まったルールで計算します。同じ設定・同じ希望なら、必ず同じ判定になります。AIの気分で変わりません。</p>
-<ul>
-<li>定休日、営業時間外、受付終了、人数上限、席数不足、コースの人数条件は、理由を明記して断ります。</li>
-<li>同じ時間枠は席数の範囲でしか確定しません。二重予約になりません。</li>
-<li>曖昧な希望とアレルギー等の相談は、確定せず希望受付にして店へつなぎます。</li>
-<li>確認番号は、確定したときだけ出します。</li>
-<li>あり得ない設定（席数0、閉店が開店より前など）は、エラーで止めて直してもらいます。</li>
-</ul>
-<p>ただし100%確実とは書きません。設定間違いや通信切断では確定せず、希望受付にします。</p>
-<h3 id="m-auto">完全自動化の範囲</h3>
-<p>申込、決済、設定、予約受付、判定、確認番号、毎月の回収予約数と見込み売上レポート、請求、解約まで自動です。社長はタッチしません。</p>
-<p>正直に残る例外は、税務申告、銀行、本人確認と、重大なクレームの判断だけです。これは法律上ゼロにできません。</p>
-
-
-<h3 id="m-save">保存と修正、控えと引き継ぎ</h3>
-<h4>無料版の保存</h4>
-<ol>
-<li>設定を変えると、このブラウザの中へ自動保存します。「今すぐ保存」でも保存できます。</li>
-<li>ページを閉じて開き直すと、保存した設定が戻ります。修正したら、その修正も保存されます。</li>
-<li>保存状態の表示で、最後に保存した日時を確認します。</li>
-<li>別の端末や別のブラウザでは、そのままでは戻りません。「設定の控えを書き出す」でファイルを保存し、新しい端末で「設定の控えから戻す」を使います。</li>
-<li>ブラウザの保存データを消すと無料版の設定も消えます。大切な設定は控えを残してください。</li>
-<li>保存を消したい時は「この端末の保存を消す」を押し、画面に出る確認で「はい、保存を消す」を押します。画面も初期設定に戻り、次に開いた時も初期設定です。消した後は、次に設定を変えるまで自動保存しません。</li>
-</ol>
-<h4>有料版の保存</h4>
-<ol>
-<li>設定と予約データは店のアカウントに保存します。携帯とパソコンで同じ設定を使えます。</li>
-<li>修正は管理画面で行い、保存した日時と変更した人を記録します。</li>
-<li>端末を変えたら、新しい端末でログインするだけです。再度設定し直す必要はありません。</li>
-<li>設定と予約データは管理画面から書き出せます。控えファイルは店の大切な情報として保管してください。</li>
-</ol>
-<p>保存しない物：この無料体験ではパスワード、メニュー写真そのもの、声の録音、客側体験の希望内容を保存しません。有料版でも、写真と声は必要な範囲と期間だけ扱います。</p>
-
-<h3 id="m-account">ログイン、パスワード、二段階認証、権限</h3>
-<ol>
-<li>新規の店は、店のメールアドレスを登録し、確認メールで本人確認をします。</li>
-<li>パスワードを設定します。他のサービスと同じパスワードは使わないでください。</li>
-<li>二段階認証を設定します。二段階認証とは、パスワードに加えて認証アプリや端末でもう1回確認することです。</li>
-<li>店の種類、営業時間、席、価格表、店の決まり、言葉遣いと声の順に初期設定をします。</li>
-<li>テストで判定を確かめてから、予約受付を始めます。</li>
-</ol>
-<table>
-<tr><th>困りごと</th><th>やり方</th></tr>
-<tr><td>パスワードを忘れた</td><td>ログイン画面の再設定から、登録メールへ期限付き案内を送ります。再設定後は他の端末のログインを止められます</td></tr>
-<tr><td>スタッフを追加する</td><td>店長がメールで招待し、権限を選びます。スタッフは自分のパスワードと二段階認証を設定します</td></tr>
-<tr><td>スタッフが退職した</td><td>店長が管理画面でその人を削除します。削除と同時に、その人のログインも止めます</td></tr>
-<tr><td>店長を交代する</td><td>新しい店長を招待し、権限を移してから、古い店長を削除します。店長が0人になる操作は止めます</td></tr>
-<tr><td>共用端末で使った</td><td>使い終わったら必ずログアウトします。長く使わないと自動でもログアウトします</td></tr>
-</table>
-<p>権限は店長、管理スタッフ、スタッフ（予約確認だけ）、閲覧だけに分けます。料金、解約、データ書き出し、スタッフ削除は店長だけです。</p>
-<h4>IDとパスワードはどこで入れるか</h4>
-<ul>
-<li>新規申込：申込画面で店のメールアドレスとパスワードを設定します。</li>
-<li>ログイン：ログイン画面でメールアドレスとパスワード、二段階認証の数字を入れます。</li>
-<li>パスワード変更：ログイン後の管理画面の設定欄で、今のパスワードと新しいパスワードを入れます。</li>
-<li>パスワードはそのまま保存せず、読めない形に変えて保存します。運営側も客のパスワードを見られません。</li>
-</ul>
-<h4>セキュリティの分担</h4>
-<table><tr><th>守る側</th><th>やること</th></tr>
-<tr><td>仕組み側</td><td>通信の暗号化、店ごとのデータ分離、不正ログイン対策、操作記録、データの控え</td></tr>
-<tr><td>店側</td><td>パスワードを使い回さない、二段階認証、退職者の削除、共用端末でログアウト</td></tr></table>
-<p>無料体験ではIDもパスワードも集めません。有料版開始前にサーバー側の実装と規約が必要で、今は未実装です。体験画面では申込・ログイン・二段階認証・パスワード変更の流れだけを実際に試せます。</p>
-
-<h3 id="m-manage">ダウンロード後の管理、更新、ホーム画面への追加</h3>
-<ol>
-<li>管理画面を開きます。店が自分で設定・修正、予約と希望受付の確認、月次レポート確認をします。</li>
-<li>更新は自動です。ウェブページ型なので、再ダウンロードし直す必要はありません。更新後も設定と予約データは残ります。</li>
-<li>大きな変更は、事前に管理画面と登録メールで知らせます。</li>
-<li>携帯のホーム画面に追加すると、アプリのようにアイコンから開けます。iPhoneはSafariの共有ボタンから「ホーム画面に追加」、AndroidはChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</li>
-<li>端末を変えたら、有料版はログインで引き継ぎ、無料版は設定の控えから戻します。</li>
-<li>困った時は自動案内とよくある質問を見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にします。</li>
-<li>解約する時は、先に設定と予約データを書き出します。設計案として解約後30日間は書き出しだけできる期間を置き、その後に店のデータを削除します。最終条件は申込前に大きく表示します。</li>
-</ol>
-
-<h3 id="m-privacy">プライバシーとセキュリティ</h3>
-<ul>
-<li>店ごとにデータを分け、他の店からは見えない形にします。スタッフは自分の店の権限範囲だけ見られます。</li>
-<li>通信は暗号化します。暗号化とは、途中で読めない形に変えて送ることです。</li>
-<li>パスワードはそのまま保存せず、元に戻せない形で保存します。</li>
-<li>客の個人情報は予約に必要な最小限だけにし、保存期間と削除方法を申込前に明記します。</li>
-<li>メニュー写真は読み取りと確認に必要な間だけ扱い、確認後削除を基本にします。声は本人の同意がある場合だけ契約中保存し、同意撤回・解約時に削除します。</li>
-<li>設定変更、スタッフ追加・削除、データ書き出しなどの操作記録を残し、店長が確認できます。</li>
-<li>不正ログイン対策として、二段階認証、ログイン試行の制限、退職者削除、パスワード再設定時の他端末ログアウトを使います。</li>
-<li>セキュリティに絶対はありません。異常があれば知らせ、店がすぐパスワード変更とスタッフ削除をできる形にします。</li>
-</ul>
-
-<h3 id="m-money">料金・解約・返金・個人情報</h3>
-<table>
-<tr><th>料金</th><td>月額4,980円＋回収予約1件300円（案）。申込前に大きく表示します。有料版は準備中で、申込・決済は受け付けていません。</td></tr>
-<tr><th>解約</th><td>画面で即完了。引き止め画面は作りません。</td></tr>
-<tr><th>返金</th><td>申込前に条件を大きく表示します。効果の保証はしません。</td></tr>
-<tr><th>個人情報</th><td>無料体験の設定はこのブラウザの中だけに保存し、送信しません。写真、声の録音、客側体験の希望内容は保存しません。有料版では店のアカウントに設定を保存し、客の個人情報は予約に必要な最小限だけを扱います。保存期間と削除方法を申込前に明記し、削除と書き出しは画面からできる形にします。</td></tr>
-<tr><th>AIであること</th><td>聞かれたら隠さず、自動応対であることを答えます。</td></tr>
-<tr><th>メニュー写真</th><td>この体験では保存・送信しません。有料版では読み取りと確認に必要な間だけ扱い、確認が終わったら消す形を基本にします。保存期間と削除方法を申込前に明記し、画面から削除でき、解約時にも消します。個人情報が写った写真は使わないでください。</td></tr>
-<tr><th>声のデータ</th><td>店の人の声は本人の同意が必須で、他人の声は使えません。契約中のみ保存し、解約したときと同意をやめたときに消します。削除は画面から申し込めます。この体験では録音・保存・送信はしません。</td></tr>
-</table>
-</div>
-
-<div class="card">
-<h2>料金・解約・返金の考え方</h2>
-<table>
-<tr><th>料金案</th><td>月額4,980円＋回収予約1件300円。有料版は準備中で、申込・決済は受け付けていません。</td></tr>
-<tr><th>解約</th><td>画面で即完了。引き止め画面は作りません。</td></tr>
-<tr><th>返金</th><td>申込前に条件を大きく表示します。効果の保証はしません。</td></tr>
-<tr><th>個人情報</th><td>無料体験の設定はこのブラウザの中だけに保存し、送信しません。有料版は店のアカウントに保存し、客の個人情報は予約に必要な最小限だけにします。</td></tr>
-<tr><th>口コミ</th><td>口コミと引き換えの特典は付けません。</td></tr>
-</table>
-<dl class="faq">
-<dt>AIであることは隠しますか</dt>
-<dd>隠しません。聞かれたら自動応対であることを答えます。文は短く自然にしますが、騙す作りにはしません。</dd>
-<dt>取れない予約を約束しませんか</dt>
-<dd>しません。店の設定に合わない場合は理由を明記して断り、代替時間を提案します。確定できない物は「希望受付」と明記します。</dd>
-<dt>アレルギーの判断はしますか</dt>
-<dd>しません。店へつないで、店が確認します。</dd>
-<dt>対応する声は選べますか</dt>
-<dd>選べます。規定の声（丁寧な女性、落ち着いた男性、明るい声、短く話す声）か、本人の同意がある店の人の実際の声です。実際の声は、本人が短い文を少し話すだけで、その声で対応マニュアルの文面を読み上げる形にします。他人の声は使えず、AI音声であることは聞かれたら隠しません。</dd>
-<dt>ページを閉じたら設定は消えますか</dt>
-<dd>消えません。無料版はこのブラウザの中に保存し、開き直すと戻ります。別の端末へ移す時は設定の控えを書き出して戻します。有料版は店のアカウントに保存し、ログインすれば複数端末で同じ設定を使えます。</dd>
-<dt>ログインやパスワードはどうなりますか</dt>
-<dd>有料版は店ごとのアカウント、メールとパスワード、二段階認証、パスワード再設定、スタッフ権限を用意する設計です。この無料体験では実際のパスワードは集めません。</dd>
-<dt>ダウンロード後の管理は誰がしますか</dt>
-<dd>店が管理画面で自分で管理します。設定・修正、予約確認、月次レポート、スタッフ追加・削除、データ書き出し、解約まで店側でできます。更新は自動で、再ダウンロードは不要です。</dd>
-<dt>店ごとに設定を変えられますか</dt>
-<dd>営業時間、定休日、席数、時間枠、人数上限、コース、受け付けない時間、キャンセル条件、対応言語、言葉遣いを店ごとに変えられます。このページで実際に試せます。</dd>
-</dl>
-</div>
-<p class="small">会社・店舗でのトライアル希望は、告知投稿への返信でお知らせください。個人情報は書かないでください。</p>
-</div>
-
+<nav class="bottom-nav" id="bottomNav" aria-label="管理メニュー"></nav>
 <script>
 "use strict";
-document.querySelectorAll("label:not([for])").forEach(function(label){
-  if(label.querySelector("input,select,textarea"))return;
-  var wrap=label.parentElement;if(!wrap)return;
-  var field=wrap.querySelector("input,select,textarea");
-  if(field&&field.id)label.setAttribute("for",field.id);
-});
-function toMin(t){var p=String(t).split(":");return Number(p[0])*60+Number(p[1]||0);}
-function toTime(m){var h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0");}
-function validateSettings(s){
-  if(!(s.seats>=1))return "席数は1以上にしてください";
-  if(!(s.maxParty>=1))return "人数上限は1以上にしてください";
-  if(toMin(s.close)<=toMin(s.open))return "閉店時間は開店時間より後にしてください";
-  if(!(s.slotMin>=5))return "時間枠は5分以上にしてください";
-  if(s.blackStart&&s.blackEnd&&toMin(s.blackEnd)<=toMin(s.blackStart))return "受け付けない時間の終了は開始より後にしてください";
-  if(s.lastAccept<0)return "受付終了は0分以上にしてください";
-  if(!(s.courseMin>=1))return "コースの最少人数は1以上にしてください";
-  if(s.privateMin<0||s.courseLead<0||s.counterMax<1)return "個室・締切・カウンター上限の設定を直してください";
-  if(s.seatCaps&&(s.seatCaps.counter<0||s.seatCaps.table<0||s.seatCaps.private<0))return "席数は0以上にしてください";
-  return null;
+var LANGS=[["ja","日本語"],["en","英語"],["zh-CN","中国語（簡体）"],["zh-TW","中国語（繁体）"],["ko","韓国語"],["th","タイ語"],["vi","ベトナム語"],["id","インドネシア語"],["es","スペイン語"],["fr","フランス語"],["de","ドイツ語"],["pt","ポルトガル語"]];
+var GREET={ja:"いつもありがとうございます。",en:"Thank you for contacting us.", "zh-CN":"感谢您的联系。","zh-TW":"感謝您的聯繫。",ko:"문의해 주셔서 감사합니다.",th:"ขอบคุณที่ติดต่อเรา",vi:"Cảm ơn bạn đã liên hệ.",id:"Terima kasih sudah menghubungi kami.",es:"Gracias por contactarnos.",fr:"Merci de nous avoir contactés.",de:"Vielen Dank für Ihre Nachricht.",pt:"Obrigado pelo contato."};
+var VIEWS=[["dashboard","ダッシュボード","▦"],["reservations","予約","▤"],["guest","客側テスト","◎"],["settings","店の設定","⚙"],["layout","席とレイアウト","▦"],["menu","メニューと価格表","☰"],["rules","店の決まり","§"],["voice","声","♪"],["promo","宣伝","✎"],["diagnosis","診断","◔"],["account","アカウントとセキュリティ","⚿"],["manual","マニュアル","▣"]];
+var GROUPS={dashboard:"毎日見る",settings:"店の準備",promo:"集客",account:"管理"};
+var KEY="recoveryAdminV2";
+function defaults(){return{
+ shop:{name:"",type:"飲食",open:"17:00",close:"23:00",closed:"3",last:60,tone:"polite",langs:["ja","en"]},
+ layout:{counter:6,table:12,private:8},
+ menu:[{name:"通常コース",price:4500,desc:"季節の料理全7品",en:"Seasonal course, 7 dishes"},{name:"席のみ",price:0,desc:"料理は当日注文",en:"Seat only"},{name:"季節の商品",price:1800,desc:"今月のおすすめ",en:"Seasonal special"}],
+ candidates:[{name:"通常コース",price:4500,tax:"incl",acc:100,desc:"季節の料理全7品",approve:false},{name:"特選コー",price:"",tax:"unknown",acc:60,desc:"",approve:false}],
+ rules:{privateMin:4,deadline:2,children:"可",pets:"不可",parking:"店の前に2台分あります",payment:"現金・クレジットカード",faq:"貸切は20名様から承ります。まずは希望受付でお知らせください。",custom:[]},
+ voice:{kind:"preset-woman",lang:"ja",speed:1,pause:400,pitch:1,consent:false},
+ staff:[{name:"店長",role:"店長（全部）"}],
+ bookings:[],hopes:[],seq:1,guestDone:false,voiceDone:false};}
+var S=defaults(), saveDisabled=false, saveTimer=null, account=null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n).toLocaleString("ja-JP")}
+/* ナビ */
+function buildNav(){
+ var html="",lastGroup="";
+ VIEWS.forEach(function(v){var g=GROUPS[v[0]];if(g&&g!==lastGroup){html+='<div class="nav-group">'+g+"</div>";lastGroup=g}
+  html+='<button type="button" data-view="'+v[0]+'"><span class="ico">'+v[2]+"</span>"+v[1]+(v[0]==="reservations"?'<span class="count" id="navHopeCount">2</span>':"")+"</button>";});
+ $("sideNav").innerHTML=html;
+ $("bottomNav").innerHTML=VIEWS.map(function(v){return '<button type="button" data-view="'+v[0]+'">'+v[1]+"</button>"}).join("");
+ document.querySelectorAll("[data-view]").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.view)})});
+ document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.goto)})});
 }
-var LANG_NAMES={"ja": "日本語", "en": "English（英語）", "zh-Hans": "简体中文（中国語・簡体）", "zh-Hant": "繁體中文（中国語・繁体）", "ko": "한국어（韓国語）", "th": "ไทย（タイ語）", "vi": "Tiếng Việt（ベトナム語）", "id": "Bahasa Indonesia（インドネシア語）", "es": "Español（スペイン語）", "fr": "Français（フランス語）", "de": "Deutsch（ドイツ語）", "pt": "Português（ポルトガル語）"};
-var LANG_SAMPLES={"ja": ["確定しました", "希望を受け付けました。まだ確定ではありません。店が確認して連絡します。", "その時間は取れません。"], "en": ["Booked.", "Request received. This is not confirmed yet. The restaurant will contact you.", "That time is not available."], "zh-Hans": ["已确认预订。", "已收到您的预订申请，尚未确认。餐厅会与您联系。", "该时间无法预订。"], "zh-Hant": ["已確認預訂。", "已收到您的預訂申請，尚未確認。餐廳會與您聯絡。", "該時間無法預訂。"], "ko": ["예약이 확정되었습니다.", "예약 신청을 받았습니다. 아직 확정되지 않았습니다. 가게에서 확인 후 연락드립니다.", "그 시간에는 예약할 수 없습니다."], "th": ["ยืนยันการจองแล้ว", "ได้รับคำขอจองแล้ว ยังไม่ยืนยัน ร้านจะติดต่อกลับ", "เวลานั้นจองไม่ได้"], "vi": ["Đã xác nhận đặt chỗ.", "Đã nhận yêu cầu đặt chỗ, chưa xác nhận. Nhà hàng sẽ liên hệ với bạn.", "Thời gian đó không còn chỗ."], "id": ["Reservasi terkonfirmasi.", "Permintaan reservasi diterima, belum terkonfirmasi. Restoran akan menghubungi Anda.", "Waktu tersebut tidak tersedia."], "es": ["Reserva confirmada.", "Solicitud recibida, aún no confirmada. El restaurante se pondrá en contacto.", "Ese horario no está disponible."], "fr": ["Réservation confirmée.", "Demande reçue, pas encore confirmée. Le restaurant vous contactera.", "Cet horaire n'est pas disponible."], "de": ["Reservierung bestätigt.", "Anfrage erhalten, noch nicht bestätigt. Das Restaurant meldet sich bei Ihnen.", "Diese Zeit ist nicht verfügbar."], "pt": ["Reserva confirmada.", "Pedido recebido, ainda não confirmado. O restaurante entrará em contato.", "Esse horário não está disponível."]};
-function judge(s,g,bookings){
-  var verr=validateSettings(s);
-  if(verr)return{status:"error",reason:"設定エラー："+verr,slot:toMin(s.open)};
-  if(!(g.party>=1))return{status:"error",reason:"人数は1人以上にしてください",slot:toMin(s.open)};
-  var _target=new Date(g.date+"T00:00:00");var _today=new Date();_today.setHours(0,0,0,0);
-  if(!g.date||isNaN(_target.getTime())||!g.time||isNaN(toMin(g.time)))return{status:"error",reason:"希望日と希望時間を入れてください",slot:toMin(s.open)};
-  if(_target<_today)return{status:"error",reason:"希望日は今日以降にしてください",slot:toMin(s.open)};
-  var reasons=[];
-  var day=new Date(g.date+"T00:00:00").getDay();
-  var t=toMin(g.time),open=toMin(s.open),close=toMin(s.close);
-  var slotStart=open+Math.floor((t-open)/s.slotMin)*s.slotMin;
-  if(s.closedDay>=0&&day===s.closedDay)return{status:"ng",reason:"定休日のため取れません",slot:slotStart};
-  if(t<open||t>=close)return{status:"ng",reason:"営業時間外のため取れません（営業 "+s.open+"〜"+s.close+"）",slot:slotStart};
-  if(t>close-(s.lastAccept||0))return{status:"ng",reason:"受付終了時刻を過ぎているため取れません（閉店"+(s.lastAccept||0)+"分前まで受付）",slot:slotStart,alt:g._noAlt?null:findAlt(s,g,bookings)};
-  if(s.blackStart&&s.blackEnd&&t>=toMin(s.blackStart)&&t<toMin(s.blackEnd))return{status:"ng",reason:"予約を受け付けない時間のため取れません（"+s.blackStart+"〜"+s.blackEnd+"）",slot:slotStart,alt:g._noAlt?null:findAlt(s,g,bookings)};
-  if(g.party>s.maxParty)return{status:"ng",reason:"1組の人数上限（"+s.maxParty+"人）を超えているため取れません",slot:slotStart};
-  if(g.course!==s.course)return{status:"ng",reason:"そのコースは受け付けていないため取れません",slot:slotStart};
-  if(g.course!=="none"&&g.party<(s.courseMin||1))return{status:"ng",reason:"コースの最少人数（"+(s.courseMin||1)+"人）に足りないため取れません",slot:slotStart};
-  var guestLang=g.lang||(g.persona==="foreign"?"en":"ja");
-  var langOk=s.langs?s.langs[guestLang]:(guestLang==="ja"||(guestLang==="en"&&s.langEn));
-  if(!langOk)return{status:"wait",reason:"その言語は店の対応言語に設定されていないため、確定せず希望受付として店へつなぎます",slot:slotStart};
-  if(g.seatType==="private"&&(!(s.privateMin>=1)||!(s.seatCaps&&s.seatCaps.private>=1)))return{status:"ng",reason:"個室はないため取れません",slot:slotStart};
-  if(g.seatType&&s.seatCaps&&!(s.seatCaps[g.seatType]>=1))return{status:"ng",reason:"その席はないため取れません",slot:slotStart};
-  if(g.seatType==="private"&&g.party<s.privateMin)return{status:"ng",reason:"個室は"+s.privateMin+"名からです。その人数では取れません",slot:slotStart};
-  if(g.course!=="none"&&(s.courseLead||0)>0){
-    var today=new Date();today.setHours(0,0,0,0);
-    var target=new Date(g.date+"T00:00:00");
-    var leadDays=Math.round((target-today)/86400000);
-    if(leadDays<s.courseLead)return{status:"ng",reason:"コースは"+s.courseLead+"日前までの予約です。その日は取れません",slot:slotStart};
-  }
-  if(g.withChildren&&!s.childrenOk)return{status:"ng",reason:"子連れは受け付けていないため取れません",slot:slotStart};
-  if(g.withPet&&!s.petsOk)return{status:"ng",reason:"ペット同伴は受け付けていないため取れません",slot:slotStart};
-  if(g.byob&&!s.byobOk)return{status:"ng",reason:"持ち込みは受け付けていないため取れません",slot:slotStart};
-  if(g.allergy&&s.allergyHandoff)return{status:"wait",reason:"アレルギーの相談があるため、希望受付として店が確認します",slot:slotStart};
-  var seatCap=s.seats;
-  if(s.seatCaps&&g.seatType&&s.seatCaps[g.seatType]!=null)seatCap=s.seatCaps[g.seatType];
-  if(g.seatType==="counter"&&s.counterMax&&g.party>s.counterMax)return{status:"ng",reason:"カウンターは1組"+s.counterMax+"名までです。その人数では取れません",slot:slotStart};
-  var used=bookings.filter(function(b){return b.date===g.date&&b.slot===slotStart&&(!g.seatType||b.seatType===g.seatType);}).reduce(function(a,b){return a+b.party;},0);
-  var usedTotal=bookings.filter(function(b){return b.date===g.date&&b.slot===slotStart;}).reduce(function(a,b){return a+b.party;},0);
-  if(used+g.party>seatCap||usedTotal+g.party>s.seats)return{status:"ng",reason:"その時間枠は満席のため取れません（その席の確定済み "+used+"人／その席の席数 "+seatCap+"人、全体 "+usedTotal+"人／全体の席数 "+s.seats+"人）",slot:slotStart,alt:g._noAlt?null:findAlt(s,g,bookings)};
-  return{status:"ok",reason:"予約が取れます",slot:slotStart,used:used};
+function showView(name){
+ VIEWS.forEach(function(v){$("view-"+v[0]).classList.toggle("active",v[0]===name)});
+ document.querySelectorAll("[data-view]").forEach(function(b){b.classList.toggle("active",b.dataset.view===name)});
+ var t=VIEWS.filter(function(v){return v[0]===name})[0];
+ $("viewTitle").textContent=t?t[1]:"";
+ if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
+ window.scrollTo(0,0);renderAll();
 }
-function findAlt(s,g,bookings){
-  var open=toMin(s.open),close=toMin(s.close);
-  var now=new Date();var todayStr=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-  for(var m=open;m<close;m+=s.slotMin){
-    if(g.date===todayStr&&m<=now.getHours()*60+now.getMinutes())continue;
-    var gg=Object.assign({},g,{time:toTime(m),_noAlt:true});
-    if(judge(s,gg,bookings).status==="ok")return toTime(m);
-  }
-  return null;
+/* 保存 */
+function collect(){
+ S.shop={name:$("shopName").value.trim(),type:$("shopType").value,open:$("openTime").value,close:$("closeTime").value,closed:$("closedDay").value,last:Number($("lastReception").value||0),tone:$("tone").value,langs:S.shop.langs};
+ S.layout={counter:Number($("counterSeats").value||0),table:Number($("tableSeats").value||0),private:Number($("privateSeats").value||0)};
+ S.rules.privateMin=Number($("privateMin").value||0);S.rules.deadline=Number($("courseDeadline").value||0);
+ S.rules.children=$("childrenRule").value;S.rules.pets=$("petsRule").value;
+ S.rules.parking=$("parkingRule").value;S.rules.payment=$("paymentRule").value;S.rules.faq=$("faqRule").value;
+ S.voice={kind:$("voiceKind").value,lang:$("voiceLang").value,speed:Number($("voiceSpeed").value),pause:Number($("voicePause").value),pitch:Number($("voicePitch").value),consent:$("voiceConsent").checked};
 }
-function replyText(s,g,r,code){
-  var when=g.date+" "+toTime(r.slot),party=g.party;
-  var guestLang=g.lang||(g.persona==="foreign"?"en":"ja");
-  if(guestLang!=="ja"&&LANG_SAMPLES[guestLang]){
-    var sm=LANG_SAMPLES[guestLang];
-    if(r.status==="ok")return sm[0]+" "+when+" / "+party+" / "+code;
-    if(r.status==="wait")return sm[1]+" "+when+" / "+party;
-    return sm[2]+" "+when+(r.alt?" / "+r.alt:"");
-  }
-  var tone=s.tone;
-  if(g.persona==="hurry"||tone==="short"){
-    if(r.status==="ok")return when+"、"+party+"名で確定しました。確認番号 "+code+" です。";
-    if(r.status==="wait")return when+"、"+party+"名で希望受付です。店から確認します。まだ確定ではありません。";
-    return when+"は取れません。"+(r.alt?"代わりに"+r.alt+"なら取れます。":"別の日でお願いします。");
-  }
-  if(g.persona==="anxious"){
-    if(r.status==="ok")return "ご安心ください。"+when+"、"+party+"名で確定しました。確認番号は "+code+" です。当日はこの番号をお伝えください。キャンセルは"+s.cancelHours+"時間前まで無料です。";
-    if(r.status==="wait")return "ありがとうございます。"+when+"、"+party+"名で希望を受け付けました。店が確認して連絡します。まだ確定ではありませんので、確定の連絡をお待ちください。";
-    return "申し訳ありません。"+when+"は取れませんでした。"+(r.alt?"代わりに"+r.alt+"なら取れます。そちらで進めてよいか教えてください。":"別の日なら確認できます。");
-  }
-  if(tone==="friendly"){
-    if(r.status==="ok")return when+"、"+party+"名で予約できました。確認番号は "+code+" です。当日お待ちしています。";
-    if(r.status==="wait")return when+"、"+party+"名で希望を受け付けました。店から確認しますね。まだ確定ではありません。";
-    return "ごめんなさい、"+when+"は取れません。"+(r.alt?r.alt+"なら大丈夫です。":"別の日を教えてください。");
-  }
-  if(r.status==="ok")return "ありがとうございます。"+when+"、"+party+"名様で確定いたしました。確認番号は "+code+" です。";
-  if(r.status==="wait")return "ありがとうございます。"+when+"、"+party+"名様で希望を受け付けました。店より確認いたします。まだ確定ではございません。";
-  return "申し訳ございません。"+when+"はお取りできません。"+(r.alt?"代わりに"+r.alt+"でしたらお取りできます。":"別の日をご指定ください。");
+function apply(){
+ $("shopName").value=S.shop.name;$("shopType").value=S.shop.type;$("openTime").value=S.shop.open;$("closeTime").value=S.shop.close;
+ $("closedDay").value=S.shop.closed;$("lastReception").value=S.shop.last;$("tone").value=S.shop.tone;
+ $("counterSeats").value=S.layout.counter;$("tableSeats").value=S.layout.table;$("privateSeats").value=S.layout.private;
+ $("privateMin").value=S.rules.privateMin;$("courseDeadline").value=S.rules.deadline;
+ $("childrenRule").value=S.rules.children;$("petsRule").value=S.rules.pets;
+ $("parkingRule").value=S.rules.parking;$("paymentRule").value=S.rules.payment;$("faqRule").value=S.rules.faq;
+ $("voiceKind").value=S.voice.kind;$("voiceLang").value=S.voice.lang;$("voiceSpeed").value=S.voice.speed;
+ $("voicePause").value=S.voice.pause;$("voicePitch").value=S.voice.pitch;$("voiceConsent").checked=!!S.voice.consent;
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={judge:judge,findAlt:findAlt,replyText:replyText,toMin:toMin,toTime:toTime};}
-
-if(typeof document!=="undefined"){
-var bookings=[],seq=0;
-var menuItems=[
- {name:"通常コース",price:4500,desc:"前菜、メイン、デザート。量は普通。辛さなし。初めての人におすすめ",descEn:"Starter, main and dessert. Regular portion, not spicy. Good for first-time guests."},
- {name:"プレミアムコース",price:8000,desc:"前菜2種、メイン2種、デザート。量は多め。記念日におすすめ",descEn:"Two starters, two mains and dessert. Large portion. Good for anniversaries."},
- {name:"本日のおすすめ",price:1800,desc:"店がその日に決める一品。材料は店で確認してください",descEn:"Today's special. Please ask the restaurant about ingredients."}
-];
-function escAttr(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function saveNow(){
+ if(saveDisabled)return;collect();
+ try{localStorage.setItem(KEY,JSON.stringify(S));
+  var t=new Date().toLocaleString("ja-JP");
+  $("saveStatus").textContent="保存しました（"+t+"）";
+  $("saveInfo").textContent="このブラウザの中に保存しました（保存日時："+t+"）。閉じて開き直しても戻ります。";
+ }catch(e){$("saveStatus").textContent="保存できませんでした";}
+ renderAll();
+}
+function scheduleSave(){if(saveDisabled)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,400)}
+function load(){
+ try{var raw=localStorage.getItem(KEY);
+  if(raw){var d=JSON.parse(raw);var base=defaults();
+   Object.keys(base).forEach(function(k){if(d[k]!==undefined)base[k]=d[k]});S=base;
+   $("saveStatus").textContent="保存した設定を読み込みました";}
+ }catch(e){}
+ apply();
+}
+/* 描画 */
+var EXAMPLE_BOOKINGS=[{time:"18:00",party:2,seat:"カウンター"},{time:"19:00",party:4,seat:"テーブル"},{time:"20:30",party:4,seat:"個室"}];
+var EXAMPLE_TODOS=["希望受付：明日19時・6名様、個室の人数確認","希望受付：アレルギー相談","未回答の質問：「貸切はできますか」"];
+function progressItems(){
+ return[["店の名前と基本",!!S.shop.name],["対応言語",S.shop.langs.length>0],["席とレイアウト",(S.layout.counter+S.layout.table+S.layout.private)>0],
+ ["メニューと価格表",S.menu.length>0],["店の決まり",true],["声",S.voiceDone],["客側テスト",S.guestDone]];
+}
+function renderAll(){
+ collectSoft();
+ $("topShopName").textContent=S.shop.name?S.shop.name+"（無料テスト）":"無料テスト";
+ var todos=EXAMPLE_TODOS.concat(S.hopes.map(function(h){return "希望受付："+h.date+" "+h.time+"・"+h.party+"名様（"+h.reason+"）"}));
+ $("todoCount").textContent=todos.length;
+ $("todoList").innerHTML=todos.map(function(t){return "<li>"+esc(t)+"</li>"}).join("");
+ var nc=$("navHopeCount");if(nc)nc.textContent=2+S.hopes.length;
+ var todayCount=EXAMPLE_BOOKINGS.length+S.bookings.length;
+ $("kpiToday").textContent=todayCount;
+ $("dashBookings").innerHTML=EXAMPLE_BOOKINGS.map(function(b){return '<li><span class="time">'+b.time+"</span><span>"+b.party+"名様　"+b.seat+"（例）</span></li>"}).join("")
+  +S.bookings.map(function(b){return '<li><span class="time">'+esc(b.time)+"</span><span>"+esc(b.date)+"　"+b.party+"名様　確認番号"+esc(b.code)+"（体験で確定）</span></li>"}).join("");
+ var items=progressItems(),done=items.filter(function(i){return i[1]}).length,pct=Math.round(done/items.length*100);
+ $("progressBar").style.width=pct+"%";$("progressText").textContent=pct+"%";
+ var remain=items.filter(function(i){return !i[1]}).map(function(i){return i[0]});
+ $("progressRemain").textContent=remain.length?"残り："+remain.join("、"):"全部終わりました";
+ $("checkList").innerHTML=items.map(function(i){return '<li class="'+(i[1]?"done":"")+'">'+(i[1]?"✓ ":"○ ")+i[0]+(i[1]?"":"（未実施）")+"</li>"}).join("");
+ /* 予約表 */
+ $("bookingTable").innerHTML=EXAMPLE_BOOKINGS.map(function(b){return "<tr><td>今日 "+b.time+"</td><td>"+b.party+"名様</td><td>"+b.seat+'</td><td>（例）</td><td><span class="badge ok">確定（例）</span></td><td></td></tr>'}).join("")
+  +S.bookings.map(function(b,i){return "<tr><td>"+esc(b.date)+" "+esc(b.time)+"</td><td>"+b.party+"名様</td><td>"+esc(b.seatLabel)+"</td><td>"+esc(b.code)+'</td><td><span class="badge ok">確定（体験）</span></td><td><button class="btn sub small" data-cancel="'+i+'">取り消す</button></td></tr>'}).join("");
+ document.querySelectorAll("[data-cancel]").forEach(function(b){b.addEventListener("click",function(){S.bookings.splice(Number(b.dataset.cancel),1);saveNow()})});
+ $("hopeTable").innerHTML='<tr><td>明日 19:00</td><td>6名様</td><td>個室の人数確認</td><td><span class="badge warn">確認待ち（例）</span></td></tr><tr><td>—</td><td>—</td><td>アレルギー相談</td><td><span class="badge warn">確認待ち（例）</span></td></tr>'
+  +S.hopes.map(function(h){return "<tr><td>"+esc(h.date)+" "+esc(h.time)+"</td><td>"+h.party+"名様</td><td>"+esc(h.reason)+'</td><td><span class="badge warn">確認待ち（体験）</span></td></tr>'}).join("");
+ /* 席 */
+ $("seatMap").innerHTML=[["カウンター",S.layout.counter],["テーブル",S.layout.table],["個室",S.layout.private],["合計",S.layout.counter+S.layout.table+S.layout.private]]
+  .map(function(x){return '<div class="seat-box"><b>'+x[1]+"人</b>"+x[0]+"</div>"}).join("");
+ renderMenu();renderCandidates();renderRules();renderStaff();renderLangChips();renderCourseOptions();
+}
+function collectSoft(){ /* 描画時に画面の値を取り込む（保存はしない） */
+ if(document.activeElement&&document.activeElement.id==="shopName")S.shop.name=$("shopName").value.trim();
+}
+function renderLangChips(){
+ $("langChips").innerHTML=LANGS.map(function(l){return '<span class="chip'+(S.shop.langs.indexOf(l[0])>=0?" on":"")+'">'+l[1]+"</span>"}).join("");
+ $("langSettingChips").innerHTML=LANGS.map(function(l){return '<button type="button" class="chip'+(S.shop.langs.indexOf(l[0])>=0?" on":"")+'" data-lang="'+l[0]+'">'+l[1]+"</button>"}).join("");
+ document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){
+  var i=S.shop.langs.indexOf(b.dataset.lang);
+  if(i>=0)S.shop.langs.splice(i,1);else S.shop.langs.push(b.dataset.lang);
+  saveDisabled=false;saveNow();})});
+}
+function renderCourseOptions(){
+ var cur=$("gCourse").value;
+ $("gCourse").innerHTML=S.menu.map(function(m,i){return '<option value="'+i+'">'+esc(m.name)+"（"+fmt(m.price)+"円）</option>"}).join("");
+ if(cur!==""&&S.menu[Number(cur)])$("gCourse").value=cur;
+ var pc=$("promoItem").value;
+ $("promoItem").innerHTML=S.menu.map(function(m,i){return '<option value="'+i+'">'+esc(m.name)+"（"+fmt(m.price)+"円）</option>"}).join("");
+ if(pc!==""&&S.menu[Number(pc)])$("promoItem").value=pc;
+}
 function renderMenu(){
-  var promo=document.getElementById("promoItem"),guestQ=document.getElementById("guestQ");
-  if(promo){var pv=promo.value;promo.innerHTML=menuItems.map(function(m,i){return "<option value='"+i+"'>商品"+(i+1)+"："+escAttr(m.name)+"</option>";}).join("");promo.value=menuItems[pv]?pv:"0";}
-  if(guestQ){var gv=guestQ.value;guestQ.innerHTML="<option value=''>なし</option><option value='parking'>駐車場はありますか</option><option value='payment'>支払い方法は</option><option value='faq'>よくある質問の内容</option>"+menuItems.map(function(m,i){return "<option value='menu"+(i+1)+"'>商品"+(i+1)+"の価格と説明</option>";}).join("")+"<option value='menuX'>価格表にない商品</option>";guestQ.value=gv;}
-  document.getElementById("menuEditor").innerHTML=menuItems.map(function(m,i){
-    return "<div class='grid'><div><label for='menuName"+i+"'>商品"+(i+1)+" 名前</label><input type='text' id='menuName"+i+"' value='"+escAttr(m.name)+"'></div>"+
-    "<div><label for='menuPrice"+i+"'>価格（円）</label><input type='number' min='0' id='menuPrice"+i+"' value='"+escAttr(m.price)+"'></div>"+
-    "<div><label for='menuDesc"+i+"'>説明（内容・材料・辛さ・量・おすすめ）</label><input type='text' id='menuDesc"+i+"' value='"+escAttr(m.desc)+"'></div>"+
-    "<div><label for='menuDescEn"+i+"'>英語の説明</label><input type='text' id='menuDescEn"+i+"' value='"+escAttr(m.descEn)+"'></div></div>";
-  }).join("");
+ $("menuTable").innerHTML=S.menu.map(function(m,i){return "<tr>"
+  +'<td><input data-menu="'+i+'" data-f="name" value="'+esc(m.name)+'" aria-label="商品名"></td>'
+  +'<td><input type="number" data-menu="'+i+'" data-f="price" value="'+esc(m.price)+'" min="0" aria-label="価格"></td>'
+  +'<td><input data-menu="'+i+'" data-f="desc" value="'+esc(m.desc)+'" aria-label="説明"></td>'
+  +'<td><input data-menu="'+i+'" data-f="en" value="'+esc(m.en)+'" aria-label="英語の説明"></td>'
+  +'<td><button class="btn sub small" data-delmenu="'+i+'">消す</button></td></tr>'}).join("");
+ document.querySelectorAll("[data-menu]").forEach(function(inp){inp.addEventListener("input",function(){
+  var m=S.menu[Number(inp.dataset.menu)];m[inp.dataset.f]=inp.dataset.f==="price"?Number(inp.value||0):inp.value;
+  saveDisabled=false;scheduleSave();renderCourseOptions();})});
+ document.querySelectorAll("[data-delmenu]").forEach(function(b){b.addEventListener("click",function(){S.menu.splice(Number(b.dataset.delmenu),1);saveDisabled=false;saveNow()})});
 }
-function readMenu(){menuItems=menuItems.map(function(m,i){return{name:val("menuName"+i),price:num("menuPrice"+i),desc:val("menuDesc"+i),descEn:val("menuDescEn"+i)};});}
-function renderLayout(){
-  var total=num("seatCounter")+num("seatTable")+num("seatPrivate");
-  document.getElementById("layoutView").innerHTML="レイアウト：カウンター "+num("seatCounter")+"席 ／ テーブル "+num("seatTable")+"席 ／ 個室 "+num("seatPrivate")+"席（合計"+total+"席）。全体の席数設定は"+num("seats")+"人です。判定では、席ごとの上限と全体の上限の両方を超えないようにします。";
-}
-
-function val(id){return document.getElementById(id).value;}
-function num(id){return Number(val(id));}
-function chk(id){return document.getElementById(id).checked;}
-function settings(){return{open:val("open"),close:val("close"),closedDay:num("closedDay"),seats:num("seats"),slotMin:num("slotMin"),maxParty:num("maxParty"),course:val("course"),blackStart:val("blackStart"),blackEnd:val("blackEnd"),cancelHours:num("cancelHours"),lastAccept:num("lastAccept"),courseMin:num("courseMin"),tone:val("tone"),langEn:chk("langEn"),langs:{"ja":chk("langJa"),"en":chk("langEn"),"zh-Hans":chk("langZhHans"),"zh-Hant":chk("langZhHant"),"ko":chk("langKo"),"th":chk("langTh"),"vi":chk("langVi"),"id":chk("langId"),"es":chk("langEs"),"fr":chk("langFr"),"de":chk("langDe"),"pt":chk("langPt")},allergyHandoff:chk("allergyHandoff"),privateMin:num("privateMin"),courseLead:num("courseLead"),childrenOk:chk("childrenOk"),petsOk:chk("petsOk"),byobOk:chk("byobOk"),counterMax:num("counterMax"),seatCaps:{counter:num("seatCounter"),table:num("seatTable"),private:num("seatPrivate")}};}
-window.cancelBooking=function(i){bookings.splice(i,1);renderBookings();};
-function renderBookings(){
-  var dashList=document.getElementById("dashBookings");
-  if(dashList){
-    dashList.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　4名様　個室（例）</li>"+bookings.map(function(b){return "<li>"+esc(b.date)+"　"+toTime(b.slot)+"　"+b.party+"名様　確認番号"+esc(b.code)+"（体験で確定）</li>";}).join("");
-    var _n=new Date();var _today=_n.getFullYear()+"-"+String(_n.getMonth()+1).padStart(2,"0")+"-"+String(_n.getDate()).padStart(2,"0");
-    var dashToday=document.getElementById("dashToday");if(dashToday)dashToday.textContent=(3+bookings.filter(function(b){return b.date===_today;}).length)+"件";
-  }
-  var el=document.getElementById("bookings");
-  if(!bookings.length){el.textContent="まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。";return;}
-  el.innerHTML=bookings.map(function(b,i){return "<span class='tag'>"+b.code+"</span>"+b.date+" "+toTime(b.slot)+" "+b.party+"名 "+(b.seatType||"")+" <button type='button' class='sub' style='width:auto;padding:4px 10px;margin:0' onclick='cancelBooking("+i+")'>キャンセル</button>";}).join("<br>")+"<br>キャンセルすると、その枠は空きに戻ります。";
-}
-renderMenu();renderLayout();["seatCounter","seatTable","seatPrivate","seats"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLayout);});
-var d=new Date();d.setDate(d.getDate()+1);
-var _now=new Date();document.getElementById("date").min=_now.getFullYear()+"-"+String(_now.getMonth()+1).padStart(2,"0")+"-"+String(_now.getDate()).padStart(2,"0");
-document.getElementById("date").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-document.getElementById("judgeBtn").addEventListener("click",function(){
-  var s=settings();
-  var g={persona:val("persona"),lang:val("guestLang"),date:val("date"),time:val("time"),party:num("party"),course:val("wantCourse"),allergy:chk("allergy"),seatType:val("seatType"),withChildren:chk("withChildren"),withPet:chk("withPet"),byob:chk("byob")};
-  var r=judge(s,g,bookings);
-  var code="";
-  if(r.status==="ok"){seq++;code="R"+String(seq).padStart(4,"0");bookings.push({date:g.date,slot:r.slot,party:g.party,code:code,seatType:g.seatType});renderBookings();}
-  var el=document.getElementById("result");
-  el.className="result "+(r.status==="error"?"ng":r.status);el.style.display="block";
-  var title=r.status==="ok"?"取れます（確定）":(r.status==="wait"?"希望受付（まだ確定ではありません）":(r.status==="error"?"設定を直してください":"取れません"));
-  var extra="";
-  if(val("guestQ")==="parking")extra="<p><strong>質問への答え：</strong>"+esc(val("parking"))+"</p>";
-  if(val("guestQ")==="payment")extra="<p><strong>質問への答え：</strong>"+esc(val("payment"))+"</p>";
-  if(val("guestQ")==="faq")extra="<p><strong>質問への答え：</strong>"+esc(val("faqQ"))+" → "+esc(val("faqA"))+"</p>";
-  readMenu();
-  var mq=val("guestQ");
-  if(mq.indexOf("menu")===0&&mq!=="menuX"){var mi=menuItems[Number(mq.slice(4))-1];extra="<p><strong>質問への答え：</strong>"+esc(mi.name)+"は"+mi.price.toLocaleString()+"円です。"+esc(g.lang&&g.lang!=="ja"?mi.descEn:mi.desc)+"</p>";}
-  if(mq==="menuX")extra="<p><strong>質問への答え：</strong>価格表にないため、店へつないで確認します。勝手に答えません。</p>";
-  var phrase=(g.lang&&g.lang!=="ja")?"":esc(val("shopPhrase"))+"。";
-  el.innerHTML="<div class='big'>"+title+"</div><p>"+esc(r.reason)+"</p><p><strong>客への返信：</strong>"+phrase+esc(replyText(s,g,r,code))+"</p>"+extra+(r.alt&&r.status==="ng"?"<p>代替時間の提案："+esc(r.alt)+"</p>":"")+"<p class='small'><span class='tag'>テスト</span>追加した決まり（個室"+num("privateMin")+"名から、コース"+num("courseLead")+"日前まで、子連れ"+(chk("childrenOk")?"可":"不可")+"、ペット"+(chk("petsOk")?"可":"不可")+"、持ち込み"+(chk("byobOk")?"可":"不可")+"）で判定しました。例外対応："+esc(val("exceptionNote"))+"</p>";
-});
-document.getElementById("resetBtn").addEventListener("click",function(){bookings=[];seq=0;renderBookings();document.getElementById("result").style.display="none";});
-var presets={food:{open:"17:00",close:"23:00",seats:12,slotMin:60,maxParty:6,privateMin:4,courseLead:2},beauty:{open:"10:00",close:"19:00",seats:4,slotMin:60,maxParty:2,privateMin:0,courseLead:0},seitai:{open:"10:00",close:"21:00",seats:3,slotMin:60,maxParty:2,privateMin:0,courseLead:0},hotel:{open:"15:00",close:"22:00",seats:20,slotMin:60,maxParty:4,privateMin:2,courseLead:1}};
-document.getElementById("shopType").addEventListener("change",function(){
-  var pr=presets[val("shopType")];if(!pr)return;
-  document.getElementById("open").value=pr.open;document.getElementById("close").value=pr.close;
-  document.getElementById("seats").value=pr.seats;document.getElementById("slotMin").value=pr.slotMin;
-  document.getElementById("maxParty").value=pr.maxParty;document.getElementById("privateMin").value=pr.privateMin;
-  document.getElementById("courseLead").value=pr.courseLead;
-});
-document.getElementById("promoBtn").addEventListener("click",function(){
-  readMenu();
-  var m=menuItems[num("promoItem")],type=val("promoType");
-  var head=type==="vacancy"?val("promoVacancy"):type==="new"?"新メニューのお知らせ":"季節商品のお知らせ";
-  var ja=head+"。"+m.name+" "+m.price.toLocaleString()+"円。"+m.desc+" ご予約はこちら https://sanukitrading2026-hub.github.io/ebay-store/recovery/";
-  var en=(type==="vacancy"?"Seats available today. ":type==="new"?"New menu item. ":"Seasonal item. ")+m.name+" "+m.price.toLocaleString()+" yen. "+m.descEn+" Book here: https://sanukitrading2026-hub.github.io/ebay-store/recovery/";
-  var el=document.getElementById("promoResult");el.style.display="block";
-  el.innerHTML="<p><strong>日本語：</strong>"+esc(ja)+"</p><p><strong>英語：</strong>"+esc(en)+"</p><p class='small'>店が確認してから投稿してください。価格は価格表と一致しています。</p>";
-});
-
-var voiceToken=0;
-document.getElementById("voiceStopBtn").addEventListener("click",function(){
-  voiceToken++;
-  if(window.speechSynthesis)window.speechSynthesis.cancel();
-  var el=document.getElementById("voiceResult");el.style.display="block";el.innerHTML="<p>読み上げを止めました。</p>";
-});
-document.getElementById("voicePlayBtn").addEventListener("click",function(){
-  var el=document.getElementById("voiceResult");el.style.display="block";
-  var type=val("voiceType"),pace=val("voicePace"),lang=val("voiceLang");
-  var persona=val("persona"),tone=val("tone");
-  if(type==="own"&&!chk("voiceConsent")){
-    el.innerHTML="<p>店の人の実際の声は、本人の同意の確認が必要です。上の確認にチェックを入れてください。この体験では録音・保存・送信はしません。</p>";
-    return;
-  }
-  var text=val("voiceSample").trim();
-  if(!text){el.innerHTML="<p>読み上げサンプルの文を入れてください。</p>";return;}
-  var VOICE_SAMPLES={"ja-JP": "確定しました 希望を受け付けました。まだ確定ではありません。店が確認して連絡します。", "en-US": "Booked. Request received. This is not confirmed yet. The restaurant will contact you.", "zh-CN": "已确认预订。 已收到您的预订申请，尚未确认。餐厅会与您联系。", "zh-TW": "已確認預訂。 已收到您的預訂申請，尚未確認。餐廳會與您聯絡。", "ko-KR": "예약이 확정되었습니다. 예약 신청을 받았습니다. 아직 확정되지 않았습니다. 가게에서 확인 후 연락드립니다.", "th-TH": "ยืนยันการจองแล้ว ได้รับคำขอจองแล้ว ยังไม่ยืนยัน ร้านจะติดต่อกลับ", "vi-VN": "Đã xác nhận đặt chỗ. Đã nhận yêu cầu đặt chỗ, chưa xác nhận. Nhà hàng sẽ liên hệ với bạn.", "id-ID": "Reservasi terkonfirmasi. Permintaan reservasi diterima, belum terkonfirmasi. Restoran akan menghubungi Anda.", "es-ES": "Reserva confirmada. Solicitud recibida, aún no confirmada. El restaurante se pondrá en contacto.", "fr-FR": "Réservation confirmée. Demande reçue, pas encore confirmée. Le restaurant vous contactera.", "de-DE": "Reservierung bestätigt. Anfrage erhalten, noch nicht bestätigt. Das Restaurant meldet sich bei Ihnen.", "pt-PT": "Reserva confirmada. Pedido recebido, ainda não confirmado. O restaurante entrará em contato."};
-  if(lang!=="ja-JP"&&text.indexOf("ありがとう")===0&&VOICE_SAMPLES[lang])text=VOICE_SAMPLES[lang];
-  if(chk("voiceShopPhrase")&&lang==="ja-JP"&&text.indexOf(val("shopPhrase"))!==0)text=val("shopPhrase")+"。"+text;
-  var spoken=chk("voicePause")?text.replace(/。/g,"。 ").replace(/、/g,"、 "):text;
-  if(!window.speechSynthesis){
-    el.innerHTML="<p>この端末では読み上げ機能が使えません。読み上げ文："+esc(text)+"</p>";
-    return;
-  }
-  window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(spoken);
-  u.lang=lang;
-  var rate=pace==="slow"?0.88:pace==="fast"?1.08:0.96;
-  var pitch=type==="politeFemale"?1.05:type==="calmMale"?0.92:type==="bright"?1.08:type==="shortVoice"?1.0:1.0;
-  if(persona==="hurry"||tone==="short")rate=Math.min(rate+0.12,1.3);
-  if(persona==="anxious")rate=Math.max(rate-0.12,0.7);
-  if(persona==="foreign"){var gl=val("guestLang");var bcpMap={"ja": "ja-JP", "en": "en-US", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "ko": "ko-KR", "th": "th-TH", "vi": "vi-VN", "id": "id-ID", "es": "es-ES", "fr": "fr-FR", "de": "de-DE", "pt": "pt-PT"};if(bcpMap[gl]){u.lang=bcpMap[gl];if(VOICE_SAMPLES[u.lang]&&(text.indexOf("ありがとう")>=0||text.indexOf("確定")>=0))spoken=VOICE_SAMPLES[u.lang];u.text=spoken;}}
-  u.rate=rate;u.pitch=pitch;
-  var voices=window.speechSynthesis.getVoices().filter(function(v){return v.lang&&(v.lang===u.lang||v.lang.indexOf(u.lang.slice(0,2))===0);});
-  var female=/female|woman|kyoko|haruka|nanami|ayumi|zira|samantha|google.*日本語/i;
-  var male=/male|man|otoya|ichiro|keita|david|daniel/i;
-  var picked=null;
-  if(type==="politeFemale"||type==="bright")picked=voices.filter(function(v){return female.test(v.name);})[0];
-  if(type==="calmMale")picked=voices.filter(function(v){return male.test(v.name);})[0];
-  if(!picked)picked=voices[0];
-  if(picked)u.voice=picked;
-  var sentences=chk("voicePause")?(u.text.match(/[^。！？]+[。！？]?/g)||[u.text]).map(function(x){return x.trim();}).filter(Boolean):[u.text];
-  var pauseMs=pace==="slow"?650:pace==="fast"?180:380;
-  var myToken=++voiceToken;
-  (function speakNext(i){
-    if(i>=sentences.length||myToken!==voiceToken)return;
-    var part=new SpeechSynthesisUtterance(sentences[i]);
-    part.lang=u.lang;part.rate=u.rate;part.pitch=u.pitch;if(u.voice)part.voice=u.voice;
-    part.onend=function(){setTimeout(function(){if(myToken===voiceToken)speakNext(i+1);},pauseMs);};
-    window.speechSynthesis.speak(part);
-  })(0);
-  var label=type==="own"?"店の人の声の設定確認用に、規定の声でサンプルを読み上げています。この体験では録音・保存・送信はしていません。":"規定の声のサンプルを読み上げています。";
-  el.innerHTML="<p>"+label+"</p><p><strong>読み上げ文：</strong>"+u.text+"</p><p class='small'>速さ "+rate.toFixed(2)+"、相手 "+persona+"、言葉遣い "+tone+" に合わせて調整しました。これは端末の読み上げで機械的に聞こえます。有料版の自然な声・店の人の声とは違います。</p>";
-});
-
-var importCandidates=[
- {name:"通常コース",price:4500,tax:"included",desc:"前菜、メイン、デザート。量は普通。辛さなし",confidence:"exact",source:"写真読み取りの例"},
- {name:"本日のおすすめ",price:"",tax:"unknown",desc:"店がその日に決める一品",confidence:"ambiguous",source:"写真読み取りの例"},
- {name:"ドリンクセット",price:1200,tax:"unknown",desc:"",confidence:"ambiguous",source:"写真読み取りの例"}
-];
-var photoUrls=[];
-function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function candidateReasons(c){
- var r=[];
- if(c.confidence!=="exact")r.push("正確さが100%ではありません");
- if(!String(c.name||"").trim())r.push("商品名がありません");
- if(!(Number(c.price)>0))r.push("価格が読めていません");
- if(c.tax==="unknown")r.push("税込・税別が分かりません");
- if(c.tax==="excluded")r.push("税別価格のままです。税込価格に直してください");
- if(!String(c.desc||"").trim())r.push("説明が欠けています");
- return r;
+function candidateJudge(c){
+ var reasons=[];
+ if(!c.name||c.name.length<2)reasons.push("商品名が不完全");
+ if(c.price===""||c.price===null||isNaN(Number(c.price)))reasons.push("価格が読めない");
+ if(c.tax!=="incl")reasons.push(c.tax==="excl"?"税別価格（税込に直すまで要確認）":"税込・税別が不明");
+ if(Number(c.acc)!==100)reasons.push("正確さが100%でない");
+ if(!c.desc)reasons.push("説明がない");
+ return reasons;
 }
 function renderCandidates(){
- document.getElementById("importCandidates").innerHTML=importCandidates.map(function(c,i){
-  var reasons=candidateReasons(c);
-  var status=reasons.length?'<span class="warnTag">要確認</span> '+esc(reasons.join("／")):'<span class="okTag">承認候補</span> 100%正確です';
-  return '<div class="card" style="margin:10px 0;padding:14px"><p class="small">'+esc(c.source)+' '+(i+1)+'件目</p><div class="grid">'
-  +'<div><label for="candName'+i+'">商品名</label><input type="text" id="candName'+i+'" data-cand="'+i+'" data-field="name" value="'+esc(c.name)+'"></div>'
-  +'<div><label for="candPrice'+i+'">価格（円）</label><input type="number" id="candPrice'+i+'" min="0" data-cand="'+i+'" data-field="price" value="'+esc(c.price)+'"></div>'
-  +'<div><label for="candTax'+i+'">税込・税別</label><select id="candTax'+i+'" data-cand="'+i+'" data-field="tax"><option value="unknown"'+(c.tax==="unknown"?" selected":"")+'>分からない（要確認）</option><option value="included"'+(c.tax==="included"?" selected":"")+'>税込価格</option><option value="excluded"'+(c.tax==="excluded"?" selected":"")+'>税別価格（要確認）</option></select></div>'
-  +'<div><label for="candConf'+i+'">正確さ</label><select id="candConf'+i+'" data-cand="'+i+'" data-field="confidence"><option value="ambiguous"'+(c.confidence!=="exact"?" selected":"")+'>少しでも曖昧（要確認）</option><option value="exact"'+(c.confidence==="exact"?" selected":"")+'>100%正確</option></select></div>'
-  +'<div><label for="candDesc'+i+'">説明</label><input type="text" id="candDesc'+i+'" data-cand="'+i+'" data-field="desc" value="'+esc(c.desc)+'"></div>'
-  +'</div><p id="candStatus'+i+'">'+status+'</p>'
-  +'<label class="check"><input type="checkbox" id="candApprove'+i+'" '+(reasons.length?"disabled":"")+(c.approved&&!reasons.length?" checked":"")+'> この内容で承認する（承認した物だけ価格表に入ります）</label></div>';
- }).join("");
- Array.prototype.forEach.call(document.querySelectorAll("[data-cand]"),function(el){
-  el.addEventListener("input",function(){
-   var i=Number(el.getAttribute("data-cand")),f=el.getAttribute("data-field");
-   importCandidates[i][f]=f==="price"?(el.value===""?"":Number(el.value)):el.value;
-   var reasons=candidateReasons(importCandidates[i]);
-   document.getElementById("candStatus"+i).innerHTML=reasons.length?'<span class="warnTag">要確認</span> '+esc(reasons.join("／")):'<span class="okTag">承認候補</span> 100%正確です';
-   var box=document.getElementById("candApprove"+i);box.disabled=!!reasons.length;if(reasons.length){box.checked=false;importCandidates[i].approved=false;}
-  });
- });
- Array.prototype.forEach.call(document.querySelectorAll("[id^='candApprove']"),function(box){
-  box.addEventListener("change",function(){
-   var i=Number(box.id.replace("candApprove",""));
-   importCandidates[i].approved=!!box.checked;
-   if(typeof markDirty==="function")markDirty();
-  });
- });
+ $("candidateTable").innerHTML=S.candidates.map(function(c,i){var r=candidateJudge(c);var ok=r.length===0;
+  return "<tr>"
+  +'<td><input data-cand="'+i+'" data-f="name" value="'+esc(c.name)+'" aria-label="候補の商品名"></td>'
+  +'<td><input type="number" data-cand="'+i+'" data-f="price" value="'+esc(c.price)+'" aria-label="候補の価格"></td>'
+  +'<td><select data-cand="'+i+'" data-f="tax" aria-label="税込・税別"><option value="incl"'+(c.tax==="incl"?" selected":"")+'>税込</option><option value="excl"'+(c.tax==="excl"?" selected":"")+'>税別</option><option value="unknown"'+(c.tax==="unknown"?" selected":"")+'>不明</option></select></td>'
+  +'<td><input type="number" data-cand="'+i+'" data-f="acc" value="'+esc(c.acc)+'" min="0" max="100" aria-label="正確さ">%</td>'
+  +'<td><input data-cand="'+i+'" data-f="desc" value="'+esc(c.desc)+'" aria-label="候補の説明"></td>'
+  +"<td>"+(ok?'<span class="badge ok">承認できます</span>':'<span class="badge warn">要確認</span><div class="small">'+esc(r.join("、"))+"</div>")+"</td>"
+  +'<td><input type="checkbox" data-approve="'+i+'" '+(c.approve&&ok?"checked":"")+(ok?"":" disabled")+' aria-label="承認"></td></tr>'}).join("");
+ document.querySelectorAll("[data-cand]").forEach(function(inp){inp.addEventListener("input",function(){
+  var c=S.candidates[Number(inp.dataset.cand)];
+  c[inp.dataset.f]=(inp.dataset.f==="price"||inp.dataset.f==="acc")?(inp.value===""?"":Number(inp.value)):inp.value;
+  if(candidateJudge(c).length)c.approve=false;
+  saveDisabled=false;scheduleSave();renderCandidates();})});
+ document.querySelectorAll("[data-approve]").forEach(function(cb){cb.addEventListener("change",function(){
+  S.candidates[Number(cb.dataset.approve)].approve=cb.checked;saveDisabled=false;scheduleSave();})});
 }
-function candidateListHtml(list,title){
- return '<h4>'+title+'</h4>'+(list.length?'<ul>'+list.map(function(m){return '<li>'+esc(m.name)+' '+(Number(m.price)>0?Number(m.price).toLocaleString()+"円":"価格未確認")+'：'+esc(m.desc||"説明なし")+'</li>';}).join("")+'</ul>':'<p>ありません。</p>');
-}
-renderCandidates();
-document.getElementById("importMethod").addEventListener("change",function(){
- var photo=val("importMethod")==="photo";
- document.getElementById("photoImportPanel").style.display=photo?"block":"none";
- document.getElementById("manualImportPanel").style.display=photo?"none":"block";
-});
-document.getElementById("menuPhoto").addEventListener("change",function(ev){
- photoUrls.forEach(function(u){URL.revokeObjectURL(u);});photoUrls=[];
- var allFiles=Array.prototype.slice.call(ev.target.files||[]);
- var files=allFiles.filter(function(f){return /^image\//.test(f.type||"")&&f.size<=20*1024*1024;});
- var nameEl=document.getElementById("menuPhotoName");
- if(nameEl)nameEl.textContent=files.length?("選んだ写真："+files.map(function(f){return f.name;}).join("、")):"まだ選ばれていません";
- document.getElementById("photoPreview").innerHTML=files.map(function(f){
-  var u=URL.createObjectURL(f);photoUrls.push(u);
-  return '<figure><img src="'+u+'" alt="選んだメニュー表の写真"><figcaption>'+esc(f.name)+'</figcaption></figure>';
- }).join("");
- document.getElementById("photoStatus").textContent=files.length?files.length+"枚をこの端末の中だけで表示しています。保存も送信もしていません。この無料体験では実際の読み取りはしません。下の確認画面は例です。":(allFiles.length?"画像ではないファイル、または20MBを超える写真は使えません。写真を選び直してください。":"写真はまだ選ばれていません。選んでも保存・送信されません。");
-});
-document.getElementById("clearPhotoBtn").addEventListener("click",function(){
- photoUrls.forEach(function(u){URL.revokeObjectURL(u);});photoUrls=[];
- document.getElementById("menuPhoto").value="";document.getElementById("photoPreview").innerHTML="";var _mn=document.getElementById("menuPhotoName");if(_mn)_mn.textContent="まだ選ばれていません";
- document.getElementById("photoStatus").textContent="選んだ写真を消しました。保存も送信もしていません。";
-});
-document.getElementById("addCandidateBtn").addEventListener("click",function(){
- importCandidates.push({name:"",price:"",tax:"unknown",desc:"",confidence:"ambiguous",source:"自分で記入"});
- renderCandidates();if(typeof markDirty==="function")markDirty();
-});
-document.getElementById("compareImportBtn").addEventListener("click",function(){
- readMenu();
- var el=document.getElementById("importCompare");el.style.display="block";
- el.innerHTML='<p><strong>取り込む前と後の比較</strong></p>'
- +candidateListHtml(menuItems,"今の価格表（取り込む前）")
- +candidateListHtml(importCandidates,"確認画面の候補（取り込む後に入るのは、承認した100%正確な物だけ）")
- +'<p class="small">要確認の物は価格表に入らず、客への回答にも使いません。店側の人が直してから承認できます。</p>';
-});
-document.getElementById("approveImportBtn").addEventListener("click",function(){
- readMenu();
- var before=menuItems.map(function(m){return Object.assign({},m);});
- var approved=[],waiting=[];
- importCandidates.forEach(function(c,i){
-  var box=document.getElementById("candApprove"+i);
-  if(box&&box.checked&&candidateReasons(c).length===0)approved.push(c);else waiting.push(c);
- });
- var el=document.getElementById("importCompare");el.style.display="block";
- if(!approved.length){
-  el.innerHTML='<p><strong>承認された物がありません。</strong>100%正確で全部入った物にだけ承認のチェックができます。要確認の物は価格表に入れていません。</p>'
-  +candidateListHtml(before,"今の価格表（変わっていません）")
-  +candidateListHtml(waiting,"要確認・未承認（回答に使いません）");
-  return;
- }
- approved.forEach(function(c){
-  var name=String(c.name).trim();
-  var idx=menuItems.findIndex(function(m){return m.name===name;});
-  var item={name:name,price:Number(c.price),desc:String(c.desc).trim(),descEn:idx>=0?(menuItems[idx].descEn||""):""};
-  if(idx>=0)menuItems[idx]=item;else menuItems.push(item);
- });
- renderMenu();if(typeof markDirty==="function")markDirty();
- el.innerHTML='<p><strong>承認した物だけ価格表に入れました。</strong>承認した全件を入れます。同じ名前の商品は新しい内容に置き換えます。</p>'
- +candidateListHtml(before,"取り込む前")
- +candidateListHtml(menuItems,"取り込んだ後（客への回答に使います）")
- +candidateListHtml(waiting,"要確認・未承認（価格表に入れず、回答にも使いません）");
-});
-document.getElementById("diagBtn").addEventListener("click",function(){
-  var miss=num("missHours"),days=num("openDays"),per=num("perHour"),rate=num("convRate")/100,spend=num("avgSpend"),party=num("avgParty");
-  var _el=document.getElementById("diagResult");
-  if(!(miss>=0&&miss<=24&&days>=1&&days<=31&&per>=0&&rate>=0&&rate<=1&&spend>=0&&party>=1)){_el.style.display="block";_el.innerHTML="<p><strong>入力を直してください。</strong>出られない時間は0〜24時間、営業日数は1〜31日、割合は0〜100%、平均人数は1人以上です。</p>";return;}
-  var rec=miss*days*per*rate;
-  var sales=rec*spend*party;
-  var el=document.getElementById("diagResult");el.style.display="block";
-  el.innerHTML="<div class='big'>回収予約見込み 月"+rec.toFixed(1)+"件</div><p>見込み売上 月"+Math.round(sales).toLocaleString()+"円</p><p class='small'>計算："+miss+"時間×"+days+"日×"+per+"件×"+(rate*100)+"%＝"+rec.toFixed(1)+"件。"+rec.toFixed(1)+"件×"+spend.toLocaleString()+"円×"+party+"人＝"+Math.round(sales).toLocaleString()+"円。仮定の計算で、売上を保証しません。</p>";
-});
-
-/* 保存・ログイン体験・管理（無料版は端末内保存、有料版は店アカウント保存の設計） */
-var SAVE_KEY="torikoboshi-recovery-settings-v1";
-var SAVE_FIELD_IDS=["shopName","setupComplete","open","close","closedDay","seats","slotMin","maxParty","course","blackStart","blackEnd","lastAccept","courseMin","cancelHours","tone","langJa","langEn","langZhHans","langZhHant","langKo","langTh","langVi","langId","langEs","langFr","langDe","langPt","allergyHandoff","shopType","privateMin","courseLead","parking","payment","childrenOk","petsOk","byobOk","faqQ","faqA","exceptionNote","shopPhrase","voiceType","voicePace","voiceLang","voiceShopPhrase","voiceShort","voicePause","voiceSample","seatCounter","seatTable","seatPrivate","counterMax","importMethod","promoType","promoItem","promoVacancy","missHours","openDays","perHour","convRate","avgSpend","avgParty","rolePreview","checkStep1","checkStep2","checkStep3","checkStep4","checkStep5","checkStep6","checkStep7"];
-var staffMembers=[];
-var saveTimer=null;
-var saveDisabled=false;
-var INITIAL_FIELDS={"shopName":{"value":"","checked":false},"setupComplete":{"value":"no","checked":false},"open":{"value":"17:00","checked":false},"close":{"value":"23:00","checked":false},"closedDay":{"value":"3","checked":false},"seats":{"value":"12","checked":false},"slotMin":{"value":"60","checked":false},"maxParty":{"value":"6","checked":false},"course":{"value":"standard","checked":false},"blackStart":{"value":"21:00","checked":false},"blackEnd":{"value":"22:00","checked":false},"lastAccept":{"value":"60","checked":false},"courseMin":{"value":"1","checked":false},"cancelHours":{"value":"24","checked":false},"tone":{"value":"polite","checked":false},"langJa":{"value":"on","checked":true},"langEn":{"value":"on","checked":true},"langZhHans":{"value":"on","checked":false},"langZhHant":{"value":"on","checked":false},"langKo":{"value":"on","checked":false},"langTh":{"value":"on","checked":false},"langVi":{"value":"on","checked":false},"langId":{"value":"on","checked":false},"langEs":{"value":"on","checked":false},"langFr":{"value":"on","checked":false},"langDe":{"value":"on","checked":false},"langPt":{"value":"on","checked":false},"allergyHandoff":{"value":"on","checked":true},"shopType":{"value":"food","checked":false},"privateMin":{"value":"4","checked":false},"courseLead":{"value":"2","checked":false},"parking":{"value":"店の前に3台あります","checked":false},"payment":{"value":"現金とカードが使えます","checked":false},"childrenOk":{"value":"on","checked":true},"petsOk":{"value":"on","checked":false},"byobOk":{"value":"on","checked":false},"faqQ":{"value":"駐車場はありますか","checked":false},"faqA":{"value":"店の前に3台あります","checked":false},"exceptionNote":{"value":"大人数は希望受付にして店が確認","checked":false},"shopPhrase":{"value":"いつもありがとうございます","checked":false},"voiceType":{"value":"politeFemale","checked":false},"voicePace":{"value":"normal","checked":false},"voiceLang":{"value":"ja-JP","checked":false},"voiceShopPhrase":{"value":"on","checked":true},"voiceShort":{"value":"on","checked":true},"voicePause":{"value":"on","checked":true},"voiceSample":{"value":"今夜7時、2名様ですね。お席、取れました。","checked":false},"seatCounter":{"value":"6","checked":false},"seatTable":{"value":"12","checked":false},"seatPrivate":{"value":"8","checked":false},"counterMax":{"value":"2","checked":false},"importMethod":{"value":"photo","checked":false},"promoType":{"value":"vacancy","checked":false},"promoItem":{"value":"0","checked":false},"promoVacancy":{"value":"本日19時から空きがあります","checked":false},"missHours":{"value":"3","checked":false},"openDays":{"value":"25","checked":false},"perHour":{"value":"1","checked":false},"convRate":{"value":"40","checked":false},"avgSpend":{"value":"4500","checked":false},"avgParty":{"value":"2.5","checked":false},"rolePreview":{"value":"owner","checked":false},"checkStep1":{"value":"on","checked":false},"checkStep2":{"value":"on","checked":false},"checkStep3":{"value":"on","checked":false},"checkStep4":{"value":"on","checked":false},"checkStep5":{"value":"on","checked":false},"checkStep6":{"value":"on","checked":false},"checkStep7":{"value":"on","checked":false}};
-var INITIAL_MENU=JSON.parse(JSON.stringify(menuItems));
-var INITIAL_CANDIDATES=JSON.parse(JSON.stringify(importCandidates));
-function captureInitialFields(){/* 初期値は画面の復元値ではなく、決まった初期設定を使う */}
-function resetToInitial(){
-  SAVE_FIELD_IDS.forEach(function(id){var el=document.getElementById(id),v=INITIAL_FIELDS[id];if(!el||!v)return;if(el.type==="checkbox")el.checked=!!v.checked;else el.value=v.value;});
-  staffMembers=[];
-  menuItems=JSON.parse(JSON.stringify(INITIAL_MENU));
-  importCandidates=JSON.parse(JSON.stringify(INITIAL_CANDIDATES));
-  bookings=[];seq=0;
-  ["staffName","demoEmail","demoPw","demoLoginEmail","demoLoginPw","demoCode","demoOldPw","demoNewPw"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});
-  var vc=document.getElementById("voiceConsent");if(vc)vc.checked=false;
-  ["result","promoResult","diagResult","importCompare","voiceResult","demoSignupResult","demoLoginResult","demoChangeResult","accountFlowResult"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.display="none";el.innerHTML="";}});
-  var mp=document.getElementById("menuPhoto");if(mp)mp.value="";
-  var mn=document.getElementById("menuPhotoName");if(mn)mn.textContent="まだ選ばれていません";
-  var pp=document.getElementById("photoPreview");if(pp)pp.innerHTML="";
-  var ps=document.getElementById("photoStatus");if(ps)ps.textContent="写真はまだ選ばれていません。選んでも保存・送信されません。";
-  var im=document.getElementById("importSettingsFile");if(im)im.value="";
-  var imn=document.getElementById("importSettingsName");if(imn)imn.textContent="まだ選ばれていません";
-  document.getElementById("photoImportPanel").style.display="block";
-  document.getElementById("manualImportPanel").style.display="none";
-  try{renderMenu();renderLayout();renderCandidates();renderStaff();renderRolePreview();renderBookings();}catch(e){}
-  if(typeof updateDashboard==="function")updateDashboard();
-}
-function saveStatus(message,warn){
-  var el=document.getElementById("saveStatus");
-  el.textContent=message;
-  el.className="saveStatus"+(warn?" warn":"");
-}
-function storageAvailable(){
-  try{var k=SAVE_KEY+"-test";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}
-}
-function collectSavedData(){
-  try{readMenu();}catch(e){}
-  var fields={};
-  SAVE_FIELD_IDS.forEach(function(id){
-    var el=document.getElementById(id);
-    if(el)fields[id]={value:el.value,checked:!!el.checked};
-  });
-  return {
-    app:"torikoboshi-recovery-ai",
-    version:1,
-    savedAt:new Date().toISOString(),
-    fields:fields,
-    menuItems:menuItems,
-    importCandidates:importCandidates,
-    staffMembers:staffMembers
-  };
-}
-function cleanText(v,max){return String(v==null?"":v).slice(0,max||500);}
-function applySavedData(data,sourceLabel){
-  if(!data||data.app!=="torikoboshi-recovery-ai"||data.version!==1||!data.fields)throw new Error("このツールの設定ファイルではありません");
-  resetToInitial();
-  SAVE_FIELD_IDS.forEach(function(id){
-    var el=document.getElementById(id),saved=data.fields[id];
-    if(!el||!saved)return;
-    if(el.type==="checkbox")el.checked=!!saved.checked;
-    else el.value=cleanText(saved.value,1000);
-  });
-  if(Array.isArray(data.menuItems)&&data.menuItems.length){
-    menuItems=data.menuItems.slice(0,20).map(function(m){
-      return {name:cleanText(m&&m.name,200),price:Number(m&&m.price)||0,desc:cleanText(m&&m.desc,1000),descEn:cleanText(m&&m.descEn,1000)};
-    });
-  }
-  if(Array.isArray(data.importCandidates)){
-    importCandidates=data.importCandidates.slice(0,50).map(function(c){
-      return {
-        name:cleanText(c&&c.name,200),
-        price:(c&&c.price===""?"":Number(c&&c.price)||""),
-        tax:["unknown","included","excluded"].indexOf(c&&c.tax)>=0?c.tax:"unknown",
-        desc:cleanText(c&&c.desc,1000),
-        confidence:(c&&c.confidence)==="exact"?"exact":"ambiguous",
-        source:cleanText(c&&c.source,100)||"保存した候補",approved:!!(c&&c.approved)
-      };
-    });
-  }
-  staffMembers=Array.isArray(data.staffMembers)?data.staffMembers.slice(0,100).map(function(m){
-    return {name:cleanText(m&&m.name,100),role:["manager","staff","viewer"].indexOf(m&&m.role)>=0?m.role:"staff"};
-  }).filter(function(m){return m.name;}):[];
-  renderMenu();renderLayout();renderCandidates();renderStaff();renderRolePreview();
-  var photo=val("importMethod")==="photo";
-  document.getElementById("photoImportPanel").style.display=photo?"block":"none";
-  document.getElementById("manualImportPanel").style.display=photo?"none":"block";
-  var when=data.savedAt?new Date(data.savedAt).toLocaleString("ja-JP"):"日時不明";
-  if(typeof updateDashboard==="function")updateDashboard();
-  saveStatus((sourceLabel||"保存した設定を読み込みました")+"（保存日時："+when+"）。修正すると自動保存します。");
-}
-function saveSettingsNow(reason){
-  if(saveDisabled)return false;
-  if(!storageAvailable()){
-    saveStatus("このブラウザでは保存できません。設定の控えを書き出して保管してください。",true);
-    return false;
-  }
-  try{
-    var data=collectSavedData();
-    localStorage.setItem(SAVE_KEY,JSON.stringify(data));
-    saveStatus("保存しました（"+new Date(data.savedAt).toLocaleString("ja-JP")+"）。ページを閉じて開き直しても、この設定が戻ります。");
-    return true;
-  }catch(e){
-    saveStatus("保存できませんでした。ブラウザの保存容量や設定を確認し、設定の控えを書き出してください。",true);
-    return false;
-  }
-}
-var savePending=false;
-function scheduleSave(){
-  if(saveDisabled)return;
-  savePending=true;
-  saveStatus("変更があります。自動保存しています…",true);
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(function(){savePending=false;saveSettingsNow("auto");},350);
-}
-function markDirty(){
-  if(saveDisabled){saveDisabled=false;var dr=document.getElementById("deleteResult");if(dr)dr.style.display="none";}
-  scheduleSave();
-}
-window.addEventListener("pagehide",function(){if(savePending&&!saveDisabled){clearTimeout(saveTimer);savePending=false;saveSettingsNow("auto");}});
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&savePending&&!saveDisabled){clearTimeout(saveTimer);savePending=false;saveSettingsNow("auto");}});
-window.addEventListener("storage",function(ev){
-  if(ev.key!==SAVE_KEY)return;
-  if(ev.newValue===null){saveDisabled=true;clearTimeout(saveTimer);savePending=false;resetToInitial();saveStatus("別の画面で保存が消されたため、この画面も初期設定に戻しました。次に設定を変えるまで自動保存しません。",true);}
-  else saveStatus("別の画面で設定が保存されました。古い設定で上書きしないよう、開き直して確認してください。",true);
-});
-function loadSavedSettings(){
-  if(!INITIAL_FIELDS)captureInitialFields();
-  if(!storageAvailable()){
-    saveStatus("新規の店は、まず下の順番で設定してください。このブラウザでは自動保存が使えないため、設定の控えを書き出してください。",true);
-    return;
-  }
-  var raw=null;
-  try{raw=localStorage.getItem(SAVE_KEY);}catch(e){}
-  if(!raw){
-    resetToInitial();
-    saveStatus("新規の店は、まず下の順番で設定してください。設定を変えると、このブラウザの中へ自動保存します。",true);
-    return;
-  }
-  try{applySavedData(JSON.parse(raw),"保存した設定を読み込みました");}
-  catch(e){saveStatus("保存データを読めませんでした。設定の控えから戻すか、保存を消して設定し直してください。",true);}
-}
-function roleText(role){
-  if(role==="owner")return "店長として表示しています。設定、料金、スタッフ招待・削除、データ書き出し、解約までできます。他の店のデータは見えません。";
-  if(role==="manager")return "管理スタッフとして表示しています。設定修正、予約確認、月次レポート確認ができます。料金、解約、店長の削除はできません。";
-  if(role==="viewer")return "閲覧だけとして表示しています。月次レポートの確認だけできます。予約や設定は変更できません。";
-  return "スタッフとして表示しています。予約と希望受付の確認だけできます。設定変更、料金、データ書き出しはできません。";
-}
-function renderRolePreview(){
-  document.getElementById("rolePreviewResult").textContent=roleText(val("rolePreview"));
+function renderRules(){
+ $("customRuleList").innerHTML=S.rules.custom.length?S.rules.custom.map(function(r,i){return "<li>"+esc(r)+' <span class="badge gray">テスト</span> <button class="btn sub small" data-delrule="'+i+'">消す</button></li>'}).join(""):'<li class="small">まだありません</li>';
+ document.querySelectorAll("[data-delrule]").forEach(function(b){b.addEventListener("click",function(){S.rules.custom.splice(Number(b.dataset.delrule),1);saveDisabled=false;saveNow()})});
 }
 function renderStaff(){
-  var el=document.getElementById("staffList");
-  if(!staffMembers.length){el.textContent="スタッフ表示名はまだありません。有料版では店長がメールで招待し、退職時は削除してログインも止めます。";return;}
-  el.innerHTML="<strong>スタッフ表示名（体験・端末内保存）</strong><br>"+staffMembers.map(function(m,i){
-    var label=m.role==="manager"?"管理スタッフ":m.role==="viewer"?"閲覧だけ":"スタッフ（予約確認だけ）";
-    return esc(m.name)+"（"+label+"） <button type='button' class='sub' style='width:auto;padding:4px 10px;margin:4px 0' data-remove-staff='"+i+"'>削除</button>";
-  }).join("<br>");
-  Array.prototype.forEach.call(el.querySelectorAll("[data-remove-staff]"),function(btn){
-    btn.addEventListener("click",function(){
-      staffMembers.splice(Number(btn.getAttribute("data-remove-staff")),1);
-      renderStaff();markDirty();
-    });
+ $("staffList").innerHTML=S.staff.map(function(s,i){return "<li>"+esc(s.name)+"（"+esc(s.role)+'） <button class="btn sub small" data-delstaff="'+i+'">削除</button></li>'}).join("");
+ document.querySelectorAll("[data-delstaff]").forEach(function(b){b.addEventListener("click",function(){S.staff.splice(Number(b.dataset.delstaff),1);saveDisabled=false;saveNow()})});
+}
+/* 判定 */
+function toMin(t){var p=String(t).split(":");return Number(p[0])*60+Number(p[1]||0)}
+function judge(){
+ collect();
+ var date=$("gDate").value,time=$("gTime").value,party=Number($("gParty").value),seat=$("gSeat").value;
+ var course=S.menu[Number($("gCourse").value)]||{name:"席のみ",price:0};
+ var lang=$("gLang").value,persona=$("gPersona").value,allergy=$("gAllergy").value==="yes";
+ var box=$("judgeResult");box.className="result show";
+ function greet(){return GREET[lang]||GREET.ja}
+ function personaLine(){
+  if(persona==="hurry")return "結論からお伝えします。";
+  if(persona==="anxious")return "ご心配な点は、確定の前にもう一度一緒に確認します。";
+  if(persona==="regular")return "いつもありがとうございます。前回と同じお席の希望で承ります。";
+  return "ご希望を承りました。";}
+ function ng(reason,alt){box.classList.add("ng");box.innerHTML="<strong>取れません。</strong>"+esc(reason)+(alt?"<br>"+esc(alt):"")+"<br><span class='small'>"+esc(greet())+" "+esc(personaLine())+"</span>";S.guestDone=true;saveDisabled=false;saveNow();}
+ function hope(reason){box.classList.add("hope");
+  S.hopes.push({date:date,time:time,party:party,reason:reason});S.guestDone=true;
+  box.innerHTML="<strong>希望受付にしました。</strong>"+esc(reason)+" 店が確認してから連絡します。取れた約束ではありません。<br><span class='small'>"+esc(greet())+" "+esc(personaLine())+"</span>";
+  saveDisabled=false;saveNow();}
+ if(!date||!time||!(party>=1)){box.classList.add("ng");box.innerHTML="<strong>入力を直してください。</strong>希望日・希望時間・人数（1名以上）を入れてください。";return}
+ var d=new Date(date+"T00:00:00"),today=new Date();today.setHours(0,0,0,0);
+ if(d<today)return ng("過去の日付です。今日以降の日付でお願いします。");
+ if(Number(S.shop.closed)>=0&&d.getDay()===Number(S.shop.closed)){
+  var names=["日曜","月曜","火曜","水曜","木曜","金曜","土曜"];
+  return ng("その日は定休日（"+names[d.getDay()]+"）です。","定休日以外の日なら受け付けられます。");}
+ var mins=toMin(time),open=toMin(S.shop.open),close=toMin(S.shop.close);
+ if(mins<open||mins>close)return ng("営業時間（"+S.shop.open+"〜"+S.shop.close+"）の外です。","営業時間の中でお願いします。");
+ var now=new Date();
+ if(d.getTime()===today.getTime()&&mins<now.getHours()*60+now.getMinutes()+Number(S.shop.last||0))
+  return ng("予約受付の締切（開始の"+S.shop.last+"分前）を過ぎています。");
+ var daysAhead=Math.round((d-today)/86400000);
+ if(course.price>0&&daysAhead<Number(S.rules.deadline))
+  return ng("コース予約は"+S.rules.deadline+"日前までです。","席のみなら受け付けられる場合があります。");
+ if(seat==="private"){
+  if(Number(S.rules.privateMin)===0)return ng("個室はありません。");
+  if(party<Number(S.rules.privateMin))return ng("個室は最少"+S.rules.privateMin+"名様からです。",S.rules.privateMin+"名様以上か、テーブル席でお願いします。");}
+ var caps={counter:S.layout.counter,table:S.layout.table,private:S.layout.private,any:S.layout.counter+S.layout.table+S.layout.private};
+ var seatLabel={counter:"カウンター",table:"テーブル",private:"個室",any:"どこでもよい"}[seat];
+ var used=S.bookings.filter(function(b){return b.date===date&&b.time===time}).reduce(function(a,b){return a+b.party},0);
+ var usedSeat=S.bookings.filter(function(b){return b.date===date&&b.time===time&&b.seat===seat}).reduce(function(a,b){return a+b.party},0);
+ if(party>caps[seat]||usedSeat+party>caps[seat]||used+party>(S.layout.counter+S.layout.table+S.layout.private)){
+  var altMin=mins+60,alt=altMin<=close?("代替として "+String(Math.floor(altMin/60)).padStart(2,"0")+":"+String(altMin%60).padStart(2,"0")+" なら空きを確認できます。"):"";
+  return ng("その時間の"+seatLabel+"は人数が入りません。",alt);}
+ if(allergy)return hope("アレルギーの相談は店が直接確認します。");
+ if(lang==="other"||S.shop.langs.indexOf(lang)<0)return hope("その言語は確定まで対応していないため、店へ回します。");
+ var code="R"+String(S.seq++).padStart(4,"0");
+ S.bookings.push({date:date,time:time,party:party,seat:seat,seatLabel:seatLabel,code:code});
+ S.guestDone=true;box.classList.add("ok");
+ box.innerHTML="<strong>取れました。</strong>"+esc(date)+" "+esc(time)+"、"+party+"名様、"+esc(seatLabel)+"、"+esc(course.name)+"（"+fmt(course.price)+"円）。確認番号 <strong>"+code+"</strong>。<br><span class='small'>"+esc(greet())+" "+esc(personaLine())+" 予約画面にも反映しました。</span>";
+ saveDisabled=false;saveNow();
+}
+/* 声 */
+var voiceTimer=null;
+function speakSample(){
+ collect();S.voiceDone=true;
+ var lang=$("voiceLang").value;
+ var lines=[GREET[lang]||GREET.ja,"今夜7時、2名様ですね。","お席、取れました。","当日はお気をつけてお越しください。"];
+ var msg=$("voiceMsg");
+ if(!("speechSynthesis" in window)){msg.className="msg ng";msg.textContent="この端末では読み上げが使えませんでした。読み上げ文："+lines.join(" ");saveDisabled=false;scheduleSave();return}
+ speechSynthesis.cancel();clearTimeout(voiceTimer);
+ var i=0;
+ function next(){if(i>=lines.length){msg.className="msg ok";msg.textContent="サンプルを読み上げました（無料テストは端末読み上げで機械的です）。";return}
+  var u=new SpeechSynthesisUtterance(lines[i]);u.lang=lang;u.rate=Number($("voiceSpeed").value);u.pitch=Number($("voicePitch").value);
+  u.onend=function(){i++;voiceTimer=setTimeout(next,Number($("voicePause").value))};
+  u.onerror=function(){msg.className="msg ng";msg.textContent="この端末では読み上げが使えませんでした。読み上げ文："+lines.join(" ")};
+  speechSynthesis.speak(u);}
+ msg.className="msg";msg.textContent="読み上げています…";
+ next();saveDisabled=false;scheduleSave();
+}
+/* アカウント体験（画面の中だけ。保存・送信しない） */
+function hashOf(text){
+ if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+   return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("")});
+ }
+ var h=0;for(var i=0;i<text.length;i++){h=(h*31+text.charCodeAt(i))>>>0}
+ return Promise.resolve("demo"+h);
+}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+function signup(){
+ var email=$("suEmail").value.trim(),pass=$("suPass").value,msg=$("signupMsg");
+ if(!validEmail(email)){msg.className="msg ng";msg.textContent="メールアドレスの形が違います。";return}
+ if(pass.length<8){msg.className="msg ng";msg.textContent="パスワードは8文字以上にしてください。";return}
+ hashOf(email+":"+pass).then(function(h){
+  var code=String(Math.floor(100000+Math.random()*900000));
+  account={email:email,hash:h,code:code};
+  $("suPass").value="";
+  msg.className="msg ok";
+  msg.textContent="申込体験ができました。本物の申込ではありません。パスワードはそのまま保存せず、読めない形に変えました（画面にも出しません）。二段階認証の数字の例："+code+"（ログイン体験で入れてください）";
+ });
+}
+function login(){
+ var email=$("liEmail").value.trim(),pass=$("liPass").value,code=$("liCode").value.trim(),msg=$("loginMsg");
+ function fail(t){msg.className="msg ng";msg.textContent=t;$("liPass").value="";$("liCode").value=""}
+ if(!account)return fail("先に申込体験をしてください。");
+ if(email!==account.email)return fail("メールアドレスが違います。");
+ hashOf(email+":"+pass).then(function(h){
+  if(h!==account.hash)return fail("パスワードが違います。");
+  if(code!==account.code)return fail("二段階認証の数字が違います。");
+  $("liPass").value="";$("liCode").value="";
+  $("signupMsg").textContent="申込体験ができました。本物の申込ではありません。";
+  msg.className="msg ok";msg.textContent="ログイン体験ができました。本物のログインではありません。";
+ });
+}
+function changePass(){
+ var cur=$("cpCurrent").value,nw=$("cpNew").value,msg=$("changePassMsg");
+ function fail(t){msg.className="msg ng";msg.textContent=t;$("cpCurrent").value="";$("cpNew").value=""}
+ if(!account)return fail("先に申込体験をしてください。");
+ if(nw.length<8)return fail("新しいパスワードは8文字以上にしてください。");
+ hashOf(account.email+":"+cur).then(function(h){
+  if(h!==account.hash)return fail("現在のパスワードが違います。");
+  return hashOf(account.email+":"+nw).then(function(h2){
+   account.hash=h2;$("cpCurrent").value="";$("cpNew").value="";
+   msg.className="msg ok";msg.textContent="パスワード変更の体験ができました。古いパスワードでは入れません。";
   });
+ });
 }
-document.addEventListener("input",function(ev){
-  var t=ev.target;
-  if(!t)return;
-  if(saveDisabled&&(SAVE_FIELD_IDS.indexOf(t.id)>=0||/^menu(Name|Price|Desc|DescEn)\d+$/.test(t.id||""))){saveDisabled=false;var dr=document.getElementById("deleteResult");if(dr)dr.style.display="none";}
-  if(SAVE_FIELD_IDS.indexOf(t.id)>=0||/^menu(Name|Price|Desc|DescEn)\d+$/.test(t.id||"")||t.hasAttribute("data-cand"))scheduleSave();
-});
-document.addEventListener("change",function(ev){
-  var t=ev.target;
-  if(!t)return;
-  if(t.id==="rolePreview")renderRolePreview();
-  if(SAVE_FIELD_IDS.indexOf(t.id)>=0||t.hasAttribute("data-cand"))markDirty();
-});
-document.getElementById("saveNowBtn").addEventListener("click",function(){saveDisabled=false;var dr=document.getElementById("deleteResult");if(dr)dr.style.display="none";saveSettingsNow("manual");});
-document.getElementById("restoreSavedBtn").addEventListener("click",loadSavedSettings);
-document.getElementById("deleteSavedBtn").addEventListener("click",function(){
-  var c=document.getElementById("deleteConfirm");c.style.display="block";
-  var dr=document.getElementById("deleteResult");dr.style.display="none";
-  c.scrollIntoView({behavior:"smooth",block:"center"});
-  document.getElementById("deleteConfirmYes").focus();
-});
-document.getElementById("deleteConfirmNo").addEventListener("click",function(){
-  document.getElementById("deleteConfirm").style.display="none";
-  saveStatus("保存の削除をやめました。設定はそのまま保存されています。");
-});
-document.getElementById("deleteConfirmYes").addEventListener("click",function(){
-  document.getElementById("deleteConfirm").style.display="none";
-  saveDisabled=true;savePending=false;
-  clearTimeout(saveTimer);saveTimer=null;
-  var removed=false;
-  try{localStorage.removeItem(SAVE_KEY);removed=(localStorage.getItem(SAVE_KEY)===null);}catch(e){}
-  resetToInitial();
-  var msg=removed?"✓ この端末の保存を消しました。画面は初期設定に戻っています。次に設定を変えるまで、自動保存はしません。":"保存を消せたか確認できませんでした。ブラウザの保存データを消してください。";
-  saveStatus(msg,!removed);
-  var dr=document.getElementById("deleteResult");
-  dr.textContent=msg;dr.style.display="block";dr.className="saveStatus"+(removed?"":" warn");
-  dr.scrollIntoView({behavior:"smooth",block:"center"});
-});
-document.getElementById("exportSettingsBtn").addEventListener("click",function(){
-  var data=collectSavedData();
-  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="torikoboshi-recovery-settings.json";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
-  saveStatus("設定の控えを書き出しました。店の大切な情報として保管し、知らない人に渡さないでください。");
-});
-document.getElementById("importSettingsFile").addEventListener("change",function(ev){
-  var file=ev.target.files&&ev.target.files[0];
-  var nameEl=document.getElementById("importSettingsName");
-  if(!file){if(nameEl)nameEl.textContent="まだ選ばれていません";return;}
-  if(nameEl)nameEl.textContent="選んだファイル："+file.name;
-  if(file.size>1024*1024){saveStatus("控えファイルが大きすぎます。このツールで書き出したファイルを選んでください。",true);return;}
-  var reader=new FileReader();
-  reader.onload=function(){
-    try{
-      saveDisabled=false;
-      applySavedData(JSON.parse(String(reader.result||"")),"設定の控えから戻しました");
-      saveSettingsNow("import");
-      if(nameEl)nameEl.textContent="選んだファイル："+file.name+"（戻しました）";
-    }catch(e){
-      saveStatus("控えファイルを読めませんでした。このツールで書き出したファイルを選んでください。",true);
-    }
-  };
-  reader.readAsText(file);
-});
-Array.prototype.forEach.call(document.querySelectorAll("[data-account-flow]"),function(btn){
-  btn.addEventListener("click",function(){
-    var kind=btn.getAttribute("data-account-flow"),el=document.getElementById("accountFlowResult");
-    el.style.display="block";
-    if(kind==="login")el.innerHTML="<p><strong>ログインの流れ（有料版の設計）</strong></p><ol><li>店のメールアドレスとパスワードを入れます。</li><li>二段階認証で、認証アプリや端末の確認をします。</li><li>自分の店の管理画面だけが開きます。他の店のデータは見えません。</li></ol><p class='small'>この無料体験では実際のパスワードは集めません。</p>";
-    else if(kind==="reset")el.innerHTML="<p><strong>パスワード再設定の流れ（有料版の設計）</strong></p><ol><li>登録メールへ、期限付きの再設定案内を送ります。</li><li>案内を開いて新しいパスワードを設定します。古い案内は使えません。</li><li>再設定後は、他の端末のログインを止められます。</li></ol>";
-    else el.innerHTML="<p><strong>二段階認証の流れ（有料版の設計）</strong></p><ol><li>パスワードで確認します。</li><li>認証アプリや端末で、もう1回確認します。</li><li>両方合った時だけ管理画面を開きます。店長アカウントでは最初から有効にする形を基本にします。</li></ol>";
-  });
-});
-document.getElementById("addStaffBtn").addEventListener("click",function(){
-  var name=val("staffName").trim();
-  if(!name){saveStatus("スタッフ表示名を入れてください。個人名やメールアドレスは入れないでください。",true);return;}
-  staffMembers.push({name:name.slice(0,100),role:val("staffRole")});
-  document.getElementById("staffName").value="";
-  renderStaff();markDirty();
-});
-renderStaff();renderRolePreview();loadSavedSettings();
-
+/* 初期化 */
+function init(){
+ buildNav();
+ $("gLang").innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+"</option>"}).join("")+'<option value="other">その他の言語</option>';
+ $("voiceLang").innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+"</option>"}).join("");
+ var t=new Date();t.setDate(t.getDate()+2);
+ $("gDate").value=t.toISOString().slice(0,10);
+ load();renderAll();
+ var start=(location.hash||"#dashboard").slice(1);
+ showView(VIEWS.some(function(v){return v[0]===start})?start:"dashboard");
+ document.querySelectorAll("input,select,textarea").forEach(function(el){
+  if(el.type==="password"||el.type==="file")return;
+  el.addEventListener("input",function(){saveDisabled=false;scheduleSave();renderAll()});
+  el.addEventListener("change",function(){saveDisabled=false;scheduleSave();renderAll()});
+ });
+ $("judgeBtn").addEventListener("click",judge);
+ $("saveNowBtn").addEventListener("click",function(){saveDisabled=false;saveNow()});
+ $("deleteBtn").addEventListener("click",function(){$("deleteConfirm").classList.add("show");$("deleteMsg").textContent=""});
+ $("deleteNoBtn").addEventListener("click",function(){$("deleteConfirm").classList.remove("show")});
+ $("deleteYesBtn").addEventListener("click",function(){
+  clearTimeout(saveTimer);saveDisabled=true;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  S=defaults();account=null;apply();
+  ["suEmail","suPass","liEmail","liPass","liCode","cpCurrent","cpNew","photoName","importName"].forEach(function(id){var el=$(id);if(el)el.value=""});
+  $("photoPreview").innerHTML="";$("judgeResult").className="result";$("diagResult").className="result";
+  $("deleteConfirm").classList.remove("show");
+  var text="✓ この端末の保存を消しました。画面は初期設定に戻りました。次に開いた時も初期設定から始まります。";
+  $("deleteMsg").className="msg ok";$("deleteMsg").textContent=text;
+  $("saveStatus").textContent=text;$("saveInfo").textContent=text;
+  renderAll();
+ });
+ $("exportBtn").addEventListener("click",function(){
+  collect();var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="recovery-settings.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+ });
+ $("importFile").addEventListener("change",function(){
+  var f=$("importFile").files[0];if(!f)return;
+  $("importName").textContent="選んだファイル："+f.name;
+  if(f.size>1024*1024){$("saveInfo").textContent="控えファイルが大きすぎます（1MBまで）。";return}
+  var r=new FileReader();r.onload=function(){
+   try{var d=JSON.parse(r.result);var base=defaults();
+    Object.keys(base).forEach(function(k){if(d[k]!==undefined)base[k]=d[k]});
+    S=base;apply();saveDisabled=false;saveNow();
+    $("saveInfo").textContent="控えから設定を戻しました。";
+   }catch(e){$("saveInfo").textContent="控えファイルを読み取れませんでした。";}
+  };r.readAsText(f);
+ });
+ $("addMenuBtn").addEventListener("click",function(){S.menu.push({name:"新しい商品",price:0,desc:"",en:""});saveDisabled=false;saveNow()});
+ $("addCandidateBtn").addEventListener("click",function(){S.candidates.push({name:"",price:"",tax:"unknown",acc:0,desc:"",approve:false});saveDisabled=false;saveNow()});
+ $("approveBtn").addEventListener("click",function(){
+  var approved=S.candidates.filter(function(c){return c.approve&&candidateJudge(c).length===0});
+  if(!approved.length){$("approveMsg").className="msg ng";$("approveMsg").textContent="承認できる物が選ばれていません。要確認の物は直してから承認してください。";return}
+  approved.forEach(function(c){S.menu.push({name:c.name,price:Number(c.price),desc:c.desc,en:""})});
+  S.candidates=S.candidates.filter(function(c){return approved.indexOf(c)<0});
+  $("approveMsg").className="msg ok";$("approveMsg").textContent=approved.length+"件を価格表へ入れました。";
+  saveDisabled=false;saveNow();
+ });
+ $("photoFile").addEventListener("change",function(){
+  var f=$("photoFile").files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){$("photoName").textContent="画像ファイルを選んでください。";$("photoPreview").innerHTML="";return}
+  if(f.size>20*1024*1024){$("photoName").textContent="写真が大きすぎます（20MBまで）。";$("photoPreview").innerHTML="";return}
+  $("photoName").textContent="選んだ写真："+f.name+"（この端末に表示するだけです。保存も送信も読み取りもしません）";
+  var img=document.createElement("img");img.alt="選んだメニュー写真";img.style.maxWidth="100%";img.style.borderRadius="14px";
+  img.src=URL.createObjectURL(f);$("photoPreview").innerHTML="";$("photoPreview").appendChild(img);
+ });
+ $("addRuleBtn").addEventListener("click",function(){
+  var v=$("customRuleText").value.trim();if(!v)return;
+  S.rules.custom.push(v);$("customRuleText").value="";saveDisabled=false;saveNow();
+ });
+ $("voicePlayBtn").addEventListener("click",speakSample);
+ $("voiceStopBtn").addEventListener("click",function(){clearTimeout(voiceTimer);if("speechSynthesis" in window)speechSynthesis.cancel();$("voiceMsg").textContent="止めました。"});
+ $("promoBtn").addEventListener("click",function(){
+  collect();var item=S.menu[Number($("promoItem").value)]||{name:"おすすめ",price:0,en:"our special"};
+  var shop=S.shop.name||"当店",type=$("promoType").value;
+  var ja,en;
+  if(type==="empty"){ja=shop+"です。今夜はまだお席に空きがあります。"+item.name+"（"+fmt(item.price)+"円）もご用意しています。ご予約はお気軽にどうぞ。";
+   en="We still have seats available tonight at "+shop+". Try our "+(item.en||item.name)+" ("+fmt(item.price)+" yen). Bookings welcome.";}
+  else if(type==="new"){ja=shop+"に新しいメニューが増えました。"+item.name+"（"+fmt(item.price)+"円）です。ぜひお試しください。";
+   en="New at "+shop+": "+(item.en||item.name)+" ("+fmt(item.price)+" yen). Please give it a try.";}
+  else{ja=shop+"の季節のおすすめは"+item.name+"（"+fmt(item.price)+"円）です。今の時期だけの味をどうぞ。";
+   en="Seasonal special at "+shop+": "+(item.en||item.name)+" ("+fmt(item.price)+" yen). Available for a limited time.";}
+  $("promoJa").value=ja;$("promoEn").value=en;
+ });
+ $("diagBtn").addEventListener("click",function(){
+  var miss=Number($("dMiss").value),days=Number($("dDays").value),per=Number($("dPer").value),
+      rate=Number($("dRate").value),spend=Number($("dSpend").value),party=Number($("dParty").value);
+  var box=$("diagResult");box.className="result show";
+  if(!(miss>=0&&miss<=24&&days>=1&&days<=31&&per>=0&&rate>=0&&rate<=100&&spend>=0&&party>=1)){
+   box.classList.add("ng");box.innerHTML="<strong>入力を直してください。</strong>出られない時間は0〜24時間、営業日数は1〜31日、割合は0〜100%、平均人数は1人以上です。";return}
+  var bookings=miss*days*per*(rate/100),sales=bookings*spend*party;
+  box.classList.add("ok");
+  box.innerHTML="<strong>診断結果（仮定）</strong><br>回収できる予約の見込み：月 約"+bookings.toFixed(1)+"件<br>見込み売上：月 約"+fmt(Math.round(sales))+"円<br><span class='small'>仮定の計算で、売上を保証するものではありません。有料版案は月額4,980円＋回収予約1件300円です。</span>";
+ });
+ $("signupBtn").addEventListener("click",signup);
+ $("loginBtn").addEventListener("click",login);
+ $("changePassBtn").addEventListener("click",changePass);
+ $("addStaffBtn").addEventListener("click",function(){
+  var n=$("staffName").value.trim();if(!n)return;
+  S.staff.push({name:n,role:$("staffRole").value});$("staffName").value="";saveDisabled=false;saveNow();
+ });
+ window.addEventListener("beforeunload",function(){if(!saveDisabled){collect();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}});
 }
-
-function updateDashboard(){
-  var checkIds=["checkStep1","checkStep2","checkStep3","checkStep4","checkStep5","checkStep6","checkStep7"];
-  var checks=checkIds.map(function(id){var e=document.getElementById(id);return !!(e&&e.checked);});
-  var done=checks.every(Boolean);
-  var pct=Math.round(checks.filter(Boolean).length/checks.length*100);
-  var bar=document.getElementById("setupBar");if(bar)bar.style.width=pct+"%";
-  var t=document.getElementById("setupProgressText");
-  var remain=checkIds.filter(function(id,i){return !checks[i];}).map(function(id,i){return id.replace("checkStep","");});
-  if(t)t.textContent=done?"設定は100%完了しています。ダッシュボードで今日の予約と今月の数字を見られます。":"設定の進み具合は"+pct+"%です。残りはチェック"+remain.join("・")+"番です。上の順番に終えてチェックを入れてください。";
-  var ds=document.getElementById("dashSetup");if(ds)ds.textContent=done?"設定完了":"設定中";
-  var shop=document.getElementById("dashShop");
-  if(shop)shop.textContent="店の名前："+(document.getElementById("shopName").value.trim()||"未入力")+"／声の設定："+document.getElementById("voiceType").selectedOptions[0].textContent+"（無料体験のサンプルは端末読み上げです）";
-}
-var finishBtn=document.getElementById("finishSetupBtn");
-if(finishBtn)finishBtn.addEventListener("click",function(){
-  var ids=["checkStep1","checkStep2","checkStep3","checkStep4","checkStep5","checkStep6","checkStep7"];
-  var remain=ids.filter(function(id){return !document.getElementById(id).checked;});
-  updateDashboard();
-  if(remain.length){
-    var t=document.getElementById("setupProgressText");
-    if(t)t.textContent="まだ終わっていない項目があります。残りはチェック"+remain.map(function(id){return id.replace("checkStep","");}).join("・")+"番です。終えた項目だけにチェックを入れてください。";
-    document.getElementById("accountSave").scrollIntoView({behavior:"smooth"});
-    return;
-  }
-  document.getElementById("setupComplete").value="yes";
-  document.getElementById("setupComplete").dispatchEvent(new Event("change",{bubbles:true}));
-  updateDashboard();
-  document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
-});
-document.addEventListener("input",updateDashboard);
-document.addEventListener("change",updateDashboard);
-updateDashboard();
-
-var demoAccount=null;
-function demoHash(text){
-  var h1=0x811c9dc5,h2=0x01000193;
-  for(var i=0;i<text.length;i++){h1^=text.charCodeAt(i);h1=Math.imul(h1,0x01000193)>>>0;h2=(Math.imul(h2^text.charCodeAt(i),31)+i)>>>0;}
-  return ("0000000"+h1.toString(16)).slice(-8)+("0000000"+h2.toString(16)).slice(-8);
-}
-function demoShow(id,msg){var e=document.getElementById(id);e.style.display="block";e.innerHTML=msg;}
-var signupBtn=document.getElementById("demoSignupBtn");
-if(signupBtn)signupBtn.addEventListener("click",function(){
-  var email=document.getElementById("demoEmail").value.trim();
-  var pw=document.getElementById("demoPw").value;
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){demoShow("demoSignupResult","<p>メールアドレスの形が違います。例：shop@example.jp</p>");return;}
-  if(pw.length<8){demoShow("demoSignupResult","<p>パスワードは8文字以上にしてください。</p>");return;}
-  var code=String(100000+Math.floor(Math.random()*900000));
-  demoAccount={email:email,hash:demoHash(email+"|"+pw),code:code};
-  document.getElementById("demoPw").value="";
-  demoShow("demoSignupResult","<p><strong>申込できました（体験）。</strong></p><p>パスワードはそのまま保存せず、読めない形に変えて比べます。運営側も元のパスワードは見られません。</p><p>二段階認証の数字の例：<strong>"+code+"</strong>（本番では認証アプリに表示されます。ログインが終わるとこの表示は消えます）</p><p>次に、下のログインを試してください。</p>");
-});
-var loginBtn=document.getElementById("demoLoginBtn");
-if(loginBtn)loginBtn.addEventListener("click",function(){
-  if(!demoAccount){demoShow("demoLoginResult","<p>先に上の新規申込を試してください。</p>");return;}
-  var email=document.getElementById("demoLoginEmail").value.trim();
-  var pw=document.getElementById("demoLoginPw").value;
-  var code=document.getElementById("demoCode").value.trim();
-  document.getElementById("demoLoginPw").value="";document.getElementById("demoCode").value="";
-  if(email!==demoAccount.email||demoHash(email+"|"+pw)!==demoAccount.hash){demoShow("demoLoginResult","<p>メールアドレスかパスワードが違います。ログインできません。</p>");return;}
-  if(code!==demoAccount.code){demoShow("demoLoginResult","<p>パスワードは合いました。二段階認証の数字が違います。ログインできません。</p>");return;}
-  var sr=document.getElementById("demoSignupResult");if(sr){sr.style.display="none";sr.innerHTML="";}
-  demoShow("demoLoginResult","<p><strong>ログインできました（体験）。</strong>自分の店のダッシュボードだけが開きます。</p><p><a href='#dashboard'>ダッシュボードを見る</a></p>");
-});
-var changeBtn=document.getElementById("demoChangeBtn");
-if(changeBtn)changeBtn.addEventListener("click",function(){
-  if(!demoAccount){demoShow("demoChangeResult","<p>先に上の新規申込を試してください。</p>");return;}
-  var oldPw=document.getElementById("demoOldPw").value;
-  var newPw=document.getElementById("demoNewPw").value;
-  document.getElementById("demoOldPw").value="";document.getElementById("demoNewPw").value="";
-  if(demoHash(demoAccount.email+"|"+oldPw)!==demoAccount.hash){demoShow("demoChangeResult","<p>今のパスワードが違います。変更できません。</p>");return;}
-  if(newPw.length<8){demoShow("demoChangeResult","<p>新しいパスワードは8文字以上にしてください。</p>");return;}
-  demoAccount.hash=demoHash(demoAccount.email+"|"+newPw);
-  demoShow("demoChangeResult","<p><strong>パスワードを変更しました（体験）。</strong>新しいパスワードも読めない形で保存し、古いパスワードではログインできません。</p>");
-});
-</script>
-
-<script>
-(function(){
-  var links={};
-  document.querySelectorAll(".topnav a[data-nav]").forEach(function(a){links[a.getAttribute("data-nav")]=a;});
-  function setCurrent(id){
-    Object.keys(links).forEach(function(k){links[k].classList.toggle("current",k===id);});
-  }
-  setCurrent("accountSave");
-  if("IntersectionObserver" in window){
-    var obs=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting)setCurrent(en.target.id);});
-    },{rootMargin:"-30% 0px -60% 0px"});
-    ["accountSave","guestCard","dashboard","manual"].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
-  }
-  Object.keys(links).forEach(function(k){links[k].addEventListener("click",function(){setCurrent(k);});});
-})();
+document.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
 </html>
