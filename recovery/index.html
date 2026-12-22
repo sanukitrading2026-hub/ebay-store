@@ -152,6 +152,19 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 
 <div class="card">
+<h2>店の宣伝をSNSで作る（体験）</h2>
+<p class="small">店が承認した商品・価格・空き状況から宣伝文を作ります。店が確認してから投稿します。勝手に投稿しません。この体験では実際のSNS投稿はしません。</p>
+<div class="grid">
+<div><label>宣伝の種類</label><select id="promoType"><option value="vacancy">空き枠</option><option value="new">新メニュー</option><option value="season">季節商品</option></select></div>
+<div><label>商品</label><select id="promoItem"><option value="0">商品1</option><option value="1">商品2</option><option value="2">商品3</option></select></div>
+<div><label>空きの案内（例：本日19時から空きがあります）</label><input type="text" id="promoVacancy" value="本日19時から空きがあります"></div>
+</div>
+<button id="promoBtn">宣伝文を作る（日本語とEnglish）</button>
+<div class="result wait" id="promoResult"></div>
+<p class="small">決まり：大量投稿と同じ文の繰り返しは禁止。誇張・作り話は禁止。価格は価格表と一致させます。PR表記が必要な場合は入れます。効果は投稿ごとの表示、予約ページへの移動、回収予約数と結び付けて毎月レポートします。</p>
+</div>
+
+<div class="card">
 <h2>3. 取りこぼし診断（無料）</h2>
 <div class="grid">
 <div><label>電話に出られない時間（1日・時間）</label><input type="number" id="missHours" value="3" min="0" max="24" step="0.5"></div>
@@ -229,6 +242,57 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>予約一覧：確定した予約の時間、人数、席、確認番号が見えます。キャンセルすると空きに戻ります。</li>
 </ol>
 <p>各事業・店が、追加事項として自分で追加・変更できる形です。追加した内容が回答と判定に反映されます。</p>
+<h3>店の宣伝をSNSでする（追加事項）</h3>
+<ol>
+<li>宣伝の種類を選びます。空き枠、新メニュー、季節商品の3つです。</li>
+<li>商品を選びます。価格と説明は価格表から自動で入ります。</li>
+<li>宣伝文を作り、店が確認します。価格、空き、言葉が店の決まりと合うか見ます。</li>
+<li>合ったら投稿します。勝手に投稿しません。</li>
+<li>効果を見ます。投稿ごとの表示、予約ページへの移動、回収予約数を毎月レポートで確認します。</li>
+</ol>
+<p>決まり：大量投稿と同じ文の繰り返しは禁止。誇張・作り話は禁止。価格は価格表と一致させ、PR表記が必要な場合は入れます。</p>
+
+<h3>店に合ったツールに育てるやり方</h3>
+<p>勝手に覚えて間違える形にはしません。店が承認した物だけが増えます。</p>
+<h4>最初の1週間</h4>
+<ol>
+<li>1日目：営業時間、定休日、席数、時間枠を入れる。</li>
+<li>2日目：レイアウトを入れる。カウンター、テーブル、個室の席数と人数条件。</li>
+<li>3日目：価格表を入れる。商品名、価格、コース内容。</li>
+<li>4日目：商品説明を入れる。内容、材料、辛さ、量、おすすめの相手。英語も書く。</li>
+<li>5日目：よくある質問と答えを入れる。駐車場、支払い、子連れ等。</li>
+<li>6日目：客側の体験で、取れる・取れない・希望受付を試す。</li>
+<li>7日目：合わない所を直して、もう一度試してから使い始める。</li>
+</ol>
+<h4>答えられなかった質問の追加</h4>
+<ol>
+<li>答えられなかった質問を一覧で見る。</li>
+<li>店が答えを書き、承認する。</li>
+<li>よくある質問に追加し、体験で試す。</li>
+<li>合ったら使い始める。例外対応も同じ手順で追加する。</li>
+<li>言葉遣いは、店の言い方を1文変えて、体験で確認する。</li>
+</ol>
+<h4>間違えた決まりの直し方と戻し方</h4>
+<ol>
+<li>間違えた決まりを止める。その間は希望受付にして店へつなぐ。</li>
+<li>決まりを直し、体験で試す。</li>
+<li>合わなければ、前の決まりに戻す。</li>
+</ol>
+<h4>週1回の見直し</h4>
+<ol>
+<li>回収予約数と見込み売上を見る。</li>
+<li>答えられなかった質問を見る。店が承認して追加する。</li>
+<li>宣伝の効果を見る。表示、予約ページへの移動、回収予約数。</li>
+<li>季節、新メニュー、価格変更を反映し、古い決まりは削除する。</li>
+</ol>
+<h4>店の種類ごとの例</h4>
+<table>
+<tr><th>種類</th><th>育て方の例</th></tr>
+<tr><td>飲食</td><td>個室の人数、コースの締切、子連れ、ペット、駐車場を入れる</td></tr>
+<tr><td>美容</td><td>メニュー時間、指名の可否、キャンセル条件を入れる</td></tr>
+<tr><td>整体</td><td>施術時間、初回の案内、体の相談は店へつなぐ決まりを入れる</td></tr>
+<tr><td>宿泊</td><td>チェックイン時間、人数上限、食事の締切を入れる</td></tr>
+</table>
 <h3 id="m-guest">客側の使い方</h3>
 <ol>
 <li>希望日、希望時間、人数、コースを入れます。</li>
@@ -464,6 +528,15 @@ document.getElementById("shopType").addEventListener("change",function(){
   document.getElementById("seats").value=pr.seats;document.getElementById("slotMin").value=pr.slotMin;
   document.getElementById("maxParty").value=pr.maxParty;document.getElementById("privateMin").value=pr.privateMin;
   document.getElementById("courseLead").value=pr.courseLead;
+});
+document.getElementById("promoBtn").addEventListener("click",function(){
+  readMenu();
+  var m=menuItems[num("promoItem")],type=val("promoType");
+  var head=type==="vacancy"?val("promoVacancy"):type==="new"?"新メニューのお知らせ":"季節商品のお知らせ";
+  var ja=head+"。"+m.name+" "+m.price.toLocaleString()+"円。"+m.desc+" ご予約はこちら https://sanukitrading2026-hub.github.io/ebay-store/recovery/";
+  var en=(type==="vacancy"?"Seats available today. ":type==="new"?"New menu item. ":"Seasonal item. ")+m.name+" "+m.price.toLocaleString()+" yen. "+m.descEn+" Book here: https://sanukitrading2026-hub.github.io/ebay-store/recovery/";
+  var el=document.getElementById("promoResult");el.style.display="block";
+  el.innerHTML="<p><strong>日本語：</strong>"+ja+"</p><p><strong>English：</strong>"+en+"</p><p class='small'>店が確認してから投稿してください。価格は価格表と一致しています。</p>";
 });
 document.getElementById("diagBtn").addEventListener("click",function(){
   var miss=num("missHours"),days=num("openDays"),per=num("perHour"),rate=num("convRate")/100,spend=num("avgSpend"),party=num("avgParty");
