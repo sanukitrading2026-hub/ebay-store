@@ -29,7 +29,7 @@ h1{font-size:28px;line-height:1.35;margin:0 0 10px}h2{font-size:21px;margin:34px
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
 summary{font-weight:700;cursor:pointer}
 .hidden{display:none}.stop{color:var(--warn);background:none;border:0;font-size:14px;cursor:pointer;text-decoration:underline;padding:8px}
-footer{margin-top:44px;font-size:13px;color:var(--muted);text-align:center}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#fff3e0}td.num,th.num{text-align:right;white-space:nowrap}.ans{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}footer{margin-top:44px;font-size:13px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -56,6 +56,28 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);text-align:center}
 <div id="play" class="hidden"></div>
 <div id="result" class="hidden"></div>
 
+<h2>採点基準（固定・100点満点）</h2>
+<div class="card">
+<p>点数はAIの気分では変わりません。各選択肢に、あらかじめ決めた項目別点数が付いています。同じ選択をすれば、必ず同じ点数になります。総合点は、項目別点数の合計です。</p>
+<table>
+<tr><th>項目</th><th>何を見るか</th><th class="num">配点</th></tr>
+<tr><td>安全確保</td><td>相手を刺激しない、危険な約束をしない、落ち着かせる</td><td class="num">20点</td></tr>
+<tr><td>聞く姿勢</td><td>謝罪・共感で困りごとを受け止める</td><td class="num">15点</td></tr>
+<tr><td>事実確認</td><td>商品の状態、保証、在庫、店の決まりを確認する</td><td class="num">20点</td></tr>
+<tr><td>できることの提示</td><td>代替案、次の行動、時間の目安を示す</td><td class="num">20点</td></tr>
+<tr><td>上司・専門窓口へつなぐ</td><td>一人で抱えず、店長・担当・相談窓口へ引き継ぐ</td><td class="num">15点</td></tr>
+<tr><td>記録</td><td>名前・連絡先・約束した内容と目安を残す</td><td class="num">10点</td></tr>
+<tr><th>合計</th><th></th><th class="num">100点</th></tr>
+</table>
+<table>
+<tr><th>総合点</th><th>意味</th></tr>
+<tr><td>90〜100点</td><td>安全・確認・提示・引き継ぎ・記録がそろった対応ができています</td></tr>
+<tr><td>70〜89点</td><td>基本はできています。点数の低い項目を直すと安定します</td></tr>
+<tr><td>50〜69点</td><td>受け止めか確認か提示のどれかが抜けています。順番を練習しましょう</td></tr>
+<tr><td>0〜49点</td><td>約束・断定・突き放しが多く危険です。謝罪→確認→提示の順番から練習しましょう</td></tr>
+</table>
+<p class="note">採点は練習の材料です。人事評価に使う物ではありません。</p>
+</div>
 <h2>会社・店舗の方へ</h2>
 <div class="card">
 <p>カスハラ対策は、2026年10月1日から規模を問わず全ての事業主の義務になります。ただし、この研修だけでは義務の全体は満たせません。方針の周知や相談体制など、他にも必要なことがあります。このサービスは「研修と記録の道具」として使ってください。</p>
@@ -78,51 +100,10 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);text-align:center}
 <footer>現場対応トレーニング（無料体験版）<br>この体験は練習用です。実際の対応は、勤務先の決まりに従ってください。</footer>
 </div>
 <script>
-const SCENES={
-kasuhara:{title:"カスハラ対応",steps:[
-{say:"店員さん、さっき買った物が気に入らないから、今すぐ全額返して。ついでに迷惑料も払ってよ。",choices:[
-{t:"「申し訳ございません。まず商品の状態を確認させてください。返金の可否は店の決まりで確認します」",p:10,fb:"謝罪と確認から入り、約束を急がない良い対応です。"},
-{t:"「迷惑料まで払えって、それは無理ですよ」",p:3,fb:"正しくても、言い方で相手を刺激します。まず確認から入りましょう。"},
-{t:"「分かりました、全額と迷惑料をお支払いします」",p:0,fb:"確認前の約束は危険です。店の決まりを確認してから答えましょう。"}]},
-{say:"確認なんかいいから早くして。店長を呼んで。呼べないならSNSに書くからね。",choices:[
-{t:"「店長へ確認しますので、少しお待ちください。お名前と連絡先を伺えますか」",p:10,fb:"一人で抱えず、上へつなぎ、記録を残す対応です。"},
-{t:"「SNSに書くのはやめてください。何でもしますから」",p:2,fb:"脅しに屈すると要求が増えます。決まりの範囲で対応しましょう。"},
-{t:"「どうぞ書いてください。こちらは悪くありません」",p:3,fb:"挑発に乗らないことが大事です。冷静に確認を続けましょう。"}]},
-{say:"じゃあ、今日のうちに店長から電話させるって約束して。",choices:[
-{t:"「店長へ伝えます。連絡の目安は○時頃です。もし遅れる場合はこちらから連絡します」",p:10,fb:"約束できる範囲と目安を示し、連絡手段を残す対応です。"},
-{t:"「はい、必ず今日中に電話させます」",p:4,fb:"守れない約束は次のクレームになります。目安で伝えましょう。"},
-{t:"「約束はできません。待っていてください」",p:3,fb:"突き放すと不安が怒りに変わります。目安と連絡方法を示しましょう。"}]}],
-advice:"理不尽な要求には、謝罪→確認→決まりの範囲で回答→上へつなぐ、の順番が安全です。脅しや迷惑料の要求は一人で判断せず、記録を残して店長や相談窓口へつなぎましょう。"},
-claim:{title:"クレーム対応",steps:[
-{say:"昨日買った家電、もう動かなくなったんですけど。どうしてくれるんですか。",choices:[
-{t:"「ご不便をおかけし申し訳ございません。購入日と症状を教えてください。保証の確認をします」",p:10,fb:"謝罪と事実確認、保証確認へ進む良い対応です。"},
-{t:"「初期不良ですね。新しい物と交換します」",p:5,fb:"早い対応ですが、確認前の約束は在庫や決まりと合わない場合があります。"},
-{t:"「メーカーに直接言ってください」",p:1,fb:"たらい回しは不満を増やします。まず店で受け止めましょう。"}]},
-{say:"仕事で使う予定だったのに、今日使えないんです。困るんですよ。",choices:[
-{t:"「大切な予定に影響し申し訳ございません。代替品の在庫と、修理の目安を今すぐ確認します」",p:10,fb:"困りごとに寄り添い、代替案と目安を示す対応です。"},
-{t:"「修理に出すので2週間待ってください」",p:4,fb:"目安だけでは困りごとは解けません。代替案も一緒に示しましょう。"},
-{t:"「それはお客様の都合ですので」",p:0,fb:"突き放す言葉は信頼を失います。まず謝罪と確認です。"}]},
-{say:"じゃあ、代替品を今日持って帰れるんですね。",choices:[
-{t:"「在庫を確認しました。代替品をお渡しできます。手続きに5分ほどいただきます」",p:10,fb:"確認済みの内容を、時間の目安と一緒に伝える対応です。"},
-{t:"「多分大丈夫だと思います」",p:3,fb:"曖昧な答えは不安を残します。確認してから答えましょう。"},
-{t:"「絶対に今日お渡しします」",p:5,fb:"意気込みは伝わりますが、確認前の断言は避けましょう。"}]}],
-advice:"クレームは、謝罪→事実確認→保証・在庫の確認→代替案と目安、の順番です。確認前に約束せず、曖昧にも答えず、確認した内容を時間の目安と一緒に伝えましょう。"},
-foreign:{title:"外国人接客",steps:[
-{say:"Excuse me, do you have this in a bigger size?（すみません、これの大きいサイズはありますか）",choices:[
-{t:"「Let me check. One moment, please.（確認します。少しお待ちください）」",p:10,fb:"短く丁寧な英語で、確認へ進む良い対応です。"},
-{t:"「No.（ありません）」",p:3,fb:"確認せずに断ると、売り逃しと不満につながります。"},
-{t:"無言で首を横に振る",p:1,fb:"言葉がないと伝わりません。短い英語で大丈夫です。"}]},
-{say:"Thank you. Can I pay by card?（ありがとう。カードで払えますか）",choices:[
-{t:"「Yes, we accept cards. This way, please.（はい、使えます。こちらへどうぞ）」",p:10,fb:"答えと案内を一緒に伝える対応です。"},
-{t:"「Card OK.（カードOK）」",p:7,fb:"伝わります。案内を付けるともっと親切です。"},
-{t:"「Cash only.（現金のみ）」※実際はカード可",p:0,fb:"事実と違う案内は信頼を失います。分からなければ確認しましょう。"}]},
-{say:"Great. Could you wrap it as a gift?（いいですね。贈り物用に包めますか）",choices:[
-{t:"「Of course. It takes about five minutes.（もちろんです。5分ほどいただきます）」",p:10,fb:"引き受けと時間の目安を示す対応です。"},
-{t:"「Yes.（はい）」だけ言って作業を始める",p:6,fb:"伝わりますが、待ち時間の目安があると安心してもらえます。"},
-{t:"「No gift wrap.（包めません）」※実際は可能",p:1,fb:"できることを断ると不満につながります。確認して答えましょう。"}]}],
-advice:"外国人接客は、短い英語で十分です。確認する、答える、案内する、時間の目安を示す、の4つを覚えると、ほとんどの場面に対応できます。分からない時は確認してから答えましょう。"}};
-let cur=null,step=0,score=0,notes=[];
-function start(id){cur=SCENES[id];step=0;score=0;notes=[];
+const RUBRIC={safe:{label:"安全確保",max:20,fix:"相手を刺激する断定と、確認前の約束をやめましょう。"},listen:{label:"聞く姿勢",max:15,fix:"最初に謝罪・共感で困りごとを受け止めましょう。"},fact:{label:"事実確認",max:20,fix:"状態・保証・在庫・店の決まりを確認してから答えましょう。"},offer:{label:"できることの提示",max:20,fix:"代替案・次の行動・時間の目安を示しましょう。"},connect:{label:"上司・専門窓口へつなぐ",max:15,fix:"一人で抱えず、店長・担当・相談窓口へ引き継ぎましょう。"},record:{label:"記録",max:10,fix:"名前・連絡先・約束した内容と目安を残しましょう。"}};
+const SCENES={"kasuhara": {"title": "カスハラ対応", "steps": [{"say": "店員さん、さっき買った物が気に入らないから、今すぐ全額返して。ついでに迷惑料も払ってよ。", "choices": [{"t": "「申し訳ございません。まず商品の状態を確認させてください。返金の可否は店の決まりで確認します」", "pts": {"safe": 10, "listen": 15, "fact": 10}, "why": "謝罪で受け止め、商品の状態と店の決まりを確認し、返金を約束していないため満点です。"}, {"t": "「迷惑料まで払えって、それは無理ですよ」", "pts": {"safe": 3, "listen": 2, "fact": 0}, "why": "結論だけを断定して相手を刺激し、謝罪も状態確認もないため低得点です。"}, {"t": "「分かりました、全額と迷惑料をお支払いします」", "pts": {"safe": 0, "listen": 8, "fact": 0}, "why": "受け止めはありますが、確認前に全額と迷惑料を約束するのは危険なため安全確保は0点です。"}]}, {"say": "確認なんかいいから早くして。店長を呼んで。呼べないならSNSに書くからね。", "choices": [{"t": "「店長へ確認しますので、少しお待ちください。お名前と連絡先を伺えますか」", "pts": {"safe": 10, "fact": 10, "offer": 10, "connect": 5}, "why": "脅しに屈せず、店長へつなぐ次の行動を示し、名前と連絡先を確認するため満点です。"}, {"t": "「SNSに書くのはやめてください。何でもしますから」", "pts": {"safe": 2, "fact": 0, "offer": 3, "connect": 0}, "why": "脅しに屈して範囲のない約束をし、確認も引き継ぎもないため低得点です。"}, {"t": "「どうぞ書いてください。こちらは悪くありません」", "pts": {"safe": 3, "fact": 0, "offer": 2, "connect": 0}, "why": "挑発に乗り、確認・提示・引き継ぎがないため低得点です。"}]}, {"say": "じゃあ、今日のうちに店長から電話させるって約束して。", "choices": [{"t": "「店長へ伝えます。連絡の目安は○時頃です。もし遅れる場合はこちらから連絡します」", "pts": {"offer": 10, "connect": 10, "record": 10}, "why": "店長へ伝え、連絡の目安と遅れた場合の連絡まで約束内容として残すため満点です。"}, {"t": "「はい、必ず今日中に電話させます」", "pts": {"offer": 6, "connect": 5, "record": 3}, "why": "引き継ぎの意思はありますが、守れるか分からない断言で、目安も記録も弱いため部分点です。"}, {"t": "「約束はできません。待っていてください」", "pts": {"offer": 2, "connect": 2, "record": 0}, "why": "目安も連絡方法も示さず突き放すため低得点です。"}]}], "advice": "理不尽な要求には、謝罪→確認→決まりの範囲で回答→上へつなぐ、の順番が安全です。脅しや迷惑料の要求は一人で判断せず、記録を残して店長や相談窓口へつなぎましょう。"}, "claim": {"title": "クレーム対応", "steps": [{"say": "昨日買った家電、もう動かなくなったんですけど。どうしてくれるんですか。", "choices": [{"t": "「ご不便をおかけし申し訳ございません。購入日と症状を教えてください。保証の確認をします」", "pts": {"safe": 10, "listen": 15, "fact": 10}, "why": "謝罪で受け止め、購入日・症状・保証を確認するため満点です。"}, {"t": "「初期不良ですね。新しい物と交換します」", "pts": {"safe": 4, "listen": 10, "fact": 0}, "why": "受け止めはありますが、症状と保証を確認する前に交換を約束するため部分点です。"}, {"t": "「メーカーに直接言ってください」", "pts": {"safe": 2, "listen": 2, "fact": 0}, "why": "店で受け止めず、謝罪も事実確認もないため低得点です。"}]}, {"say": "仕事で使う予定だったのに、今日使えないんです。困るんですよ。", "choices": [{"t": "「大切な予定に影響し申し訳ございません。代替品の在庫と、修理の目安を今すぐ確認します」", "pts": {"safe": 10, "fact": 10, "offer": 10, "connect": 5}, "why": "困りごとを受け止め、代替品の在庫と修理の目安を確認して次の行動を示すため満点です。"}, {"t": "「修理に出すので2週間待ってください」", "pts": {"safe": 6, "fact": 5, "offer": 5, "connect": 2}, "why": "修理の目安はありますが、代替案の確認がなく困りごとが解けないため部分点です。"}, {"t": "「それはお客様の都合ですので」", "pts": {"safe": 0, "fact": 0, "offer": 0, "connect": 0}, "why": "突き放す言葉で、確認も提示も引き継ぎもないため0点です。"}]}, {"say": "じゃあ、代替品を今日持って帰れるんですね。", "choices": [{"t": "「在庫を確認しました。代替品をお渡しできます。手続きに5分ほどいただきます」", "pts": {"offer": 10, "connect": 10, "record": 10}, "why": "確認済みの代替品と手続き時間を示し、約束内容が明確なため満点です。"}, {"t": "「多分大丈夫だと思います」", "pts": {"offer": 4, "connect": 3, "record": 2}, "why": "確認が曖昧で、約束内容も目安も残らないため低得点です。"}, {"t": "「絶対に今日お渡しします」", "pts": {"offer": 7, "connect": 5, "record": 3}, "why": "渡す意思は明確ですが、確認前の断言で手続きの目安もないため部分点です。"}]}], "advice": "クレームは、謝罪→事実確認→保証・在庫の確認→代替案と目安、の順番です。確認前に約束せず、曖昧にも答えず、確認した内容を時間の目安と一緒に伝えましょう。"}, "foreign": {"title": "外国人接客", "steps": [{"say": "Excuse me, do you have this in a bigger size?（すみません、これの大きいサイズはありますか）", "choices": [{"t": "「Let me check. One moment, please.（確認します。少しお待ちください）」", "pts": {"safe": 10, "listen": 15, "fact": 10}, "why": "丁寧に受け止め、在庫を確認する行動を示すため満点です。"}, {"t": "「No.（ありません）」", "pts": {"safe": 4, "listen": 3, "fact": 0}, "why": "確認せずに断るため、事実確認は0点です。"}, {"t": "無言で首を横に振る", "pts": {"safe": 2, "listen": 0, "fact": 0}, "why": "言葉で受け止めも確認も伝えていないため低得点です。"}]}, {"say": "Thank you. Can I pay by card?（ありがとう。カードで払えますか）", "choices": [{"t": "「Yes, we accept cards. This way, please.（はい、使えます。こちらへどうぞ）」", "pts": {"safe": 10, "fact": 10, "offer": 10, "connect": 5}, "why": "事実を答え、支払い場所へ案内して次の行動を示すため満点です。"}, {"t": "「Card OK.（カードOK）」", "pts": {"safe": 8, "fact": 10, "offer": 5, "connect": 2}, "why": "事実は伝わりますが、案内が弱いため部分点です。"}, {"t": "「Cash only.（現金のみ）」※実際はカード可", "pts": {"safe": 0, "fact": 0, "offer": 0, "connect": 0}, "why": "事実と違う案内のため0点です。"}]}, {"say": "Great. Could you wrap it as a gift?（いいですね。贈り物用に包めますか）", "choices": [{"t": "「Of course. It takes about five minutes.（もちろんです。5分ほどいただきます）」", "pts": {"offer": 10, "connect": 10, "record": 10}, "why": "引き受けと待ち時間の目安を示し、約束内容が明確なため満点です。"}, {"t": "「Yes.（はい）」だけ言って作業を始める", "pts": {"offer": 7, "connect": 5, "record": 2}, "why": "引き受けは伝わりますが、待ち時間の目安がないため部分点です。"}, {"t": "「No gift wrap.（包めません）」※実際は可能", "pts": {"offer": 0, "connect": 0, "record": 0}, "why": "できることを事実と違って断るため0点です。"}]}], "advice": "外国人接客は、短い英語で十分です。確認する、答える、案内する、時間の目安を示す、の4つを覚えると、ほとんどの場面に対応できます。分からない時は確認してから答えましょう。"}};
+let cur=null,step=0,picked=[];
+function start(id){cur=SCENES[id];step=0;picked=[];
 document.getElementById('menu').classList.add('hidden');
 document.getElementById('result').classList.add('hidden');
 document.getElementById('play').classList.remove('hidden');render();}
@@ -134,17 +115,29 @@ s.choices.forEach((c,i)=>{h+='<button class="choice" onclick="pick('+i+')">'+c.t
 h+='<button class="stop" onclick="quit()">やめる</button></div>';
 document.getElementById('play').innerHTML=h;
 document.getElementById('play').scrollIntoView({behavior:'smooth'});}
-function pick(i){const c=cur.steps[step].choices[i];score+=c.p;notes.push(c.fb);step++;
+function pick(i){picked.push(cur.steps[step].choices[i]);step++;
 if(step<cur.steps.length){render();}else{finish();}}
 function quit(){document.getElementById('play').classList.add('hidden');
 document.getElementById('menu').classList.remove('hidden');}
-function finish(){const max=cur.steps.length*10;const pct=Math.round(score/max*100);
-let rank=pct>=90?"落ち着いた対応ができています":pct>=60?"基本はできています。あと少しで安定します":"練習で必ず上手くなります。順番を覚えましょう";
-let h='<div class="card"><h3>'+cur.title+' 結果</h3><div class="score">'+pct+'点</div><p style="text-align:center"><b>'+rank+'</b></p>';
-h+='<h3>改善点</h3><ul>';notes.forEach(n=>{h+='<li>'+n+'</li>';});h+='</ul>';
+function finish(){const totals={};Object.keys(RUBRIC).forEach(k=>totals[k]=0);
+picked.forEach(c=>{Object.entries(c.pts).forEach(([k,v])=>totals[k]+=v);});
+const total=Object.values(totals).reduce((a,b)=>a+b,0);
+let rank=total>=90?"安全・確認・提示・引き継ぎ・記録がそろった対応ができています":total>=70?"基本はできています。点数の低い項目を直すと安定します":total>=50?"受け止めか確認か提示のどれかが抜けています。順番を練習しましょう":"約束・断定・突き放しが多く危険です。謝罪→確認→提示の順番から練習しましょう";
+let h='<div class="card"><h3>'+cur.title+' 結果</h3><div class="score">'+total+'点</div><p style="text-align:center"><b>'+rank+'</b></p>';
+h+='<h3>項目別点数（合計＝総合点）</h3><table><tr><th>項目</th><th class="num">点数</th><th class="num">配点</th></tr>';
+Object.entries(RUBRIC).forEach(([k,r])=>{h+='<tr><td>'+r.label+'</td><td class="num">'+totals[k]+'点</td><td class="num">'+r.max+'点</td></tr>';});
+h+='<tr><th>合計</th><th class="num">'+total+'点</th><th class="num">100点</th></tr></table>';
+h+='<h3>選んだ回答と根拠</h3>';
+picked.forEach((c,i)=>{const sum=Object.values(c.pts).reduce((a,b)=>a+b,0);
+const parts=Object.entries(c.pts).map(([k,v])=>RUBRIC[k].label+' '+v+'点').join('、');
+h+='<div class="ans"><b>'+(i+1)+'つ目（'+sum+'点）</b><br>'+c.t+'<br><span class="note">'+parts+'</span><br>'+c.why+'</div>';});
+const weak=Object.entries(RUBRIC).filter(([k,r])=>totals[k]<r.max*0.8);
+h+='<h3>改善点</h3>';
+if(weak.length){h+='<ul>';weak.forEach(([k,r])=>{h+='<li><b>'+r.label+'（'+totals[k]+'／'+r.max+'点）</b>：'+r.fix+'</li>';});h+='</ul>';}
+else{h+='<p>全項目が配点の8割以上です。この順番を維持しましょう。</p>';}
 h+='<div class="okbox">'+cur.advice+'</div>';
-h+='<p class="note">点数は練習の材料です。人事評価に使う物ではありません。</p>';
-const text='現場対応トレーニング無料体験「'+cur.title+'」で'+pct+'点でした。AI相手に接客対応を練習できます。';
+h+='<p class="note">点数は固定の採点基準による練習の材料です。同じ選択なら必ず同じ点数になります。人事評価に使う物ではありません。</p>';
+const text='現場対応トレーニング無料体験「'+cur.title+'」で'+total+'点でした。AI相手に接客対応を練習できます。';
 h+='<a class="btn blue" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(text+' https://sanukitrading2026-hub.github.io/ebay-store/training/')+'">結果をXで共有する</a>';
 h+='<button class="btn ghost" onclick="quit()">他の場面を試す</button></div>';
 document.getElementById('play').classList.add('hidden');
