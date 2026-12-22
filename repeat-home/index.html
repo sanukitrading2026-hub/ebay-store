@@ -1,26 +1,79 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>見つけて、また来てAI｜AI店探し＋再来店自動化</title><meta name="description" content="AIで店を探す客に店の承認情報を届け、同意済みの客へ月2回まで再来店案内を作る。無料診断公開中。">
-<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#17202a;background:#fff8ec;line-height:1.8}
-.hero{background:linear-gradient(135deg,#073b2d,#0b6e4f 55%,#e4572e);color:#fff;padding:56px 20px}.wrap{max-width:1080px;margin:auto;padding:20px}h1{font-size:clamp(36px,7vw,64px);line-height:1.15;margin:12px 0}.lead{font-size:20px;max-width:820px}
-.badge{background:#ffd166;color:#17202a;font-weight:800;border-radius:999px;padding:5px 13px}.btn{display:inline-block;background:#e4572e;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:15px 22px;margin:8px 8px 8px 0}.btn.white{background:#fff;color:#073b2d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 28px #0001}.big{font-size:36px;font-weight:800;color:#0b6e4f}.warn{background:#fff1e6;border-left:7px solid #e4572e;padding:16px;border-radius:14px}section{margin:34px 0}footer{padding:30px 20px;color:#555}</style></head><body>
-<div class="hero"><div class="wrap"><span class="badge">無料診断 公開中</span><h1>見つけて、また来てAI</h1>
-<p class="lead">AIで店を探す客に、店が承認した正しい情報を届ける。来てくれた客には、同意済みの人だけへ月2回まで、再来店の案内とクーポンを自動で作る。</p>
-<p><strong>有料版案：月額14,800円</strong>（税込・税別と返金条件は有料開始前に明示します）</p>
-<a class="btn" href="https://repeat-ai.sanuki-trading2026.workers.dev/">無料診断をする</a><a class="btn white" href="https://repeat-ai.sanuki-trading2026.workers.dev/">店のアカウントを作る</a></div></div>
+<style>
+:root{--red:#c8102e;--red2:#ff5a3c;--coral:#ff7a59;--gold:#f2b544;--ink:#2a151c;--muted:#6d4a52;--line:#f3d7cf;--shadow:0 14px 36px rgba(122,18,36,.12),0 2px 8px rgba(122,18,36,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);font-size:17px;line-height:1.7;background:radial-gradient(900px 520px at 88% -8%,rgba(255,122,89,.30),transparent 62%),radial-gradient(760px 480px at -10% 22%,rgba(242,181,68,.24),transparent 60%),radial-gradient(700px 520px at 55% 108%,rgba(200,16,46,.13),transparent 62%),linear-gradient(160deg,#fff8ef 0%,#ffeedd 34%,#ffe3e0 68%,#ffd9d9 100%);background-attachment:fixed}
+a{color:var(--red)}
+.topbar{position:sticky;top:12px;z-index:20;max-width:1120px;margin:14px auto 0;background:rgba(255,252,248,.9);backdrop-filter:blur(12px);display:flex;align-items:center;gap:14px;padding:12px 20px;border:1px solid rgba(255,255,255,.75);border-radius:20px;box-shadow:var(--shadow);flex-wrap:wrap}
+.topbar .brand{font-weight:900;font-size:1.15rem}.topbar .brand span{background:linear-gradient(90deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}.topbar nav a{color:var(--muted);text-decoration:none;font-weight:800;font-size:.92rem}
+.wrap{max-width:1120px;margin:auto;padding:20px}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:30px;padding:52px 48px;box-shadow:0 22px 48px rgba(180,20,45,.34);margin:22px 0;background:radial-gradient(620px 320px at 102% -30%,rgba(242,181,68,.75),transparent 62%),radial-gradient(480px 260px at -8% 115%,rgba(255,255,255,.22),transparent 60%),linear-gradient(96deg,#7c0d22,#c8102e 48%,#ff5a3c)}
+.badge{display:inline-block;background:#fff;color:var(--red);font-weight:900;border-radius:999px;padding:4px 14px;font-size:.82rem}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:1.16;margin:16px 0 12px;font-weight:900;overflow-wrap:anywhere}
+.lead{font-size:1.16rem;max-width:820px;margin:8px 0}
+.price{font-size:1.2rem;font-weight:900}.price small{font-size:.85rem;font-weight:700;opacity:.92}
+.btn{display:inline-block;background:#fff;color:var(--red);text-decoration:none;font-weight:900;border-radius:999px;padding:14px 30px;margin:14px 10px 0 0;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.75);box-shadow:none}
+.btn.red{background:linear-gradient(92deg,var(--red),var(--red2));color:#fff;box-shadow:0 10px 22px rgba(200,16,46,.30)}
+.mock{background:rgba(255,255,255,.96);color:var(--ink);border-radius:22px;padding:20px 22px;margin-top:30px;box-shadow:0 16px 36px rgba(0,0,0,.20)}
+.mock h3{margin:0 0 12px;font-size:1rem}
+.mock .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.warn{background:#fdf0da;border:2px solid #e8b25c;border-radius:18px;padding:17px 20px;margin:20px 0}
+section{margin:40px 0}
+section>h2{font-size:1.7rem;font-weight:900;margin:0 0 8px;overflow-wrap:anywhere}
+section>h2::before{content:"";display:inline-block;width:9px;height:1em;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--red));margin-right:11px;vertical-align:-.12em}
+section>.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff,#fff7ef);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,var(--red),var(--coral),var(--gold))}
+.card:nth-child(2)::before{background:linear-gradient(90deg,#ff7a59,#f2b544)}
+.card:nth-child(3)::before{background:linear-gradient(90deg,#7a1fa2,#d81b60,#ff7a59)}
+.card:nth-child(4)::before{background:linear-gradient(90deg,#0c7a4b,#7ac74f,#f2b544)}
+.card:nth-child(5)::before{background:linear-gradient(90deg,#1565c0,#26a69a,#f2b544)}
+.card:nth-child(6)::before{background:linear-gradient(90deg,#a30f2a,#ff5a3c,#ffd166)}
+.card h3{margin:8px 0 6px;font-size:1.12rem}.card p{margin:0;color:var(--muted)}
+.num{font-size:2.2rem;font-weight:900;line-height:1.2;background:linear-gradient(92deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,250,244,.94));border:1px solid rgba(255,255,255,.85);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+ol,ul{padding-left:1.4em}li{margin:8px 0}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{counter-increment:step;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 62px;position:relative;margin:10px 0;font-weight:700}
+.steps li::before{content:counter(step);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+footer{color:var(--muted);font-size:.9rem;padding:30px 20px;max-width:1120px;margin:auto}
+@media(max-width:700px){.hero{padding:34px 24px;border-radius:24px}.topbar{margin:10px 12px 0}.topbar nav{display:none}section>h2{font-size:1.45rem}.panel{padding:22px 18px}body{font-size:16.5px}}
+</style></head><body>
+<div class="topbar"><span class="brand">見つけて、<span>また来てAI</span></span><nav><a href="#features">できること</a><a href="#diagnosis">無料診断</a><a href="#how">使い方</a><a href="#rules">決まり</a></nav></div>
 <div class="wrap">
+<div class="hero"><span class="badge">無料診断 公開中</span>
+<h1>見つけてもらう。<br>また来てもらう。</h1>
+<p class="lead">AIで店を探す客に、店が承認した正しい情報を届ける。来てくれた客には、同意済みの人だけへ月2回まで、再来店の案内とクーポンを自動で作る。</p>
+<p class="price">有料版案：月額14,800円 <small>（税込・税別と返金条件は有料開始前に明示します）</small></p>
+<a class="btn" href="https://repeat-ai.sanuki-trading2026.workers.dev/">無料診断をする</a><a class="btn ghost" href="https://repeat-ai.sanuki-trading2026.workers.dev/">店のアカウントを作る</a>
+<div class="mock"><h3>ダッシュボード（記入例）</h3><div class="grid">
+<div class="card"><div class="num">42店</div><p>無料診断</p></div>
+<div class="card"><div class="num">128人</div><p>客の登録</p></div>
+<div class="card"><div class="num">36件</div><p>案内作成</p></div>
+<div class="card"><div class="num">85,000円</div><p>再来店売上</p></div>
+</div></div></div>
+
 <div class="warn"><strong>正直に書きます。</strong>AI検索に必ず表示される保証、来店の保証、売上の保証はありません。価格・営業時間は店が承認した情報だけを使います。案内は同意済みの客だけ、月2回まで、停止リンク必須です。</div>
-<section><h2>何ができますか</h2><div class="grid">
-<div class="card"><div class="big">1</div><h3>店の公式情報</h3><p>店名・住所・電話・営業時間・価格・特徴を一か所で管理します。</p></div>
-<div class="card"><div class="big">2</div><h3>AI向け紹介ページ</h3><p>承認した情報とFAQだけで紹介ページを作ります。</p></div>
-<div class="card"><div class="big">3</div><h3>情報の不一致チェック</h3><p>他の掲載文と比べて、電話・時間・店名・住所の違いを探します。</p></div>
-<div class="card"><div class="big">4</div><h3>客の自動分類</h3><p>CSVを取り込み、初回・再来店・常連・休眠に分けます。</p></div>
-<div class="card"><div class="big">5</div><h3>案内とクーポン</h3><p>同意済みの客だけ、月2回まで。停止リンク付きで自動作成します。</p></div>
-<div class="card"><div class="big">6</div><h3>再来店レポート</h3><p>クーポン使用と再来店売上、紹介の数字を見られます。</p></div>
+
+<section id="features"><h2>何ができますか</h2><p class="sub">店が承認した情報だけで、見つけてもらう準備と再来店の案内を作ります。</p><div class="grid">
+<div class="card"><div class="num">1</div><h3>店の公式情報</h3><p>店名・住所・電話・営業時間・価格・特徴を一か所で管理します。</p></div>
+<div class="card"><div class="num">2</div><h3>AI向け紹介ページ</h3><p>承認した情報とFAQだけで紹介ページを作ります。</p></div>
+<div class="card"><div class="num">3</div><h3>情報の不一致チェック</h3><p>他の掲載文と比べて、電話・時間・店名・住所の違いを探します。</p></div>
+<div class="card"><div class="num">4</div><h3>客の自動分類</h3><p>CSVを取り込み、初回・再来店・常連・休眠に分けます。</p></div>
+<div class="card"><div class="num">5</div><h3>案内とクーポン</h3><p>同意済みの客だけ、月2回まで。停止リンク付きで自動作成します。</p></div>
+<div class="card"><div class="num">6</div><h3>再来店レポート</h3><p>クーポン使用と再来店売上、紹介の数字を見られます。</p></div>
 </div></section>
-<section><h2>無料診断100店で測ります</h2><p>まず100店に無料診断をしてもらい、「月14,800円なら使う」が何店あるかで判断します。診断では情報の整い具合と、再来店の取りこぼし見込みを仮定計算します。</p>
-<a class="btn" href="https://repeat-ai.sanuki-trading2026.workers.dev/">無料診断を開く</a></section>
-<section><h2>使い方</h2><ol><li>無料診断で数字を見る</li><li>店のアカウントを作る</li><li>公式情報を入れて店が承認する</li><li>紹介ページを公開し、不一致を直す</li><li>同意済みの客CSVを取り込む</li><li>案内とクーポンを作り、店の送信手段で送る</li><li>来店時にコードを消し込み、レポートを見る</li></ol>
+
+<section id="diagnosis"><h2>無料診断100店で測ります</h2><div class="panel"><p>まず100店に無料診断をしてもらい、「月14,800円なら使う」が何店あるかで判断します。診断では情報の整い具合と、再来店の取りこぼし見込みを仮定計算します。見込みは仮定計算で、保証ではありません。</p>
+<a class="btn red" href="https://repeat-ai.sanuki-trading2026.workers.dev/">無料診断を開く</a></div></section>
+
+<section id="how"><h2>使い方</h2><ol class="steps"><li>無料診断で数字を見る</li><li>店のアカウントを作る</li><li>公式情報を入れて店が承認する</li><li>紹介ページを公開し、不一致を直す</li><li>同意済みの客CSVを取り込む</li><li>案内とクーポンを作り、店の送信手段で送る</li><li>来店時にコードを消し込み、レポートを見る</li></ol>
 <p>詳しいマニュアルと口コミ箱は本番画面の中にあります。</p></section>
-<section><h2>クレームを減らす決まり</h2><ul><li>同意済みの客だけ</li><li>月2回まで</li><li>停止リンク必須</li><li>価格・営業時間は店の承認情報だけ</li><li>表示・来店・売上を保証しない</li><li>特典条件は店が決めて客に伝える</li></ul></section>
-</div><footer>見つけて、また来てAI　Sanuki Trading</footer></body></html>
+
+<section id="rules"><h2>クレームを減らす決まり</h2><div class="panel"><ul><li>同意済みの客だけ</li><li>月2回まで</li><li>停止リンク必須</li><li>価格・営業時間は店の承認情報だけ</li><li>表示・来店・売上を保証しない</li><li>特典条件は店が決めて客に伝える</li></ul></div></section>
+</div><footer>見つけて、また来てAI　有料版案 月額14,800円。表示・来店・売上は保証しません。Sanuki Trading</footer></body></html>
