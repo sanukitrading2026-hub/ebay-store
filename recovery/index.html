@@ -34,6 +34,10 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 .faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
 .btnRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.btnRow button{margin-top:0}.saveStatus{background:#eef7f5;border:1px solid #b9ddd6;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}.saveStatus.warn{background:#fff4d6;border-color:#ecd28a}.stepsBox{background:#fff8ee;border:1px solid var(--line);border-radius:14px;padding:14px 18px}.stepsBox li{margin:6px 0}.roleBox{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:12px;padding:12px 14px;margin-top:10px}button.danger{background:#fff;color:#9b2226;border:2px solid #d98c8c}input[type=file]{background:#fff}.photoPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photoPreview figure{margin:0;max-width:180px}.photoPreview img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.photoPreview figcaption{font-size:.78rem;color:var(--sub);word-break:break-all}.warnTag{display:inline-block;background:#fdecec;color:#9b2226;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.okTag{display:inline-block;background:#e6f4ea;color:#137333;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
 .dashGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dashNum{background:#fff8ee;border:1px solid var(--line);border-radius:12px;padding:12px}.dashNum .n{font-size:1.5rem;font-weight:800;color:var(--accent2)}.dashNum .l{font-size:.85rem;color:var(--sub)}.progress{height:14px;background:#eee5d5;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:var(--accent2);width:0;transition:width .3s}.honest{background:#fff4d6;border:1px solid #ecd28a;border-radius:12px;padding:12px 14px;margin:12px 0}
+.topnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:10px 0;overflow-x:auto}.topnav a{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 6px;color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}.topnav a.main{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.stepGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stepCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.stepCard .no{display:inline-block;background:var(--accent2);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-weight:800}.stepCard a{color:var(--ink);font-weight:700;text-decoration:none}.stepCard p{margin:6px 0 0;font-size:.85rem;color:var(--sub)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpi .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi .box.alert{background:#fdecec;border-color:#f3b3b3}.kpi .n{font-size:1.9rem;font-weight:800;line-height:1.1}.kpi .alert .n{color:#c92a2a}.kpi .l{font-size:.85rem;color:var(--sub);font-weight:700}
+.dashCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}.actionBox{background:#fff4d6;border:1px solid #ecd28a;border-radius:14px;padding:14px}.timeBox{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:14px;padding:14px}.actionBox li,.timeBox li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -61,6 +65,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 
 
+<nav class="topnav" aria-label="画面の切り替え"><a href="#accountSave">1 設定</a><a class="main" href="#dashboard">ダッシュボード</a><a href="#guestCard">客側テスト</a><a href="#manual">マニュアル</a></nav>
 <div class="card" id="accountSave">
 <h2>はじめに：設定の保存・ログイン・管理</h2>
 <p><strong>ページを閉じても、設定し直しにはなりません。</strong>無料版・有料版とも、店ごとに設定を保存して後から修正できます。</p>
@@ -70,15 +75,15 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <div><label>設定の進み具合</label><select id="setupComplete"><option value="no">設定中</option><option value="yes">設定を終えてテスト済み</option></select></div>
 </div>
 <h3>新規の店は、ここから順番に設定してください</h3>
-<div class="stepsBox"><ol>
-<li><a href="#settingsCard">店の種類、営業時間、定休日</a>を入れる</li>
-<li><a href="#layoutCard">席・レイアウト、価格表、商品説明</a>を入れる</li>
-<li><a href="#settingsCard">店の決まり、対応言語、言葉遣い</a>を入れる</li>
-<li><a href="#voice">声</a>を選ぶ（規定の声か、本人の同意がある店の人の声）</li>
-<li><a href="#guestCard">客側の体験でテスト</a>し、判定が店の決まりと合うか確かめる</li>
-<li>下の「今すぐ保存」を押し、保存できた表示を見る</li>
-<li><a href="#dashboard">ダッシュボード</a>を開き、今日の予約と今月の数字の見え方を確かめる</li>
-</ol></div>
+<div class="stepGrid">
+<div class="stepCard"><span class="no">1</span> <a href="#settingsCard">店の基本</a><p>種類・営業時間・定休日</p></div>
+<div class="stepCard"><span class="no">2</span> <a href="#layoutCard">席と価格表</a><p>レイアウト・商品・説明</p></div>
+<div class="stepCard"><span class="no">3</span> <a href="#settingsCard">店の決まり</a><p>言語・言葉遣い・例外</p></div>
+<div class="stepCard"><span class="no">4</span> <a href="#voice">声</a><p>規定の声か店の人の声</p></div>
+<div class="stepCard"><span class="no">5</span> <a href="#guestCard">テスト</a><p>客側で判定を確かめる</p></div>
+<div class="stepCard"><span class="no">6</span> <a href="#dashboard">ダッシュボード</a><p>保存して、今日の画面へ</p></div>
+</div>
+<p class="small">上から順に1つずつ進めます。設定を変えると自動で保存します。</p>
 <h3>設定の進み具合</h3>
 <div class="progress" aria-label="設定の進み具合"><div id="setupBar"></div></div>
 <p id="setupProgressText" class="small">進み具合を確認しています。</p>
@@ -390,24 +395,27 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <h2>ダッシュボード（設定が終わった後に見る画面・体験）</h2>
 <p>設定が全部終わったら、店はこの画面を見ます。今日の予約、回収できた予約、店の確認が要るもの、今月の数字が一画面で分かります。</p>
 <p class="small">下の数字と予約は見え方の例です。見込み売上は仮定の計算で、売上を保証するものではありません。客側の体験で予約を確定すると、今日の予約に体験分が増えます。</p>
-<div class="dashGrid">
-<div class="dashNum"><div class="n" id="dashToday">3件</div><div class="l">今日の予約（例）</div></div>
-<div class="dashNum"><div class="n">3件</div><div class="l">回収できた予約（今月・例）</div></div>
-<div class="dashNum"><div class="n">21,000円</div><div class="l">見込み売上（今月・仮定の計算）</div></div>
-<div class="dashNum"><div class="n">2件</div><div class="l">希望受付で店の確認が要るもの（例）</div></div>
-<div class="dashNum"><div class="n">1件</div><div class="l">未回答の質問（例）</div></div>
-<div class="dashNum"><div class="n" id="dashSetup">設定中</div><div class="l">設定の状態</div></div>
+<div class="kpi">
+<div class="box"><div class="l">今日の予約</div><div class="n" id="dashToday">3件</div></div>
+<div class="box alert"><div class="l">今日やること（要対応）</div><div class="n">3件</div><div class="l">希望受付2件・未回答1件</div></div>
+<div class="box"><div class="l">回収できた予約（今月）</div><div class="n">3件</div></div>
+<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">21,000円</div></div>
 </div>
-<h3>今日の予約</h3>
-<ul id="dashBookings"><li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li></ul>
-<h3>店の確認が要るもの</h3>
-<ul><li>希望受付：明日19時・6名様。個室の人数条件を超えるため、店で確認してください（例）</li><li>希望受付：アレルギーの相談。判断せず店へつないでいます（例）</li><li>未回答の質問：「貸切はできますか」。答えを店が承認して追加できます（例）</li></ul>
+<div class="dashCols">
+<div class="actionBox"><h3 style="margin-top:0">今日やること</h3>
+<ol>
+<li><strong>希望受付：明日19時・6名様</strong><br>個室の人数条件を超えるため、店で確認してください（例）</li>
+<li><strong>希望受付：アレルギーの相談</strong><br>判断せず店へつないでいます（例）</li>
+<li><strong>未回答の質問：「貸切はできますか」</strong><br>答えを店が承認して追加できます（例）</li>
+</ol></div>
+<div class="timeBox"><h3 style="margin-top:0">今日の予約</h3>
+<ul id="dashBookings"><li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li></ul></div></div>
 <h3>今月の数字（例）</h3>
 <table><tr><th>項目</th><th>数字</th></tr>
 <tr><td>回収できた予約</td><td>3件</td></tr>
 <tr><td>見込み売上</td><td>21,000円（回収予約×平均客単価×平均人数の仮定。保証ではありません）</td></tr>
 <tr><td>希望受付</td><td>5件（うち店の確認待ち2件）</td></tr>
-<tr><td>未回答の質問</td><td>1件</td></tr></table>
+<tr><td>未回答の質問</td><td>1件</td></tr><tr><td>設定の状態</td><td id="dashSetup">設定中</td></tr></table>
 <p id="dashShop" class="small"></p>
 <div class="btnRow"><a href="#accountSave"><button type="button" class="sub">設定に戻る</button></a><a href="#manual"><button type="button" class="sub">ダッシュボードの見方（マニュアル）</button></a></div>
 </div>
