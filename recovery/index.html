@@ -38,6 +38,16 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 .stepGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stepCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.stepCard .no{display:inline-block;background:var(--accent2);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-weight:800}.stepCard a{color:var(--ink);font-weight:700;text-decoration:none}.stepCard p{margin:6px 0 0;font-size:.85rem;color:var(--sub)}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpi .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi .box.alert{background:#fdecec;border-color:#f3b3b3}.kpi .n{font-size:1.9rem;font-weight:800;line-height:1.1}.kpi .alert .n{color:#c92a2a}.kpi .l{font-size:.85rem;color:var(--sub);font-weight:700}
 .dashCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}.actionBox{background:#fff4d6;border:1px solid #ecd28a;border-radius:14px;padding:14px}.timeBox{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:14px;padding:14px}.actionBox li,.timeBox li{margin:8px 0}
+
+html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
+.topnav{overflow:visible}.topnav a{flex:1 1 0;min-width:0;padding:9px 2px;font-size:.92rem}
+.kpi .box{padding:16px}.kpi .sub{font-size:.85rem;color:var(--sub);margin-top:6px;line-height:1.5}
+.checkList{list-style:none;padding:0;margin:10px 0}.checkList li{margin:8px 0}.checkList label{display:flex;gap:8px;align-items:flex-start;font-size:.95rem;color:var(--ink)}.checkList input{width:auto;margin-top:4px}
+@media(max-width:640px){
+ .topnav{display:grid;grid-template-columns:1fr 1fr;gap:6px}.topnav a{white-space:normal}
+ table,tr,th,td{display:block;width:100%}tr{border-bottom:2px solid var(--line);padding:6px 0}th{border:0;padding:4px 6px;background:#f7f9fb}td{border:0;padding:4px 6px;overflow-wrap:anywhere}
+ .kpi{grid-template-columns:1fr}.dashCols{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -47,25 +57,11 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <p>店が閉まっている時間・忙しい時間に来た問い合わせと予約希望を、多言語で受けます。回収できた予約数と見込み売上を、毎月数字で出します。</p>
 <p class="price">月額4,980円＋回収予約1件300円（案）</p>
 <p>有料版は準備中です。このページでは申込・決済は受け付けていません。まず無料テストで、店ごとの設定で予約が正確に判定できるか試してください。</p>
-<p><strong>既存のAI電話応対・予約受付との違い</strong></p>
-<ul style="margin:6px 0;padding-left:20px">
-<li>月4,980円の安さ。既存は月2万円規模の例があります</li>
-<li>電話ではなく、多言語チャットで受け付けます。対応言語は日本語、英語、中国語（簡体・繁体）、韓国語、タイ語、ベトナム語、インドネシア語、スペイン語、フランス語、ドイツ語、ポルトガル語の12言語です</li>
-<li>客の性格に合わせます。急ぐ人には短く、不安な人には丁寧に確認します</li>
-<li>店ごとの決まりを育てられます。要求事項や店のやり方を追加して、テストしてから使います</li>
-<li>回収予約数と見込み売上を、毎月数字で出します</li>
-<li>現場対応トレーニングと、使い方マニュアルが付きます</li>
-<li>対応する声も選べます。無料体験のサンプルは端末の読み上げで機械的に聞こえます。有料版は店の人の実際の声か自然な声を使う形で、無料体験の声とは分けます</li>
-<li>設定が終わったらダッシュボードで、今日の予約・回収できた予約・店の確認が要る希望受付・今月の数字を一画面で見られます</li>
-<li>メニュー表の写真から商品・価格・説明を取り込む方式と、自分で記入する方式の両方があります。100%正確な物だけ承認候補にし、少しでも曖昧な物は要確認にして自動で入れません</li>
-<li>設定は保存でき、ページを閉じて開き直しても残ります。無料版はこの端末の中、有料版は店のアカウントに保存して複数端末で使える形です</li>
-<li>ログイン、権限、プライバシー、セキュリティまで含め、店が管理画面で自分で管理できる形にします</li>
-<li>クレームが来ない作りです。確定できない予約は約束せず、希望受付にします</li>
-</ul>
+<p><strong>既存のAI電話応対・予約受付との違い</strong>：月4,980円案の安さ、多言語チャット（12言語）、客の性格に合わせた対応、店ごとの決まりを育てられること、回収予約数と見込み売上を毎月数字で出すこと。確定できない予約は約束せず希望受付にします。詳しくは下のマニュアルにあります。</p>
 </div>
 
 
-<nav class="topnav" aria-label="画面の切り替え"><a href="#accountSave">1 設定</a><a class="main" href="#dashboard">ダッシュボード</a><a href="#guestCard">客側テスト</a><a href="#manual">マニュアル</a></nav>
+<nav class="topnav" aria-label="画面の切り替え"><a href="#accountSave">設定</a><a href="#guestCard">客側テスト</a><a class="main" href="#dashboard">ダッシュボード</a><a href="#manual">マニュアル</a></nav>
 <div class="card" id="accountSave">
 <h2>はじめに：設定の保存・ログイン・管理</h2>
 <p><strong>ページを閉じても、設定し直しにはなりません。</strong>無料版・有料版とも、店ごとに設定を保存して後から修正できます。</p>
@@ -76,17 +72,25 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 <h3>新規の店は、ここから順番に設定してください</h3>
 <div class="stepGrid">
-<div class="stepCard"><span class="no">1</span> <a href="#settingsCard">店の基本</a><p>種類・営業時間・定休日</p></div>
-<div class="stepCard"><span class="no">2</span> <a href="#layoutCard">席と価格表</a><p>レイアウト・商品・説明</p></div>
-<div class="stepCard"><span class="no">3</span> <a href="#settingsCard">店の決まり</a><p>言語・言葉遣い・例外</p></div>
-<div class="stepCard"><span class="no">4</span> <a href="#voice">声</a><p>規定の声か店の人の声</p></div>
-<div class="stepCard"><span class="no">5</span> <a href="#guestCard">テスト</a><p>客側で判定を確かめる</p></div>
+<div class="stepCard"><span class="no">1</span> <a href="#settingsCard">店の基本と決まり</a><p>種類・営業時間・定休日・言語・言葉遣い</p></div>
+<div class="stepCard"><span class="no">2</span> <a href="#voice">声</a><p>規定の声か店の人の声</p></div>
+<div class="stepCard"><span class="no">3</span> <a href="#layoutCard">席と価格表</a><p>レイアウト・商品・説明</p></div>
+<div class="stepCard"><span class="no">4</span> <a href="#guestCard">客側テスト</a><p>判定を確かめる</p></div>
+<div class="stepCard"><span class="no">5</span> <a href="#promoCard">宣伝と診断</a><p>SNS宣伝文・取りこぼし診断</p></div>
 <div class="stepCard"><span class="no">6</span> <a href="#dashboard">ダッシュボード</a><p>保存して、今日の画面へ</p></div>
 </div>
 <p class="small">上から順に1つずつ進めます。設定を変えると自動で保存します。</p>
 <h3>設定の進み具合</h3>
 <div class="progress" aria-label="設定の進み具合"><div id="setupBar"></div></div>
 <p id="setupProgressText" class="small">進み具合を確認しています。</p>
+<p class="small">下の5つを全部終えてチェックを入れると100%になります。最初は0%です。</p>
+<ul class="checkList">
+<li><label><input type="checkbox" id="checkStep1"> 1. 店の名前と基本・決まりを設定した（営業時間・定休日・言語）</label></li>
+<li><label><input type="checkbox" id="checkStep2"> 2. 声を選んでサンプルを聞いた</label></li>
+<li><label><input type="checkbox" id="checkStep3"> 3. 席と価格表を確認した</label></li>
+<li><label><input type="checkbox" id="checkStep4"> 4. 客側テストで判定を確かめた</label></li>
+<li><label><input type="checkbox" id="checkStep5"> 5. 保存できていることを確認した</label></li>
+</ul>
 <button type="button" id="finishSetupBtn">設定を終えてダッシュボードを見る</button>
 <h3>この無料体験での保存（実際に試せます）</h3>
 <p>設定を変えると、このブラウザの中へ自動保存します。ページを閉じて開き直しても、店の名前、営業時間、席、価格表、店の決まり、声の設定、取り込み候補、スタッフ表示名が戻ります。入力は送信されません。ただし、ブラウザの保存データを消す、別のブラウザや端末で開く、端末が壊れる場合は戻らないため、下の「設定の控えを書き出す」で控えを残してください。</p>
@@ -257,7 +261,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 
 
 <div class="card" id="voice">
-<h2>対応する声の設定（体験）</h2>
+<h2>2. 対応する声の設定（体験）</h2>
 <p>声は2つから選べます。ツールに入っている規定の声か、店の人の実際の声です。実際の声は、本人が短い文を少し話すだけで、その声で対応マニュアルの文面を読み上げる形にします。</p>
 <div class="honest"><strong>正直に書きます。</strong>この無料体験の声サンプルは、この端末の読み上げ機能を使います。機械的で、AI感のある声に聞こえます。これは有料版の声ではありません。有料版は、店の人の実際の声か、自然に話す声を使う形にします。無料体験では録音・保存・送信をしません。</div>
 <h3>声の選び方</h3>
@@ -324,7 +328,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 
 <div class="card" id="layoutCard">
-<h2>店のレイアウトと商品・価格表（追加・変更できます）</h2>
+<h2>3. 店のレイアウトと商品・価格表（追加・変更できます）</h2>
 <p class="small"><span class="tag">テスト</span>変更したら客側の体験で試してから使います。回答と判定は、ここに入れたデータから直接出します。</p>
 <h3>席の種類と席数</h3>
 <div class="grid">
@@ -367,7 +371,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 
 <div class="card" id="guestCard">
-<h2>2. 客側の体験</h2>
+<h2>4. 客側の体験（テスト）</h2>
 <div class="grid">
 <div><label>客のタイプ</label><select id="persona">
 <option value="hurry">急いでいる人</option>
@@ -396,8 +400,8 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <div id="bookings" class="small">まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。</div>
 </div>
 
-<div class="card">
-<h2>店の宣伝をSNSで作る（体験）</h2>
+<div class="card" id="promoCard">
+<h2>5. 店の宣伝をSNSで作る（体験）</h2>
 <p class="small">店が承認した商品・価格・空き状況から宣伝文を作ります。店が確認してから投稿します。勝手に投稿しません。この体験では実際のSNS投稿はしません。</p>
 <div class="grid">
 <div><label>宣伝の種類</label><select id="promoType"><option value="vacancy">空き枠</option><option value="new">新メニュー</option><option value="season">季節商品</option></select></div>
@@ -410,7 +414,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 
 <div class="card">
-<h2>3. 取りこぼし診断（無料）</h2>
+<h2>6. 取りこぼし診断（無料）</h2>
 <div class="grid">
 <div><label>電話に出られない時間（1日・時間）</label><input type="number" id="missHours" value="3" min="0" max="24" step="0.5"></div>
 <div><label>営業日数（月）</label><input type="number" id="openDays" value="25" min="1" max="31"></div>
@@ -425,14 +429,14 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 
 <div class="card" id="dashboard">
-<h2>ダッシュボード（設定が終わった後に見る画面・体験）</h2>
+<h2>7. ダッシュボード（設定が終わった後に見る画面・体験）</h2>
 <p>設定が全部終わったら、店はこの画面を見ます。今日の予約、回収できた予約、店の確認が要るもの、今月の数字が一画面で分かります。</p>
 <p class="small">下の数字と予約は見え方の例です。見込み売上は仮定の計算で、売上を保証するものではありません。客側の体験で予約を確定すると、今日の予約に体験分が増えます。</p>
 <div class="kpi">
 <div class="box"><div class="l">今日の予約</div><div class="n" id="dashToday">3件</div></div>
-<div class="box alert"><div class="l">今日やること（要対応）</div><div class="n">3件</div><div class="l">希望受付2件・未回答1件</div></div>
+<div class="box alert"><div class="l">今日やること（要対応）</div><div class="n">3件</div><div class="sub">内訳：希望受付2件（個室の人数確認・アレルギー相談）、未回答の質問1件。下の「今日やること」に詳しく出ます。</div></div>
 <div class="box"><div class="l">回収できた予約（今月）</div><div class="n">3件</div></div>
-<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">21,000円</div></div>
+<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">21,000円</div><div class="sub">内訳：回収できた予約3件 × 平均客単価3,500円 × 平均人数2人 ＝ 21,000円。仮定の計算で、売上を保証しません。</div></div>
 </div>
 <div class="dashCols">
 <div class="actionBox"><h3 style="margin-top:0">今日やること</h3>
@@ -446,7 +450,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <h3>今月の数字（例）</h3>
 <table><tr><th>項目</th><th>数字</th></tr>
 <tr><td>回収できた予約</td><td>3件</td></tr>
-<tr><td>見込み売上</td><td>21,000円（回収予約×平均客単価×平均人数の仮定。保証ではありません）</td></tr>
+<tr><td>見込み売上</td><td>21,000円（内訳：回収予約3件×平均客単価3,500円×平均人数2人。仮定の計算で保証ではありません）</td></tr>
 <tr><td>希望受付</td><td>5件（うち店の確認待ち2件）</td></tr>
 <tr><td>未回答の質問</td><td>1件</td></tr><tr><td>設定の状態</td><td id="dashSetup">設定中</td></tr></table>
 <p id="dashShop" class="small"></p>
@@ -1181,7 +1185,7 @@ document.getElementById("diagBtn").addEventListener("click",function(){
 
 /* 保存・ログイン体験・管理（無料版は端末内保存、有料版は店アカウント保存の設計） */
 var SAVE_KEY="torikoboshi-recovery-settings-v1";
-var SAVE_FIELD_IDS=["shopName","setupComplete","open","close","closedDay","seats","slotMin","maxParty","course","blackStart","blackEnd","lastAccept","courseMin","cancelHours","tone","langJa","langEn","langZhHans","langZhHant","langKo","langTh","langVi","langId","langEs","langFr","langDe","langPt","allergyHandoff","shopType","privateMin","courseLead","parking","payment","childrenOk","petsOk","byobOk","faqQ","faqA","exceptionNote","shopPhrase","voiceType","voicePace","voiceLang","voiceShopPhrase","voiceShort","voicePause","voiceSample","seatCounter","seatTable","seatPrivate","counterMax","importMethod","promoType","promoItem","promoVacancy","missHours","openDays","perHour","convRate","avgSpend","avgParty","rolePreview"];
+var SAVE_FIELD_IDS=["shopName","setupComplete","open","close","closedDay","seats","slotMin","maxParty","course","blackStart","blackEnd","lastAccept","courseMin","cancelHours","tone","langJa","langEn","langZhHans","langZhHant","langKo","langTh","langVi","langId","langEs","langFr","langDe","langPt","allergyHandoff","shopType","privateMin","courseLead","parking","payment","childrenOk","petsOk","byobOk","faqQ","faqA","exceptionNote","shopPhrase","voiceType","voicePace","voiceLang","voiceShopPhrase","voiceShort","voicePause","voiceSample","seatCounter","seatTable","seatPrivate","counterMax","importMethod","promoType","promoItem","promoVacancy","missHours","openDays","perHour","convRate","avgSpend","avgParty","rolePreview","checkStep1","checkStep2","checkStep3","checkStep4","checkStep5"];
 var staffMembers=[];
 var saveTimer=null;
 function saveStatus(message,warn){
@@ -1243,6 +1247,7 @@ function applySavedData(data,sourceLabel){
   document.getElementById("photoImportPanel").style.display=photo?"block":"none";
   document.getElementById("manualImportPanel").style.display=photo?"none":"block";
   var when=data.savedAt?new Date(data.savedAt).toLocaleString("ja-JP"):"日時不明";
+  if(typeof updateDashboard==="function")updateDashboard();
   saveStatus((sourceLabel||"保存した設定を読み込みました")+"（保存日時："+when+"）。修正すると自動保存します。");
 }
 function saveSettingsNow(reason){
@@ -1316,9 +1321,11 @@ document.addEventListener("change",function(ev){
 document.getElementById("saveNowBtn").addEventListener("click",function(){saveSettingsNow("manual");});
 document.getElementById("restoreSavedBtn").addEventListener("click",loadSavedSettings);
 document.getElementById("deleteSavedBtn").addEventListener("click",function(){
-  if(!window.confirm("この端末に保存した店の設定を消しますか。画面の設定は残りますが、次に開いた時は初期設定に戻ります。"))return;
+  if(!window.confirm("この端末に保存した店の設定を消しますか。消すと画面も初期設定に戻ります。"))return;
+  clearTimeout(saveTimer);
   try{localStorage.removeItem(SAVE_KEY);}catch(e){}
-  saveStatus("この端末の保存を消しました。画面の設定は残っていますが、次に開いた時は初期設定に戻ります。必要なら設定の控えを書き出してください。",true);
+  saveStatus("この端末の保存を消しました。初期設定に戻します。",true);
+  setTimeout(function(){window.location.reload();},300);
 });
 document.getElementById("exportSettingsBtn").addEventListener("click",function(){
   var data=collectSavedData();
@@ -1367,18 +1374,21 @@ renderStaff();renderRolePreview();loadSavedSettings();
 }
 
 function updateDashboard(){
-  var done=document.getElementById("setupComplete").value==="yes";
-  var checks=[!!document.getElementById("shopName").value.trim(),true,true,true,done];
+  var checkIds=["checkStep1","checkStep2","checkStep3","checkStep4","checkStep5"];
+  var checks=checkIds.map(function(id){var e=document.getElementById(id);return !!(e&&e.checked);});
+  var done=checks.every(Boolean);
   var pct=Math.round(checks.filter(Boolean).length/checks.length*100);
   var bar=document.getElementById("setupBar");if(bar)bar.style.width=pct+"%";
   var t=document.getElementById("setupProgressText");
-  if(t)t.textContent=done?"設定は完了しています。ダッシュボードで今日の予約と今月の数字を見られます。":"設定の進み具合は約"+pct+"%です。順番に設定し、テストが終わったら「設定を終えてダッシュボードを見る」を押してください。";
+  var remain=checkIds.filter(function(id,i){return !checks[i];}).map(function(id,i){return id.replace("checkStep","");});
+  if(t)t.textContent=done?"設定は100%完了しています。ダッシュボードで今日の予約と今月の数字を見られます。":"設定の進み具合は"+pct+"%です。残りはチェック"+remain.join("・")+"番です。上の順番に終えてチェックを入れてください。";
   var ds=document.getElementById("dashSetup");if(ds)ds.textContent=done?"設定完了":"設定中";
   var shop=document.getElementById("dashShop");
   if(shop)shop.textContent="店の名前："+(document.getElementById("shopName").value.trim()||"未入力")+"／声の設定："+document.getElementById("voiceType").selectedOptions[0].textContent+"（無料体験のサンプルは端末読み上げです）";
 }
 var finishBtn=document.getElementById("finishSetupBtn");
 if(finishBtn)finishBtn.addEventListener("click",function(){
+  ["checkStep1","checkStep2","checkStep3","checkStep4","checkStep5"].forEach(function(id){document.getElementById(id).checked=true;});
   document.getElementById("setupComplete").value="yes";
   document.getElementById("setupComplete").dispatchEvent(new Event("change",{bubbles:true}));
   updateDashboard();
@@ -1404,7 +1414,7 @@ if(signupBtn)signupBtn.addEventListener("click",function(){
   var code=String(100000+Math.floor(Math.random()*900000));
   demoAccount={email:email,hash:demoHash(email+"|"+pw),code:code};
   document.getElementById("demoPw").value="";
-  demoShow("demoSignupResult","<p><strong>申込できました（体験）。</strong></p><p>パスワードはそのまま保存せず、読めない形「"+demoAccount.hash.slice(0,8)+"…」に変えました。運営側も元のパスワードは見られません。これは体験用の変換で、本番の方式ではありません。</p><p>二段階認証の数字の例：<strong>"+code+"</strong>（本番では認証アプリに表示されます）</p><p>次に、下のログインを試してください。</p>");
+  demoShow("demoSignupResult","<p><strong>申込できました（体験）。</strong></p><p>パスワードはそのまま保存せず、読めない形に変えて比べます。運営側も元のパスワードは見られません。</p><p>二段階認証の数字の例：<strong>"+code+"</strong>（本番では認証アプリに表示されます。ログインが終わるとこの表示は消えます）</p><p>次に、下のログインを試してください。</p>");
 });
 var loginBtn=document.getElementById("demoLoginBtn");
 if(loginBtn)loginBtn.addEventListener("click",function(){
@@ -1412,9 +1422,10 @@ if(loginBtn)loginBtn.addEventListener("click",function(){
   var email=document.getElementById("demoLoginEmail").value.trim();
   var pw=document.getElementById("demoLoginPw").value;
   var code=document.getElementById("demoCode").value.trim();
-  document.getElementById("demoLoginPw").value="";
+  document.getElementById("demoLoginPw").value="";document.getElementById("demoCode").value="";
   if(email!==demoAccount.email||demoHash(email+"|"+pw)!==demoAccount.hash){demoShow("demoLoginResult","<p>メールアドレスかパスワードが違います。ログインできません。</p>");return;}
   if(code!==demoAccount.code){demoShow("demoLoginResult","<p>パスワードは合いました。二段階認証の数字が違います。ログインできません。</p>");return;}
+  var sr=document.getElementById("demoSignupResult");if(sr){sr.style.display="none";sr.innerHTML="";}
   demoShow("demoLoginResult","<p><strong>ログインできました（体験）。</strong>自分の店のダッシュボードだけが開きます。</p><p><a href='#dashboard'>ダッシュボードを見る</a></p>");
 });
 var changeBtn=document.getElementById("demoChangeBtn");
