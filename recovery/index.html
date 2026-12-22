@@ -250,7 +250,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <label class="check" style="margin-top:10px"><input type="checkbox" id="voiceShopPhrase" checked> 店の言い方を文の始めに入れる</label>
 <label class="check"><input type="checkbox" id="voiceShort" checked> 文を短くして、結論を先に言う</label>
 <label class="check"><input type="checkbox" id="voicePause" checked> 句読点で間を取る</label>
-<div style="margin-top:12px"><label>読み上げサンプルの文（変えられます）</label><input type="text" id="voiceSample" value="はい、ありがとうございます。今夜7時、2名様ですね。お席、取れました。"></div>
+<div style="margin-top:12px"><label>読み上げサンプルの文（変えられます）</label><input type="text" id="voiceSample" value="今夜7時、2名様ですね。お席、取れました。"></div>
 <button id="voicePlayBtn">規定の声のサンプルを聞く</button>
 <button class="sub" id="voiceStopBtn">読み上げを止める</button>
 <div class="result wait" id="voiceResult"></div>
@@ -926,6 +926,11 @@ function chk(id){return document.getElementById(id).checked;}
 function settings(){return{open:val("open"),close:val("close"),closedDay:num("closedDay"),seats:num("seats"),slotMin:num("slotMin"),maxParty:num("maxParty"),course:val("course"),blackStart:val("blackStart"),blackEnd:val("blackEnd"),cancelHours:num("cancelHours"),lastAccept:num("lastAccept"),courseMin:num("courseMin"),tone:val("tone"),langEn:chk("langEn"),langs:{"ja":chk("langJa"),"en":chk("langEn"),"zh-Hans":chk("langZhHans"),"zh-Hant":chk("langZhHant"),"ko":chk("langKo"),"th":chk("langTh"),"vi":chk("langVi"),"id":chk("langId"),"es":chk("langEs"),"fr":chk("langFr"),"de":chk("langDe"),"pt":chk("langPt")},allergyHandoff:chk("allergyHandoff"),privateMin:num("privateMin"),courseLead:num("courseLead"),childrenOk:chk("childrenOk"),petsOk:chk("petsOk"),byobOk:chk("byobOk"),counterMax:num("counterMax"),seatCaps:{counter:num("seatCounter"),table:num("seatTable"),private:num("seatPrivate")}};}
 window.cancelBooking=function(i){bookings.splice(i,1);renderBookings();};
 function renderBookings(){
+  var dashList=document.getElementById("dashBookings");
+  if(dashList){
+    dashList.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li>"+bookings.map(function(b){return "<li>"+b.date+"　"+b.slot+"　"+b.party+"名様　確認番号"+b.code+"（体験で確定）</li>";}).join("");
+    var dashToday=document.getElementById("dashToday");if(dashToday)dashToday.textContent=(3+bookings.length)+"件";
+  }
   var el=document.getElementById("bookings");
   if(!bookings.length){el.textContent="まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。";return;}
   el.innerHTML=bookings.map(function(b,i){return "<span class='tag'>"+b.code+"</span>"+b.date+" "+toTime(b.slot)+" "+b.party+"名 "+(b.seatType||"")+" <button class='sub' style='width:auto;padding:4px 10px;margin:0' onclick='cancelBooking("+i+")'>キャンセル</button>";}).join("<br>")+"<br>キャンセルすると、その枠は空きに戻ります。";
@@ -1317,21 +1322,15 @@ renderStaff();renderRolePreview();loadSavedSettings();
 }
 
 function updateDashboard(){
-  var done=val("setupComplete")==="yes";
-  var checks=[!!val("shopName").trim(),true,true,true,done];
+  var done=document.getElementById("setupComplete").value==="yes";
+  var checks=[!!document.getElementById("shopName").value.trim(),true,true,true,done];
   var pct=Math.round(checks.filter(Boolean).length/checks.length*100);
   var bar=document.getElementById("setupBar");if(bar)bar.style.width=pct+"%";
   var t=document.getElementById("setupProgressText");
   if(t)t.textContent=done?"設定は完了しています。ダッシュボードで今日の予約と今月の数字を見られます。":"設定の進み具合は約"+pct+"%です。順番に設定し、テストが終わったら「設定を終えてダッシュボードを見る」を押してください。";
   var ds=document.getElementById("dashSetup");if(ds)ds.textContent=done?"設定完了":"設定中";
   var shop=document.getElementById("dashShop");
-  if(shop)shop.textContent="店の名前："+(val("shopName").trim()||"未入力")+"／声の設定："+document.getElementById("voiceType").selectedOptions[0].textContent+"（無料体験のサンプルは端末読み上げです）";
-  var list=document.getElementById("dashBookings");
-  if(list&&typeof bookings!=="undefined"){
-    var extra=bookings.map(function(b){return "<li>"+b.date+"　"+b.slot+"　"+b.party+"名様　確認番号"+b.code+"（体験で確定）</li>";}).join("");
-    list.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li>"+extra;
-    var today=document.getElementById("dashToday");if(today)today.textContent=(3+bookings.length)+"件";
-  }
+  if(shop)shop.textContent="店の名前："+(document.getElementById("shopName").value.trim()||"未入力")+"／声の設定："+document.getElementById("voiceType").selectedOptions[0].textContent+"（無料体験のサンプルは端末読み上げです）";
 }
 var finishBtn=document.getElementById("finishSetupBtn");
 if(finishBtn)finishBtn.addEventListener("click",function(){
