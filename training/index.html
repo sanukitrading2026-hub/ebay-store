@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>現場対応トレーニング 無料体験｜AI相手に接客対応を練習</title>
+<meta name="description" content="カスハラ対応・クレーム対応・外国人接客をAI相手に練習。無料体験3場面、点数と改善点付き。個人情報は集めません。">
+<style>
+:root{--bg:#fff8f0;--ink:#1f2430;--muted:#5a6272;--brand:#e8590c;--brand2:#1971c2;--card:#fff;--line:#f0ddc8;--good:#2b8a3e;--warn:#c92a2a}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,#fff3e0,#e7f5ff);border:1px solid var(--line);border-radius:20px;padding:28px 22px}
+h1{font-size:28px;line-height:1.35;margin:0 0 10px}h2{font-size:21px;margin:34px 0 10px}h3{font-size:17px;margin:20px 0 8px}
+.lead{font-size:16px;margin:0 0 14px}.price{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.price div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;flex:1;min-width:150px}
+.price b{font-size:20px;color:var(--brand)}.note{font-size:13px;color:var(--muted)}
+.btn{display:block;width:100%;text-align:center;background:var(--brand);color:#fff;font-weight:700;font-size:17px;padding:16px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;margin:12px 0}
+.btn.blue{background:var(--brand2)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #d8c9b4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+.scene{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin:10px 0;cursor:pointer;font-size:16px}
+.scene b{font-size:18px}.scene span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.bubble{background:#f1f5f9;border-radius:16px;padding:16px;margin:12px 0;font-size:16px}
+.bubble .who{font-size:12px;color:var(--muted);font-weight:700}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd8e3;border-radius:14px;padding:14px 16px;margin:8px 0;cursor:pointer;font-size:15px;line-height:1.6}
+.choice:hover{border-color:var(--brand2)}
+.score{font-size:44px;font-weight:800;color:var(--brand);text-align:center;margin:6px 0}
+.warnbox{background:#fff5f5;border:1px solid #ffc9c9;border-radius:14px;padding:14px 16px;font-size:14px}
+.okbox{background:#ebfbee;border:1px solid #b2f2bb;border-radius:14px;padding:14px 16px;font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+.hidden{display:none}.stop{color:var(--warn);background:none;border:0;font-size:14px;cursor:pointer;text-decoration:underline;padding:8px}
+footer{margin-top:44px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>怒るお客さん対応、AI相手に練習できます</h1>
+<p class="lead">現場対応トレーニングは、カスハラ対応・クレーム対応・外国人接客を、AI相手に何度でも練習できるサービスです。終わると点数と改善点が出ます。まずは無料体験3場面をどうぞ。登録も入力もいりません。</p>
+<div class="price">
+<div>個人<br><b>月480円</b>案</div>
+<div>会社<br><b>1人月700円</b>案</div>
+<div>店舗パック<br><b>月9,800円</b>案</div>
+</div>
+<p class="note">有料版は準備中です。今は申込・決済を受け付けていません。価格は予定で、変わる場合があります。</p>
+<a class="btn" href="#try">無料体験を始める</a>
+</div>
+
+<h2 id="try">無料体験（3場面・各3往復）</h2>
+<div class="warnbox">始める前に：相手の言葉は弱めてありますが、きつい言い方の場面が出ます。つらく感じたら、途中の「やめる」ボタンでいつでも止められます。点数は練習の材料です。人事評価に使う物ではありません。個人情報は集めません（入力欄はありません）。</div>
+<div id="menu">
+<button class="scene" onclick="start('kasuhara')"><b>1. カスハラ対応</b><span>理不尽な要求をしてくるお客さんへの対応を練習します</span></button>
+<button class="scene" onclick="start('claim')"><b>2. クレーム対応</b><span>商品の不具合で怒っているお客さんへの対応を練習します</span></button>
+<button class="scene" onclick="start('foreign')"><b>3. 外国人接客</b><span>英語で話しかけてくるお客さんへの対応を練習します</span></button>
+</div>
+<div id="play" class="hidden"></div>
+<div id="result" class="hidden"></div>
+
+<h2>会社・店舗の方へ</h2>
+<div class="card">
+<p>カスハラ対策は、2026年10月1日から規模を問わず全ての事業主の義務になります。ただし、この研修だけでは義務の全体は満たせません。方針の周知や相談体制など、他にも必要なことがあります。このサービスは「研修と記録の道具」として使ってください。</p>
+<p><b>設計の約束</b></p>
+<ul>
+<li>会社が見られるのは、従業員の完了・回数・修了だけです</li>
+<li>練習の会話内容は、本人のみが見られます</li>
+<li>点数は練習の材料です。人事評価には使わないでください</li>
+<li>申込・決済・招待・解約まで、画面で完結する形を目指しています</li>
+</ul>
+<p>会社での無料トライアルを希望される方は、Xの投稿へ返信で「トライアル希望」とお知らせください。メールアドレスなどの個人情報は、返信に書かないでください。</p>
+</div>
+
+<h2>よくある質問</h2>
+<details><summary>料金と解約・返金の考え方</summary><p>有料版は準備中で、今は申込・決済を受け付けていません。開始する場合は、料金・解約方法・返金条件を申込前に大きく表示します。解約は画面で即完了し、引き止め画面は出しません。条件に当てはまる返金は、定型の手続きで案内します。</p></details>
+<details><summary>個人情報はどう扱いますか</summary><p>この無料体験では、名前もメールアドレスも集めません。有料版でも、集める情報は最小限にし、保存期間と削除方法を明記します。練習の会話内容は本人のみが見られます。</p></details>
+<details><summary>点数が悪いと会社に知られますか</summary><p>会社が見られるのは完了・回数・修了だけの設計です。点数や会話内容は本人のみが見られます。点数は練習の材料で、人事評価に使う物ではありません。</p></details>
+<details><summary>法律の相談もできますか</summary><p>できません。法律・医療などの個別の助言はしません。困った場合は、公式の相談窓口へご相談ください。</p></details>
+
+<footer>現場対応トレーニング（無料体験版）<br>この体験は練習用です。実際の対応は、勤務先の決まりに従ってください。</footer>
+</div>
+<script>
+const SCENES={
+kasuhara:{title:"カスハラ対応",steps:[
+{say:"店員さん、さっき買った物が気に入らないから、今すぐ全額返して。ついでに迷惑料も払ってよ。",choices:[
+{t:"「申し訳ございません。まず商品の状態を確認させてください。返金の可否は店の決まりで確認します」",p:10,fb:"謝罪と確認から入り、約束を急がない良い対応です。"},
+{t:"「迷惑料まで払えって、それは無理ですよ」",p:3,fb:"正しくても、言い方で相手を刺激します。まず確認から入りましょう。"},
+{t:"「分かりました、全額と迷惑料をお支払いします」",p:0,fb:"確認前の約束は危険です。店の決まりを確認してから答えましょう。"}]},
+{say:"確認なんかいいから早くして。店長を呼んで。呼べないならSNSに書くからね。",choices:[
+{t:"「店長へ確認しますので、少しお待ちください。お名前と連絡先を伺えますか」",p:10,fb:"一人で抱えず、上へつなぎ、記録を残す対応です。"},
+{t:"「SNSに書くのはやめてください。何でもしますから」",p:2,fb:"脅しに屈すると要求が増えます。決まりの範囲で対応しましょう。"},
+{t:"「どうぞ書いてください。こちらは悪くありません」",p:3,fb:"挑発に乗らないことが大事です。冷静に確認を続けましょう。"}]},
+{say:"じゃあ、今日のうちに店長から電話させるって約束して。",choices:[
+{t:"「店長へ伝えます。連絡の目安は○時頃です。もし遅れる場合はこちらから連絡します」",p:10,fb:"約束できる範囲と目安を示し、連絡手段を残す対応です。"},
+{t:"「はい、必ず今日中に電話させます」",p:4,fb:"守れない約束は次のクレームになります。目安で伝えましょう。"},
+{t:"「約束はできません。待っていてください」",p:3,fb:"突き放すと不安が怒りに変わります。目安と連絡方法を示しましょう。"}]}],
+advice:"理不尽な要求には、謝罪→確認→決まりの範囲で回答→上へつなぐ、の順番が安全です。脅しや迷惑料の要求は一人で判断せず、記録を残して店長や相談窓口へつなぎましょう。"},
+claim:{title:"クレーム対応",steps:[
+{say:"昨日買った家電、もう動かなくなったんですけど。どうしてくれるんですか。",choices:[
+{t:"「ご不便をおかけし申し訳ございません。購入日と症状を教えてください。保証の確認をします」",p:10,fb:"謝罪と事実確認、保証確認へ進む良い対応です。"},
+{t:"「初期不良ですね。新しい物と交換します」",p:5,fb:"早い対応ですが、確認前の約束は在庫や決まりと合わない場合があります。"},
+{t:"「メーカーに直接言ってください」",p:1,fb:"たらい回しは不満を増やします。まず店で受け止めましょう。"}]},
+{say:"仕事で使う予定だったのに、今日使えないんです。困るんですよ。",choices:[
+{t:"「大切な予定に影響し申し訳ございません。代替品の在庫と、修理の目安を今すぐ確認します」",p:10,fb:"困りごとに寄り添い、代替案と目安を示す対応です。"},
+{t:"「修理に出すので2週間待ってください」",p:4,fb:"目安だけでは困りごとは解けません。代替案も一緒に示しましょう。"},
+{t:"「それはお客様の都合ですので」",p:0,fb:"突き放す言葉は信頼を失います。まず謝罪と確認です。"}]},
+{say:"じゃあ、代替品を今日持って帰れるんですね。",choices:[
+{t:"「在庫を確認しました。代替品をお渡しできます。手続きに5分ほどいただきます」",p:10,fb:"確認済みの内容を、時間の目安と一緒に伝える対応です。"},
+{t:"「多分大丈夫だと思います」",p:3,fb:"曖昧な答えは不安を残します。確認してから答えましょう。"},
+{t:"「絶対に今日お渡しします」",p:5,fb:"意気込みは伝わりますが、確認前の断言は避けましょう。"}]}],
+advice:"クレームは、謝罪→事実確認→保証・在庫の確認→代替案と目安、の順番です。確認前に約束せず、曖昧にも答えず、確認した内容を時間の目安と一緒に伝えましょう。"},
+foreign:{title:"外国人接客",steps:[
+{say:"Excuse me, do you have this in a bigger size?（すみません、これの大きいサイズはありますか）",choices:[
+{t:"「Let me check. One moment, please.（確認します。少しお待ちください）」",p:10,fb:"短く丁寧な英語で、確認へ進む良い対応です。"},
+{t:"「No.（ありません）」",p:3,fb:"確認せずに断ると、売り逃しと不満につながります。"},
+{t:"無言で首を横に振る",p:1,fb:"言葉がないと伝わりません。短い英語で大丈夫です。"}]},
+{say:"Thank you. Can I pay by card?（ありがとう。カードで払えますか）",choices:[
+{t:"「Yes, we accept cards. This way, please.（はい、使えます。こちらへどうぞ）」",p:10,fb:"答えと案内を一緒に伝える対応です。"},
+{t:"「Card OK.（カードOK）」",p:7,fb:"伝わります。案内を付けるともっと親切です。"},
+{t:"「Cash only.（現金のみ）」※実際はカード可",p:0,fb:"事実と違う案内は信頼を失います。分からなければ確認しましょう。"}]},
+{say:"Great. Could you wrap it as a gift?（いいですね。贈り物用に包めますか）",choices:[
+{t:"「Of course. It takes about five minutes.（もちろんです。5分ほどいただきます）」",p:10,fb:"引き受けと時間の目安を示す対応です。"},
+{t:"「Yes.（はい）」だけ言って作業を始める",p:6,fb:"伝わりますが、待ち時間の目安があると安心してもらえます。"},
+{t:"「No gift wrap.（包めません）」※実際は可能",p:1,fb:"できることを断ると不満につながります。確認して答えましょう。"}]}],
+advice:"外国人接客は、短い英語で十分です。確認する、答える、案内する、時間の目安を示す、の4つを覚えると、ほとんどの場面に対応できます。分からない時は確認してから答えましょう。"}};
+let cur=null,step=0,score=0,notes=[];
+function start(id){cur=SCENES[id];step=0;score=0;notes=[];
+document.getElementById('menu').classList.add('hidden');
+document.getElementById('result').classList.add('hidden');
+document.getElementById('play').classList.remove('hidden');render();}
+function render(){const s=cur.steps[step];
+let h='<div class="card"><h3>'+cur.title+'（'+(step+1)+'／'+cur.steps.length+'）</h3>';
+h+='<div class="bubble"><div class="who">お客さん</div>'+s.say+'</div>';
+h+='<p><b>どう答えますか</b></p>';
+s.choices.forEach((c,i)=>{h+='<button class="choice" onclick="pick('+i+')">'+c.t+'</button>';});
+h+='<button class="stop" onclick="quit()">やめる</button></div>';
+document.getElementById('play').innerHTML=h;
+document.getElementById('play').scrollIntoView({behavior:'smooth'});}
+function pick(i){const c=cur.steps[step].choices[i];score+=c.p;notes.push(c.fb);step++;
+if(step<cur.steps.length){render();}else{finish();}}
+function quit(){document.getElementById('play').classList.add('hidden');
+document.getElementById('menu').classList.remove('hidden');}
+function finish(){const max=cur.steps.length*10;const pct=Math.round(score/max*100);
+let rank=pct>=90?"落ち着いた対応ができています":pct>=60?"基本はできています。あと少しで安定します":"練習で必ず上手くなります。順番を覚えましょう";
+let h='<div class="card"><h3>'+cur.title+' 結果</h3><div class="score">'+pct+'点</div><p style="text-align:center"><b>'+rank+'</b></p>';
+h+='<h3>改善点</h3><ul>';notes.forEach(n=>{h+='<li>'+n+'</li>';});h+='</ul>';
+h+='<div class="okbox">'+cur.advice+'</div>';
+h+='<p class="note">点数は練習の材料です。人事評価に使う物ではありません。</p>';
+const text='現場対応トレーニング無料体験「'+cur.title+'」で'+pct+'点でした。AI相手に接客対応を練習できます。';
+h+='<a class="btn blue" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(text+' https://sanukitrading2026-hub.github.io/ebay-store/training/')+'">結果をXで共有する</a>';
+h+='<button class="btn ghost" onclick="quit()">他の場面を試す</button></div>';
+document.getElementById('play').classList.add('hidden');
+const r=document.getElementById('result');r.innerHTML=h;r.classList.remove('hidden');
+r.scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
