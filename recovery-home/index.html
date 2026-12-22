@@ -183,6 +183,58 @@ th{background:#b42318;color:#fff}
  td:nth-child(3)::before{content:"有料版案（準備中）";display:block;font-weight:800;font-size:13px;color:#b42318;margin-bottom:2px}
  .price{white-space:normal}
 }
+
+/* PC wide layout 2026-12-22: use full desktop width, stacked on mobile */
+@media(min-width:1024px){
+ body{font-size:18.5px;line-height:1.85}
+ .wrap{max-width:1280px;padding:0 40px 90px}
+ .topbar{padding:16px 0}
+ .brand{font-size:22px}
+ .topnav{gap:24px;font-size:16.5px}
+ .heroGrid{grid-template-columns:1.08fr .92fr;gap:52px;padding:44px 0 18px}
+ .heroGrid h1{font-size:clamp(58px,5.6vw,82px)}
+ .lead{font-size:20px;line-height:1.85}
+ .eyebrow{font-size:14px;padding:6px 18px}
+ .assure span{font-size:14.5px;padding:6px 16px}
+ .cta .btn{font-size:20px;padding:19px 34px}
+ .priceLine{font-size:18px}
+ .priceLine b{font-size:28px}
+ .heroVisual img{height:460px;min-height:460px}
+ .mock{left:22px;right:22px;bottom:22px;padding:18px 24px}
+ .mock .b{font-size:22px}
+ .numbers{gap:18px;margin:24px 0 18px}
+ .number{padding:28px 16px;border-radius:20px}
+ .number .big{font-size:46px}
+ .number .lab{font-size:16px}
+ .langs{font-size:16.5px;padding:18px 24px}
+ .chips{flex-wrap:wrap;overflow:visible}
+ .chip{font-size:15px;padding:5px 16px}
+ h2{font-size:36px;margin:78px 0 22px}
+ h3{font-size:22px}
+ .pain{padding:36px 40px}
+ .painGrid{grid-template-columns:repeat(3,1fr);gap:16px}
+ .painGrid div{padding:20px 22px;font-size:17.5px}
+ .reasons{grid-template-columns:repeat(3,1fr);gap:20px}
+ .reason{padding:28px}
+ .sceneGrid{grid-template-columns:repeat(4,1fr);gap:20px}
+ .sceneCard img{height:210px}
+ .sceneCard figcaption{padding:18px 20px}
+ .grid{grid-template-columns:repeat(3,1fr);gap:20px}
+ .card{padding:28px}
+ .featList span{font-size:16px;padding:8px 20px}
+ table{display:table;width:100%;font-size:17.5px}
+ th,td{padding:18px 20px;min-width:0}
+ .toc{padding:24px 32px;columns:2;column-gap:48px}
+ details{padding:20px 28px}
+ summary{font-size:20px}
+ .notice{font-size:17.5px;padding:22px 28px}
+}
+@media(min-width:1500px){.wrap{max-width:1400px}}
+@media(max-width:640px){
+ .sceneGrid,.grid,.reasons,.painGrid{grid-template-columns:1fr}
+ .numbers{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
