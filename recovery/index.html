@@ -127,6 +127,20 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 #deleteResult{font-size:1.05rem}
 @media(min-width:1024px){.stepGrid{grid-template-columns:repeat(4,1fr)}}
 
+
+/* audit fixes 2026-12-22 */
+.hero .small{color:#e6fff8;font-size:.98rem;font-weight:700}
+.filePick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.filePick input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.filePick label{display:inline-block;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:12px 18px;font-size:1rem;font-weight:800;cursor:pointer;margin:0}
+.filePick .fileName{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.exampleTag{display:inline-block;background:#fff4d6;color:#7a4a00;border:1px solid #ecd28a;border-radius:999px;padding:2px 12px;font-size:.9rem;font-weight:900;vertical-align:middle;margin-left:8px}
+.linkBtn{display:block;text-align:center;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:13px 20px;font-weight:800;text-decoration:none}
+.dangerConfirm{background:#fdecec;border:2px solid #d98c8c;border-radius:12px;padding:14px;margin-top:12px}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
+
+body{overflow-wrap:break-word}.result,.saveStatus,.fileName{overflow-wrap:anywhere}img{max-width:100%}
 </style>
 </head>
 <body>
@@ -134,7 +148,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <div class="hero">
 <h1>取りこぼし回収AI</h1>
 <p>店が閉まっている時間・忙しい時間に来た問い合わせと予約希望を、多言語で受けます。回収できた予約数と見込み売上を、毎月数字で出します。</p>
-<p class="price">月額4,980円＋回収予約1件300円（案）</p>
+<p class="price">月額4,980円＋回収予約1件300円（案・税込／税別は申込開始時に明示）</p>
 <p>有料版は準備中です。申込・決済は受け付けていません。</p>
 <p><a href="#accountSave" class="heroStart">▶ まずここから設定を始める</a></p>
 <p class="small">12言語対応。確定できない予約は約束せず希望受付にします。詳しくは下のマニュアルにあります。</p>
@@ -184,8 +198,12 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <button type="button" class="sub" id="exportSettingsBtn">設定の控えを書き出す</button>
 <button type="button" class="danger" id="deleteSavedBtn">この端末の保存を消す</button>
 </div>
+<div id="deleteConfirm" class="dangerConfirm" style="display:none" role="alert">
+<p><strong>この端末に保存した店の設定を消しますか。</strong>消すと画面も初期設定に戻ります。設定の控えを書き出していないと、戻せません。</p>
+<div class="btnRow"><button type="button" class="danger" id="deleteConfirmYes">はい、保存を消す</button><button type="button" class="sub" id="deleteConfirmNo">やめる</button></div>
+</div>
 <div id="deleteResult" class="saveStatus" role="status" aria-live="polite" style="display:none"></div>
-<div style="margin-top:12px"><label>設定の控えから戻す（書き出したファイルを選ぶ）</label><input type="file" id="importSettingsFile" accept="application/json,.json"></div>
+<div style="margin-top:12px"><label>設定の控えから戻す（書き出したファイルを選ぶ）</label><div class="filePick"><label for="importSettingsFile">控えファイルを選ぶ</label><input type="file" id="importSettingsFile" accept="application/json,.json"><span class="fileName" id="importSettingsName">まだ選ばれていません</span></div></div>
 <p class="small">控えファイルには店の設定が入ります。他の店や知らない人に渡さないでください。戻す前に、今の設定と入れ替わることを確認します。</p>
 
 <h3>ログインとパスワード（有料版の設計）</h3>
@@ -263,7 +281,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <li><strong>携帯のホーム画面に追加できます。</strong>iPhoneはSafariの共有ボタンから「ホーム画面に追加」、AndroidはChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。アイコンから管理画面を開けます。</li>
 <li><strong>端末を変えた時：</strong>有料版は新しい端末でログインすれば同じ店の設定が開きます。無料版は設定の控えを書き出し、新しい端末で控えから戻します。</li>
 <li><strong>控え：</strong>設定と予約データは管理画面から書き出せます。書き出したファイルは店の大切な情報として保管し、知らない人に渡さないでください。</li>
-<li><strong>困ったとき：</strong>まず画面の自動案内とFAQを見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にして、間違って約束しません。</li>
+<li><strong>困ったとき：</strong>まず画面の自動案内とよくある質問を見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にして、間違って約束しません。</li>
 <li><strong>解約時：</strong>解約前に設定と予約データを書き出せます。設計案として、解約後30日間は書き出しだけできる期間を置き、その後に店のデータを削除します。最終条件は申込前に大きく表示します。</li>
 </ul>
 
@@ -372,8 +390,8 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <label class="check"><input type="checkbox" id="voiceShort" checked> 文を短くして、結論を先に言う</label>
 <label class="check"><input type="checkbox" id="voicePause" checked> 句読点で間を取る</label>
 <div style="margin-top:12px"><label>読み上げサンプルの文（変えられます）</label><input type="text" id="voiceSample" value="今夜7時、2名様ですね。お席、取れました。"></div>
-<button id="voicePlayBtn">規定の声のサンプルを聞く</button>
-<button class="sub" id="voiceStopBtn">読み上げを止める</button>
+<button type="button" id="voicePlayBtn">規定の声のサンプルを聞く</button>
+<button type="button" class="sub" id="voiceStopBtn">読み上げを止める</button>
 <div class="result wait" id="voiceResult"></div>
 <h3>店の人の実際の声にする流れ</h3>
 <ol>
@@ -433,8 +451,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <div id="photoImportPanel">
 <h4>写真で取り込む方式</h4>
 <p class="small">有料版では、店のメニュー表の写真から商品名・価格・説明を読み取り、下の確認画面に一覧で出します。<strong>この無料体験では実際の読み取りはしません。</strong>写真はこの端末の中だけで表示し、保存も送信もしません。読み取ったふりはしません。下の一覧は、確認画面の形を示す例です。</p>
-<label>メニュー表の写真を選ぶ（複数枚可）</label>
-<input type="file" id="menuPhoto" accept="image/*" multiple>
+<label>メニュー表の写真を選ぶ（複数枚可）</label><div class="filePick"><label for="menuPhoto">写真を選ぶ</label><input type="file" id="menuPhoto" accept="image/*" multiple><span class="fileName" id="menuPhotoName">まだ選ばれていません</span></div>
 <button class="sub" id="clearPhotoBtn" type="button">選んだ写真を消す</button>
 <div id="photoPreview" class="photoPreview"></div>
 <div id="photoStatus" class="small">写真はまだ選ばれていません。選んでも保存・送信されません。</div>
@@ -477,8 +494,8 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <label class="check"><input type="checkbox" id="withChildren"> 子連れ</label>
 <label class="check"><input type="checkbox" id="withPet"> ペット同伴</label>
 <label class="check"><input type="checkbox" id="byob"> 持ち込み希望</label>
-<button id="judgeBtn">予約できるか判定する</button>
-<button class="sub" id="resetBtn">確定済み予約をリセット</button>
+<button type="button" id="judgeBtn">予約できるか判定する</button>
+<button type="button" class="sub" id="resetBtn">確定済み予約をリセット</button>
 <div class="result" id="result"></div>
 <h3>確定済み予約（この体験の中だけ）</h3>
 <div id="bookings" class="small">まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。</div>
@@ -492,7 +509,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <div><label>商品</label><select id="promoItem"><option value="0">商品1</option><option value="1">商品2</option><option value="2">商品3</option></select></div>
 <div><label>空きの案内（例：本日19時から空きがあります）</label><input type="text" id="promoVacancy" value="本日19時から空きがあります"></div>
 </div>
-<button id="promoBtn">宣伝文を作る（日本語とEnglish）</button>
+<button type="button" id="promoBtn">宣伝文を作る（日本語と英語）</button>
 <div class="result wait" id="promoResult"></div>
 <p class="small">決まり：大量投稿と同じ文の繰り返しは禁止。誇張・作り話は禁止。価格は価格表と一致させます。PR表記が必要な場合は入れます。効果は投稿ごとの表示、予約ページへの移動、回収予約数と結び付けて毎月レポートします。</p>
 </div>
@@ -507,13 +524,13 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <div><label>平均客単価（円）</label><input type="number" id="avgSpend" value="4500" min="0" step="100"></div>
 <div><label>平均人数（人）</label><input type="number" id="avgParty" value="2.5" min="1" step="0.1"></div>
 </div>
-<button id="diagBtn">回収見込みを計算する</button>
+<button type="button" id="diagBtn">回収見込みを計算する</button>
 <div class="result wait" id="diagResult"></div>
 <p class="small">計算式：回収予約見込み＝出られない時間×営業日数×1時間あたり問い合わせ×予約につながる割合。見込み売上＝回収予約見込み×平均客単価×平均人数。これは仮定の計算で、売上を保証するものではありません。</p>
 </div>
 
 <div class="card" id="dashboard">
-<h2>7. ダッシュボード</h2>
+<h2>7. ダッシュボード<span class="exampleTag">見え方の例</span></h2>
 <div class="dashAlert">
 <div class="t">今日やること（店の確認が要るもの）</div>
 <div class="big">3件</div>
@@ -526,7 +543,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <div class="kpi">
 <div class="box"><div class="l">今日の予約</div><div class="n" id="dashToday">3件</div></div>
 <div class="box"><div class="l">回収できた予約（今月）</div><div class="n">3件</div></div>
-<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">21,000円</div><div class="sub">3件 × 3,500円 × 2人。仮定の計算で、売上を保証しません。</div></div>
+<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">27,000円</div><div class="sub">3件 × 平均客単価4,500円 × 2人。4,500円は価格表の通常コースと診断の平均客単価に合わせた例です。仮定の計算で、売上を保証しません。</div></div>
 </div>
 <div class="dashCols">
 <div class="timeBox"><h3 style="margin-top:0">今日の予約（時間順）</h3>
@@ -539,8 +556,8 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 </table>
 <p id="dashShop" class="small"></p>
 </div></div>
-<p class="small">数字と予約は見え方の例です。客側の体験で予約を確定すると、今日の予約に体験分が増えます。</p>
-<div class="btnRow"><a href="#accountSave"><button type="button" class="sub">設定に戻る</button></a><a href="#manual"><button type="button" class="sub">ダッシュボードの見方（マニュアル）</button></a></div>
+<p class="small">上の数字カードと予約は見え方の例です。客側の体験で予約を確定すると、今日の予約に体験分が増えます。見込み売上の平均客単価4,500円は、価格表の通常コース4,500円と診断の平均客単価4,500円に合わせています。</p>
+<div class="btnRow"><a class="linkBtn" href="#accountSave">設定に戻る</a><a class="linkBtn" href="#m-dashboard">ダッシュボードの見方（マニュアル）</a></div>
 </div>
 
 <div class="card" id="manual">
@@ -550,14 +567,19 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <ol>
 <li><a href="#m-start">始め方</a></li>
 <li><a href="#m-settings">各設定項目の意味と入力例</a></li>
+<li><a href="#m-lang">言語設定のやり方</a></li>
 <li><a href="#m-add">要求事項・店のやり方の追加方法</a></li>
+<li><a href="#m-layout">レイアウト・価格表・商品説明・予約情報</a></li>
 <li><a href="#m-photo">メニュー写真・自分で記入の取り込み方法</a></li>
+<li><a href="#m-promo">店の宣伝をSNSでする</a></li>
 <li><a href="#m-voice">対応する声の設定方法</a></li>
+<li><a href="#m-grow">店に合ったツールに育てるやり方</a></li>
 <li><a href="#m-guest">客側の使い方</a></li>
 <li><a href="#m-dashboard">ダッシュボードの見方</a></li>
 <li><a href="#m-daily">毎日の確認方法</a></li>
 <li><a href="#m-trouble">困ったとき</a></li>
 <li><a href="#m-line">できること／できないこと</a></li>
+<li><a href="#m-accuracy">正確さの仕組み</a></li>
 <li><a href="#m-auto">完全自動化の範囲</a></li>
 <li><a href="#m-save">保存と修正、控えと引き継ぎ</a></li>
 <li><a href="#m-account">ログイン、パスワード、二段階認証、権限</a></li>
@@ -593,7 +615,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <tr><td>言葉遣い</td><td>丁寧、親しみ、短く、の3つ</td><td>丁寧</td></tr>
 </table>
 
-<h3>言語設定のやり方</h3>
+<h3 id="m-lang">言語設定のやり方</h3>
 <ol>
 <li>対応言語は日本語、英語、中国語（簡体・繁体）、韓国語、タイ語、ベトナム語、インドネシア語、スペイン語、フランス語、ドイツ語、ポルトガル語の12言語です。</li>
 <li>店が実際に答えられる言語だけにチェックを入れます。全部にチェックを入れる必要はありません。</li>
@@ -612,7 +634,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 </ol>
 <p>決まりは、店が承認した物だけを使います。書いていないことは勝手に答えず、希望受付にして店へつなぎます。</p>
 
-<h3>レイアウト・価格表・商品説明・予約情報の追加と変更</h3>
+<h3 id="m-layout">レイアウト・価格表・商品説明・予約情報の追加と変更</h3>
 <ol>
 <li>レイアウト：カウンター、テーブル、個室の席数と、席ごとの人数条件を入れます。客が席を選ぶと、その席の空きで判定します。</li>
 <li>価格表：商品名、価格、コース内容、人数条件、締切を入れます。客の質問には価格表から答え、価格表にない物は答えず店へつなぎます。</li>
@@ -653,7 +675,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <p>間違いに気付いたら、価格表に入れる前は確認画面で直します。入れた後に気付いたら、価格表の欄を直接直し、客側の体験で回答を試してから使います。要確認の物は、直して承認するまで回答に使いません。</p>
 <h4>写真の保存と削除</h4>
 <p>この無料体験では写真を保存も送信もしません。有料版では、読み取りと確認に必要な間だけ写真を扱い、確認が終わったら消す形を基本にします。保存期間と削除方法は申込前に明記し、画面から削除を申し込める形にし、解約時にも消します。個人情報が写った写真は使わず、写っていたら撮り直してください。</p>
-<h3>店の宣伝をSNSでする（追加事項）</h3>
+<h3 id="m-promo">店の宣伝をSNSでする（追加事項）</h3>
 <ol>
 <li>宣伝の種類を選びます。空き枠、新メニュー、季節商品の3つです。</li>
 <li>商品を選びます。価格と説明は価格表から自動で入ります。</li>
@@ -676,7 +698,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <h4>店の人の実際の声にする手順</h4>
 <ol>
 <li>声を使う本人が同意します。本人の同意が必須で、他人の声は使えません。</li>
-<li>本人が短い読み上げ文を少し話します。読み上げ文の例は、声の設定欄にある3文です。長い録音はいりません。</li>
+<li>本人が短い読み上げ文を少し話します。読み上げ文の例は、声の設定欄にある4文です。長い録音はいりません。</li>
 <li>その声で対応マニュアルの文面を読み上げるサンプルを作ります。予約確定、取れない場合の案内、代替時間の提案、希望受付の案内です。</li>
 <li>本人がサンプルを聞いて確認します。合ったら使い始めます。合わなければ規定の声に戻します。</li>
 </ol>
@@ -711,7 +733,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <tr><td>客に「本人の声か」と聞かれた</td><td>隠さず、自動応対の音声であることを答えます。</td></tr>
 </table>
 
-<h3>店に合ったツールに育てるやり方</h3>
+<h3 id="m-grow">店に合ったツールに育てるやり方</h3>
 <p>勝手に覚えて間違える形にはしません。店が承認した物だけが増えます。</p>
 <h4>最初の1週間</h4>
 <ol>
@@ -795,7 +817,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <tr><td>障害が起きた</td><td>管理画面上部と登録メールの知らせを見ます。確定できない予約は希望受付として残し、復旧後に店が確認します。</td></tr>
 <tr><td>料金・解約の質問</td><td>このページの料金・解約・返金の欄を見ます。解約は画面で即完了します。</td></tr>
 </table>
-<p>困ったときは、まずこのマニュアルとFAQを見ます。個別対応にしない作りにして、クレームを防ぎます。</p>
+<p>困ったときは、まずこのマニュアルとよくある質問を見ます。個別対応にしない作りにして、クレームを防ぎます。</p>
 
 <h3 id="m-line">できること／できないこと</h3>
 <table>
@@ -807,7 +829,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 </table>
 <p>店の設定に照らした判定は確実にします。ただし100%確実とは書きません。設定間違い、曖昧な希望、通信切断では確定せず、希望受付にして店へつなぎます。</p>
 
-<h3>正確さの仕組み</h3>
+<h3 id="m-accuracy">正確さの仕組み</h3>
 <p>予約判定は決まったルールで計算します。同じ設定・同じ希望なら、必ず同じ判定になります。AIの気分で変わりません。</p>
 <ul>
 <li>定休日、営業時間外、受付終了、人数上限、席数不足、コースの人数条件は、理由を明記して断ります。</li>
@@ -830,7 +852,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <li>保存状態の表示で、最後に保存した日時を確認します。</li>
 <li>別の端末や別のブラウザでは、そのままでは戻りません。「設定の控えを書き出す」でファイルを保存し、新しい端末で「設定の控えから戻す」を使います。</li>
 <li>ブラウザの保存データを消すと無料版の設定も消えます。大切な設定は控えを残してください。</li>
-<li>保存を消したい時は「この端末の保存を消す」を押します。画面の設定はそのまま残りますが、次に開いた時は初期設定に戻ります。</li>
+<li>保存を消したい時は「この端末の保存を消す」を押し、画面に出る確認で「はい、保存を消す」を押します。画面も初期設定に戻り、次に開いた時も初期設定です。消した後は、次に設定を変えるまで自動保存しません。</li>
 </ol>
 <h4>有料版の保存</h4>
 <ol>
@@ -878,7 +900,7 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 <li>大きな変更は、事前に管理画面と登録メールで知らせます。</li>
 <li>携帯のホーム画面に追加すると、アプリのようにアイコンから開けます。iPhoneはSafariの共有ボタンから「ホーム画面に追加」、AndroidはChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</li>
 <li>端末を変えたら、有料版はログインで引き継ぎ、無料版は設定の控えから戻します。</li>
-<li>困った時は自動案内とFAQを見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にします。</li>
+<li>困った時は自動案内とよくある質問を見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にします。</li>
 <li>解約する時は、先に設定と予約データを書き出します。設計案として解約後30日間は書き出しだけできる期間を置き、その後に店のデータを削除します。最終条件は申込前に大きく表示します。</li>
 </ol>
 
@@ -939,6 +961,12 @@ html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
 
 <script>
 "use strict";
+document.querySelectorAll("label:not([for])").forEach(function(label){
+  if(label.querySelector("input,select,textarea"))return;
+  var wrap=label.parentElement;if(!wrap)return;
+  var field=wrap.querySelector("input,select,textarea");
+  if(field&&field.id)label.setAttribute("for",field.id);
+});
 function toMin(t){var p=String(t).split(":");return Number(p[0])*60+Number(p[1]||0);}
 function toTime(m){var h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0");}
 function validateSettings(s){
@@ -949,6 +977,8 @@ function validateSettings(s){
   if(s.blackStart&&s.blackEnd&&toMin(s.blackEnd)<=toMin(s.blackStart))return "受け付けない時間の終了は開始より後にしてください";
   if(s.lastAccept<0)return "受付終了は0分以上にしてください";
   if(!(s.courseMin>=1))return "コースの最少人数は1以上にしてください";
+  if(s.privateMin<0||s.courseLead<0||s.counterMax<1)return "個室・締切・カウンター上限の設定を直してください";
+  if(s.seatCaps&&(s.seatCaps.counter<0||s.seatCaps.table<0||s.seatCaps.private<0))return "席数は0以上にしてください";
   return null;
 }
 var LANG_NAMES={"ja": "日本語", "en": "English（英語）", "zh-Hans": "简体中文（中国語・簡体）", "zh-Hant": "繁體中文（中国語・繁体）", "ko": "한국어（韓国語）", "th": "ไทย（タイ語）", "vi": "Tiếng Việt（ベトナム語）", "id": "Bahasa Indonesia（インドネシア語）", "es": "Español（スペイン語）", "fr": "Français（フランス語）", "de": "Deutsch（ドイツ語）", "pt": "Português（ポルトガル語）"};
@@ -957,21 +987,25 @@ function judge(s,g,bookings){
   var verr=validateSettings(s);
   if(verr)return{status:"error",reason:"設定エラー："+verr,slot:toMin(s.open)};
   if(!(g.party>=1))return{status:"error",reason:"人数は1人以上にしてください",slot:toMin(s.open)};
+  var _target=new Date(g.date+"T00:00:00");var _today=new Date();_today.setHours(0,0,0,0);
+  if(!g.date||isNaN(_target.getTime())||!g.time||isNaN(toMin(g.time)))return{status:"error",reason:"希望日と希望時間を入れてください",slot:toMin(s.open)};
+  if(_target<_today)return{status:"error",reason:"希望日は今日以降にしてください",slot:toMin(s.open)};
   var reasons=[];
   var day=new Date(g.date+"T00:00:00").getDay();
   var t=toMin(g.time),open=toMin(s.open),close=toMin(s.close);
   var slotStart=open+Math.floor((t-open)/s.slotMin)*s.slotMin;
   if(s.closedDay>=0&&day===s.closedDay)return{status:"ng",reason:"定休日のため取れません",slot:slotStart};
   if(t<open||t>=close)return{status:"ng",reason:"営業時間外のため取れません（営業 "+s.open+"〜"+s.close+"）",slot:slotStart};
-  if(t>close-(s.lastAccept||0))return{status:"ng",reason:"受付終了時刻を過ぎているため取れません（閉店"+(s.lastAccept||0)+"分前まで受付）",slot:slotStart,alt:findAlt(s,g,bookings)};
-  if(s.blackStart&&s.blackEnd&&t>=toMin(s.blackStart)&&t<toMin(s.blackEnd))return{status:"ng",reason:"予約を受け付けない時間のため取れません（"+s.blackStart+"〜"+s.blackEnd+"）",slot:slotStart,alt:findAlt(s,g,bookings)};
+  if(t>close-(s.lastAccept||0))return{status:"ng",reason:"受付終了時刻を過ぎているため取れません（閉店"+(s.lastAccept||0)+"分前まで受付）",slot:slotStart,alt:g._noAlt?null:findAlt(s,g,bookings)};
+  if(s.blackStart&&s.blackEnd&&t>=toMin(s.blackStart)&&t<toMin(s.blackEnd))return{status:"ng",reason:"予約を受け付けない時間のため取れません（"+s.blackStart+"〜"+s.blackEnd+"）",slot:slotStart,alt:g._noAlt?null:findAlt(s,g,bookings)};
   if(g.party>s.maxParty)return{status:"ng",reason:"1組の人数上限（"+s.maxParty+"人）を超えているため取れません",slot:slotStart};
   if(g.course!==s.course)return{status:"ng",reason:"そのコースは受け付けていないため取れません",slot:slotStart};
   if(g.course!=="none"&&g.party<(s.courseMin||1))return{status:"ng",reason:"コースの最少人数（"+(s.courseMin||1)+"人）に足りないため取れません",slot:slotStart};
   var guestLang=g.lang||(g.persona==="foreign"?"en":"ja");
   var langOk=s.langs?s.langs[guestLang]:(guestLang==="ja"||(guestLang==="en"&&s.langEn));
   if(!langOk)return{status:"wait",reason:"その言語は店の対応言語に設定されていないため、確定せず希望受付として店へつなぎます",slot:slotStart};
-  if(g.seatType==="private"&&!(s.privateMin>=1))return{status:"ng",reason:"個室はないため取れません",slot:slotStart};
+  if(g.seatType==="private"&&(!(s.privateMin>=1)||!(s.seatCaps&&s.seatCaps.private>=1)))return{status:"ng",reason:"個室はないため取れません",slot:slotStart};
+  if(g.seatType&&s.seatCaps&&!(s.seatCaps[g.seatType]>=1))return{status:"ng",reason:"その席はないため取れません",slot:slotStart};
   if(g.seatType==="private"&&g.party<s.privateMin)return{status:"ng",reason:"個室は"+s.privateMin+"名からです。その人数では取れません",slot:slotStart};
   if(g.course!=="none"&&(s.courseLead||0)>0){
     var today=new Date();today.setHours(0,0,0,0);
@@ -987,19 +1021,17 @@ function judge(s,g,bookings){
   if(s.seatCaps&&g.seatType&&s.seatCaps[g.seatType]!=null)seatCap=s.seatCaps[g.seatType];
   if(g.seatType==="counter"&&s.counterMax&&g.party>s.counterMax)return{status:"ng",reason:"カウンターは1組"+s.counterMax+"名までです。その人数では取れません",slot:slotStart};
   var used=bookings.filter(function(b){return b.date===g.date&&b.slot===slotStart&&(!g.seatType||b.seatType===g.seatType);}).reduce(function(a,b){return a+b.party;},0);
-  if(used+g.party>seatCap)return{status:"ng",reason:"その時間枠は満席のため取れません（確定済み "+used+"人／その席の席数 "+seatCap+"人）",slot:slotStart,alt:findAlt(s,g,bookings)};
+  var usedTotal=bookings.filter(function(b){return b.date===g.date&&b.slot===slotStart;}).reduce(function(a,b){return a+b.party;},0);
+  if(used+g.party>seatCap||usedTotal+g.party>s.seats)return{status:"ng",reason:"その時間枠は満席のため取れません（その席の確定済み "+used+"人／その席の席数 "+seatCap+"人、全体 "+usedTotal+"人／全体の席数 "+s.seats+"人）",slot:slotStart,alt:g._noAlt?null:findAlt(s,g,bookings)};
   return{status:"ok",reason:"予約が取れます",slot:slotStart,used:used};
 }
 function findAlt(s,g,bookings){
   var open=toMin(s.open),close=toMin(s.close);
+  var now=new Date();var todayStr=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
   for(var m=open;m<close;m+=s.slotMin){
-    var gg=Object.assign({},g,{time:toTime(m)});
-    var day=new Date(g.date+"T00:00:00").getDay();
-    if(s.closedDay>=0&&day===s.closedDay)return null;
-    if(s.blackStart&&m>=toMin(s.blackStart)&&m<toMin(s.blackEnd))continue;
-    var used=bookings.filter(function(b){return b.date===g.date&&b.slot===m;}).reduce(function(a,b){return a+b.party;},0);
-    if(m>close-(s.lastAccept||0))continue;
-    if(used+g.party<=s.seats&&g.party<=s.maxParty&&g.course===s.course&&!(g.course!=="none"&&g.party<(s.courseMin||1)))return toTime(m);
+    if(g.date===todayStr&&m<=now.getHours()*60+now.getMinutes())continue;
+    var gg=Object.assign({},g,{time:toTime(m),_noAlt:true});
+    if(judge(s,gg,bookings).status==="ok")return toTime(m);
   }
   return null;
 }
@@ -1043,16 +1075,20 @@ var menuItems=[
 ];
 function escAttr(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function renderMenu(){
+  var promo=document.getElementById("promoItem"),guestQ=document.getElementById("guestQ");
+  if(promo){var pv=promo.value;promo.innerHTML=menuItems.map(function(m,i){return "<option value='"+i+"'>商品"+(i+1)+"："+escAttr(m.name)+"</option>";}).join("");promo.value=menuItems[pv]?pv:"0";}
+  if(guestQ){var gv=guestQ.value;guestQ.innerHTML="<option value=''>なし</option><option value='parking'>駐車場はありますか</option><option value='payment'>支払い方法は</option><option value='faq'>よくある質問の内容</option>"+menuItems.map(function(m,i){return "<option value='menu"+(i+1)+"'>商品"+(i+1)+"の価格と説明</option>";}).join("")+"<option value='menuX'>価格表にない商品</option>";guestQ.value=gv;}
   document.getElementById("menuEditor").innerHTML=menuItems.map(function(m,i){
-    return "<div class='grid'><div><label>商品"+(i+1)+" 名前</label><input type='text' id='menuName"+i+"' value='"+escAttr(m.name)+"'></div>"+
-    "<div><label>価格（円）</label><input type='number' id='menuPrice"+i+"' value='"+escAttr(m.price)+"'></div>"+
-    "<div><label>説明（内容・材料・辛さ・量・おすすめ）</label><input type='text' id='menuDesc"+i+"' value='"+escAttr(m.desc)+"'></div>"+
-    "<div><label>説明 English</label><input type='text' id='menuDescEn"+i+"' value='"+escAttr(m.descEn)+"'></div></div>";
+    return "<div class='grid'><div><label for='menuName"+i+"'>商品"+(i+1)+" 名前</label><input type='text' id='menuName"+i+"' value='"+escAttr(m.name)+"'></div>"+
+    "<div><label for='menuPrice"+i+"'>価格（円）</label><input type='number' min='0' id='menuPrice"+i+"' value='"+escAttr(m.price)+"'></div>"+
+    "<div><label for='menuDesc"+i+"'>説明（内容・材料・辛さ・量・おすすめ）</label><input type='text' id='menuDesc"+i+"' value='"+escAttr(m.desc)+"'></div>"+
+    "<div><label for='menuDescEn"+i+"'>英語の説明</label><input type='text' id='menuDescEn"+i+"' value='"+escAttr(m.descEn)+"'></div></div>";
   }).join("");
 }
 function readMenu(){menuItems=menuItems.map(function(m,i){return{name:val("menuName"+i),price:num("menuPrice"+i),desc:val("menuDesc"+i),descEn:val("menuDescEn"+i)};});}
 function renderLayout(){
-  document.getElementById("layoutView").innerHTML="レイアウト：カウンター "+num("seatCounter")+"席 ／ テーブル "+num("seatTable")+"席 ／ 個室 "+num("seatPrivate")+"席。空きは確定済み予約を引いて判定します。";
+  var total=num("seatCounter")+num("seatTable")+num("seatPrivate");
+  document.getElementById("layoutView").innerHTML="レイアウト：カウンター "+num("seatCounter")+"席 ／ テーブル "+num("seatTable")+"席 ／ 個室 "+num("seatPrivate")+"席（合計"+total+"席）。全体の席数設定は"+num("seats")+"人です。判定では、席ごとの上限と全体の上限の両方を超えないようにします。";
 }
 
 function val(id){return document.getElementById(id).value;}
@@ -1063,16 +1099,18 @@ window.cancelBooking=function(i){bookings.splice(i,1);renderBookings();};
 function renderBookings(){
   var dashList=document.getElementById("dashBookings");
   if(dashList){
-    dashList.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li>"+bookings.map(function(b){return "<li>"+b.date+"　"+b.slot+"　"+b.party+"名様　確認番号"+b.code+"（体験で確定）</li>";}).join("");
-    var dashToday=document.getElementById("dashToday");if(dashToday)dashToday.textContent=(3+bookings.length)+"件";
+    dashList.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li>"+bookings.map(function(b){return "<li>"+esc(b.date)+"　"+toTime(b.slot)+"　"+b.party+"名様　確認番号"+esc(b.code)+"（体験で確定）</li>";}).join("");
+    var _n=new Date();var _today=_n.getFullYear()+"-"+String(_n.getMonth()+1).padStart(2,"0")+"-"+String(_n.getDate()).padStart(2,"0");
+    var dashToday=document.getElementById("dashToday");if(dashToday)dashToday.textContent=(3+bookings.filter(function(b){return b.date===_today;}).length)+"件";
   }
   var el=document.getElementById("bookings");
   if(!bookings.length){el.textContent="まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。";return;}
-  el.innerHTML=bookings.map(function(b,i){return "<span class='tag'>"+b.code+"</span>"+b.date+" "+toTime(b.slot)+" "+b.party+"名 "+(b.seatType||"")+" <button class='sub' style='width:auto;padding:4px 10px;margin:0' onclick='cancelBooking("+i+")'>キャンセル</button>";}).join("<br>")+"<br>キャンセルすると、その枠は空きに戻ります。";
+  el.innerHTML=bookings.map(function(b,i){return "<span class='tag'>"+b.code+"</span>"+b.date+" "+toTime(b.slot)+" "+b.party+"名 "+(b.seatType||"")+" <button type='button' class='sub' style='width:auto;padding:4px 10px;margin:0' onclick='cancelBooking("+i+")'>キャンセル</button>";}).join("<br>")+"<br>キャンセルすると、その枠は空きに戻ります。";
 }
-renderMenu();renderLayout();["seatCounter","seatTable","seatPrivate"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLayout);});
+renderMenu();renderLayout();["seatCounter","seatTable","seatPrivate","seats"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLayout);});
 var d=new Date();d.setDate(d.getDate()+1);
-document.getElementById("date").value=d.toISOString().slice(0,10);
+var _now=new Date();document.getElementById("date").min=_now.getFullYear()+"-"+String(_now.getMonth()+1).padStart(2,"0")+"-"+String(_now.getDate()).padStart(2,"0");
+document.getElementById("date").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 document.getElementById("judgeBtn").addEventListener("click",function(){
   var s=settings();
   var g={persona:val("persona"),lang:val("guestLang"),date:val("date"),time:val("time"),party:num("party"),course:val("wantCourse"),allergy:chk("allergy"),seatType:val("seatType"),withChildren:chk("withChildren"),withPet:chk("withPet"),byob:chk("byob")};
@@ -1083,14 +1121,15 @@ document.getElementById("judgeBtn").addEventListener("click",function(){
   el.className="result "+(r.status==="error"?"ng":r.status);el.style.display="block";
   var title=r.status==="ok"?"取れます（確定）":(r.status==="wait"?"希望受付（まだ確定ではありません）":(r.status==="error"?"設定を直してください":"取れません"));
   var extra="";
-  if(val("guestQ")==="parking")extra="<p><strong>質問への答え：</strong>"+val("parking")+"</p>";
-  if(val("guestQ")==="payment")extra="<p><strong>質問への答え：</strong>"+val("payment")+"</p>";
-  if(val("guestQ")==="faq")extra="<p><strong>質問への答え：</strong>"+val("faqQ")+" → "+val("faqA")+"</p>";
+  if(val("guestQ")==="parking")extra="<p><strong>質問への答え：</strong>"+esc(val("parking"))+"</p>";
+  if(val("guestQ")==="payment")extra="<p><strong>質問への答え：</strong>"+esc(val("payment"))+"</p>";
+  if(val("guestQ")==="faq")extra="<p><strong>質問への答え：</strong>"+esc(val("faqQ"))+" → "+esc(val("faqA"))+"</p>";
   readMenu();
   var mq=val("guestQ");
-  if(mq.indexOf("menu")===0&&mq!=="menuX"){var mi=menuItems[Number(mq.slice(4))-1];extra="<p><strong>質問への答え：</strong>"+mi.name+"は"+mi.price.toLocaleString()+"円です。"+(g.lang&&g.lang!=="ja"?mi.descEn:mi.desc)+"</p>";}
+  if(mq.indexOf("menu")===0&&mq!=="menuX"){var mi=menuItems[Number(mq.slice(4))-1];extra="<p><strong>質問への答え：</strong>"+esc(mi.name)+"は"+mi.price.toLocaleString()+"円です。"+esc(g.lang&&g.lang!=="ja"?mi.descEn:mi.desc)+"</p>";}
   if(mq==="menuX")extra="<p><strong>質問への答え：</strong>価格表にないため、店へつないで確認します。勝手に答えません。</p>";
-  el.innerHTML="<div class='big'>"+title+"</div><p>"+r.reason+"</p><p><strong>客への返信：</strong>"+val("shopPhrase")+"。"+replyText(s,g,r,code)+"</p>"+extra+(r.alt&&r.status==="ng"?"<p>代替時間の提案："+r.alt+"</p>":"")+"<p class='small'><span class='tag'>テスト</span>追加した決まり（個室"+num("privateMin")+"名から、コース"+num("courseLead")+"日前まで、子連れ"+(chk("childrenOk")?"可":"不可")+"、ペット"+(chk("petsOk")?"可":"不可")+"、持ち込み"+(chk("byobOk")?"可":"不可")+"）で判定しました。例外対応："+val("exceptionNote")+"</p>";
+  var phrase=(g.lang&&g.lang!=="ja")?"":esc(val("shopPhrase"))+"。";
+  el.innerHTML="<div class='big'>"+title+"</div><p>"+esc(r.reason)+"</p><p><strong>客への返信：</strong>"+phrase+esc(replyText(s,g,r,code))+"</p>"+extra+(r.alt&&r.status==="ng"?"<p>代替時間の提案："+esc(r.alt)+"</p>":"")+"<p class='small'><span class='tag'>テスト</span>追加した決まり（個室"+num("privateMin")+"名から、コース"+num("courseLead")+"日前まで、子連れ"+(chk("childrenOk")?"可":"不可")+"、ペット"+(chk("petsOk")?"可":"不可")+"、持ち込み"+(chk("byobOk")?"可":"不可")+"）で判定しました。例外対応："+esc(val("exceptionNote"))+"</p>";
 });
 document.getElementById("resetBtn").addEventListener("click",function(){bookings=[];seq=0;renderBookings();document.getElementById("result").style.display="none";});
 var presets={food:{open:"17:00",close:"23:00",seats:12,slotMin:60,maxParty:6,privateMin:4,courseLead:2},beauty:{open:"10:00",close:"19:00",seats:4,slotMin:60,maxParty:2,privateMin:0,courseLead:0},seitai:{open:"10:00",close:"21:00",seats:3,slotMin:60,maxParty:2,privateMin:0,courseLead:0},hotel:{open:"15:00",close:"22:00",seats:20,slotMin:60,maxParty:4,privateMin:2,courseLead:1}};
@@ -1108,11 +1147,14 @@ document.getElementById("promoBtn").addEventListener("click",function(){
   var ja=head+"。"+m.name+" "+m.price.toLocaleString()+"円。"+m.desc+" ご予約はこちら https://sanukitrading2026-hub.github.io/ebay-store/recovery/";
   var en=(type==="vacancy"?"Seats available today. ":type==="new"?"New menu item. ":"Seasonal item. ")+m.name+" "+m.price.toLocaleString()+" yen. "+m.descEn+" Book here: https://sanukitrading2026-hub.github.io/ebay-store/recovery/";
   var el=document.getElementById("promoResult");el.style.display="block";
-  el.innerHTML="<p><strong>日本語：</strong>"+ja+"</p><p><strong>English：</strong>"+en+"</p><p class='small'>店が確認してから投稿してください。価格は価格表と一致しています。</p>";
+  el.innerHTML="<p><strong>日本語：</strong>"+esc(ja)+"</p><p><strong>英語：</strong>"+esc(en)+"</p><p class='small'>店が確認してから投稿してください。価格は価格表と一致しています。</p>";
 });
 
+var voiceToken=0;
 document.getElementById("voiceStopBtn").addEventListener("click",function(){
+  voiceToken++;
   if(window.speechSynthesis)window.speechSynthesis.cancel();
+  var el=document.getElementById("voiceResult");el.style.display="block";el.innerHTML="<p>読み上げを止めました。</p>";
 });
 document.getElementById("voicePlayBtn").addEventListener("click",function(){
   var el=document.getElementById("voiceResult");el.style.display="block";
@@ -1129,7 +1171,7 @@ document.getElementById("voicePlayBtn").addEventListener("click",function(){
   if(chk("voiceShopPhrase")&&lang==="ja-JP"&&text.indexOf(val("shopPhrase"))!==0)text=val("shopPhrase")+"。"+text;
   var spoken=chk("voicePause")?text.replace(/。/g,"。 ").replace(/、/g,"、 "):text;
   if(!window.speechSynthesis){
-    el.innerHTML="<p>この端末では読み上げ機能が使えません。読み上げ文："+text+"</p>";
+    el.innerHTML="<p>この端末では読み上げ機能が使えません。読み上げ文："+esc(text)+"</p>";
     return;
   }
   window.speechSynthesis.cancel();
@@ -1149,13 +1191,14 @@ document.getElementById("voicePlayBtn").addEventListener("click",function(){
   if(type==="calmMale")picked=voices.filter(function(v){return male.test(v.name);})[0];
   if(!picked)picked=voices[0];
   if(picked)u.voice=picked;
-  var sentences=chk("voicePause")?u.text.split(/(?<=。|！|？)/).map(function(x){return x.trim();}).filter(Boolean):[u.text];
+  var sentences=chk("voicePause")?(u.text.match(/[^。！？]+[。！？]?/g)||[u.text]).map(function(x){return x.trim();}).filter(Boolean):[u.text];
   var pauseMs=pace==="slow"?650:pace==="fast"?180:380;
+  var myToken=++voiceToken;
   (function speakNext(i){
-    if(i>=sentences.length)return;
+    if(i>=sentences.length||myToken!==voiceToken)return;
     var part=new SpeechSynthesisUtterance(sentences[i]);
     part.lang=u.lang;part.rate=u.rate;part.pitch=u.pitch;if(u.voice)part.voice=u.voice;
-    part.onend=function(){setTimeout(function(){speakNext(i+1);},pauseMs);};
+    part.onend=function(){setTimeout(function(){if(myToken===voiceToken)speakNext(i+1);},pauseMs);};
     window.speechSynthesis.speak(part);
   })(0);
   var label=type==="own"?"店の人の声の設定確認用に、規定の声でサンプルを読み上げています。この体験では録音・保存・送信はしていません。":"規定の声のサンプルを読み上げています。";
@@ -1184,13 +1227,13 @@ function renderCandidates(){
   var reasons=candidateReasons(c);
   var status=reasons.length?'<span class="warnTag">要確認</span> '+esc(reasons.join("／")):'<span class="okTag">承認候補</span> 100%正確です';
   return '<div class="card" style="margin:10px 0;padding:14px"><p class="small">'+esc(c.source)+' '+(i+1)+'件目</p><div class="grid">'
-  +'<div><label>商品名</label><input type="text" data-cand="'+i+'" data-field="name" value="'+esc(c.name)+'"></div>'
-  +'<div><label>価格（円）</label><input type="number" min="0" data-cand="'+i+'" data-field="price" value="'+esc(c.price)+'"></div>'
-  +'<div><label>税込・税別</label><select data-cand="'+i+'" data-field="tax"><option value="unknown"'+(c.tax==="unknown"?" selected":"")+'>分からない（要確認）</option><option value="included"'+(c.tax==="included"?" selected":"")+'>税込価格</option><option value="excluded"'+(c.tax==="excluded"?" selected":"")+'>税別価格（要確認）</option></select></div>'
-  +'<div><label>正確さ</label><select data-cand="'+i+'" data-field="confidence"><option value="ambiguous"'+(c.confidence!=="exact"?" selected":"")+'>少しでも曖昧（要確認）</option><option value="exact"'+(c.confidence==="exact"?" selected":"")+'>100%正確</option></select></div>'
-  +'<div><label>説明</label><input type="text" data-cand="'+i+'" data-field="desc" value="'+esc(c.desc)+'"></div>'
+  +'<div><label for="candName'+i+'">商品名</label><input type="text" id="candName'+i+'" data-cand="'+i+'" data-field="name" value="'+esc(c.name)+'"></div>'
+  +'<div><label for="candPrice'+i+'">価格（円）</label><input type="number" id="candPrice'+i+'" min="0" data-cand="'+i+'" data-field="price" value="'+esc(c.price)+'"></div>'
+  +'<div><label for="candTax'+i+'">税込・税別</label><select id="candTax'+i+'" data-cand="'+i+'" data-field="tax"><option value="unknown"'+(c.tax==="unknown"?" selected":"")+'>分からない（要確認）</option><option value="included"'+(c.tax==="included"?" selected":"")+'>税込価格</option><option value="excluded"'+(c.tax==="excluded"?" selected":"")+'>税別価格（要確認）</option></select></div>'
+  +'<div><label for="candConf'+i+'">正確さ</label><select id="candConf'+i+'" data-cand="'+i+'" data-field="confidence"><option value="ambiguous"'+(c.confidence!=="exact"?" selected":"")+'>少しでも曖昧（要確認）</option><option value="exact"'+(c.confidence==="exact"?" selected":"")+'>100%正確</option></select></div>'
+  +'<div><label for="candDesc'+i+'">説明</label><input type="text" id="candDesc'+i+'" data-cand="'+i+'" data-field="desc" value="'+esc(c.desc)+'"></div>'
   +'</div><p id="candStatus'+i+'">'+status+'</p>'
-  +'<label class="check"><input type="checkbox" id="candApprove'+i+'" '+(reasons.length?"disabled":"")+'> この内容で承認する（承認した物だけ価格表に入ります）</label></div>';
+  +'<label class="check"><input type="checkbox" id="candApprove'+i+'" '+(reasons.length?"disabled":"")+(c.approved&&!reasons.length?" checked":"")+'> この内容で承認する（承認した物だけ価格表に入ります）</label></div>';
  }).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-cand]"),function(el){
   el.addEventListener("input",function(){
@@ -1198,7 +1241,14 @@ function renderCandidates(){
    importCandidates[i][f]=f==="price"?(el.value===""?"":Number(el.value)):el.value;
    var reasons=candidateReasons(importCandidates[i]);
    document.getElementById("candStatus"+i).innerHTML=reasons.length?'<span class="warnTag">要確認</span> '+esc(reasons.join("／")):'<span class="okTag">承認候補</span> 100%正確です';
-   var box=document.getElementById("candApprove"+i);box.disabled=!!reasons.length;if(reasons.length)box.checked=false;
+   var box=document.getElementById("candApprove"+i);box.disabled=!!reasons.length;if(reasons.length){box.checked=false;importCandidates[i].approved=false;}
+  });
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[id^='candApprove']"),function(box){
+  box.addEventListener("change",function(){
+   var i=Number(box.id.replace("candApprove",""));
+   importCandidates[i].approved=!!box.checked;
+   if(typeof markDirty==="function")markDirty();
   });
  });
 }
@@ -1213,21 +1263,24 @@ document.getElementById("importMethod").addEventListener("change",function(){
 });
 document.getElementById("menuPhoto").addEventListener("change",function(ev){
  photoUrls.forEach(function(u){URL.revokeObjectURL(u);});photoUrls=[];
- var files=Array.prototype.slice.call(ev.target.files||[]);
+ var allFiles=Array.prototype.slice.call(ev.target.files||[]);
+ var files=allFiles.filter(function(f){return /^image\//.test(f.type||"")&&f.size<=20*1024*1024;});
+ var nameEl=document.getElementById("menuPhotoName");
+ if(nameEl)nameEl.textContent=files.length?("選んだ写真："+files.map(function(f){return f.name;}).join("、")):"まだ選ばれていません";
  document.getElementById("photoPreview").innerHTML=files.map(function(f){
   var u=URL.createObjectURL(f);photoUrls.push(u);
   return '<figure><img src="'+u+'" alt="選んだメニュー表の写真"><figcaption>'+esc(f.name)+'</figcaption></figure>';
  }).join("");
- document.getElementById("photoStatus").textContent=files.length?files.length+"枚をこの端末の中だけで表示しています。保存も送信もしていません。この無料体験では実際の読み取りはしません。下の確認画面は例です。":"写真はまだ選ばれていません。選んでも保存・送信されません。";
+ document.getElementById("photoStatus").textContent=files.length?files.length+"枚をこの端末の中だけで表示しています。保存も送信もしていません。この無料体験では実際の読み取りはしません。下の確認画面は例です。":(allFiles.length?"画像ではないファイル、または20MBを超える写真は使えません。写真を選び直してください。":"写真はまだ選ばれていません。選んでも保存・送信されません。");
 });
 document.getElementById("clearPhotoBtn").addEventListener("click",function(){
  photoUrls.forEach(function(u){URL.revokeObjectURL(u);});photoUrls=[];
- document.getElementById("menuPhoto").value="";document.getElementById("photoPreview").innerHTML="";
+ document.getElementById("menuPhoto").value="";document.getElementById("photoPreview").innerHTML="";var _mn=document.getElementById("menuPhotoName");if(_mn)_mn.textContent="まだ選ばれていません";
  document.getElementById("photoStatus").textContent="選んだ写真を消しました。保存も送信もしていません。";
 });
 document.getElementById("addCandidateBtn").addEventListener("click",function(){
  importCandidates.push({name:"",price:"",tax:"unknown",desc:"",confidence:"ambiguous",source:"自分で記入"});
- renderCandidates();if(typeof scheduleSave==="function")scheduleSave();
+ renderCandidates();if(typeof markDirty==="function")markDirty();
 });
 document.getElementById("compareImportBtn").addEventListener("click",function(){
  readMenu();
@@ -1252,17 +1305,22 @@ document.getElementById("approveImportBtn").addEventListener("click",function(){
   +candidateListHtml(waiting,"要確認・未承認（回答に使いません）");
   return;
  }
- approved.slice(0,menuItems.length).forEach(function(c,i){
-  menuItems[i]={name:String(c.name).trim(),price:Number(c.price),desc:String(c.desc).trim(),descEn:menuItems[i].descEn||""};
+ approved.forEach(function(c){
+  var name=String(c.name).trim();
+  var idx=menuItems.findIndex(function(m){return m.name===name;});
+  var item={name:name,price:Number(c.price),desc:String(c.desc).trim(),descEn:idx>=0?(menuItems[idx].descEn||""):""};
+  if(idx>=0)menuItems[idx]=item;else menuItems.push(item);
  });
- renderMenu();if(typeof scheduleSave==="function")scheduleSave();
- el.innerHTML='<p><strong>承認した物だけ価格表に入れました。</strong>この体験の価格表は3件まで表示します。有料版では承認した全件を入れます。</p>'
+ renderMenu();if(typeof markDirty==="function")markDirty();
+ el.innerHTML='<p><strong>承認した物だけ価格表に入れました。</strong>承認した全件を入れます。同じ名前の商品は新しい内容に置き換えます。</p>'
  +candidateListHtml(before,"取り込む前")
  +candidateListHtml(menuItems,"取り込んだ後（客への回答に使います）")
  +candidateListHtml(waiting,"要確認・未承認（価格表に入れず、回答にも使いません）");
 });
 document.getElementById("diagBtn").addEventListener("click",function(){
   var miss=num("missHours"),days=num("openDays"),per=num("perHour"),rate=num("convRate")/100,spend=num("avgSpend"),party=num("avgParty");
+  var _el=document.getElementById("diagResult");
+  if(!(miss>=0&&miss<=24&&days>=1&&days<=31&&per>=0&&rate>=0&&rate<=1&&spend>=0&&party>=1)){_el.style.display="block";_el.innerHTML="<p><strong>入力を直してください。</strong>出られない時間は0〜24時間、営業日数は1〜31日、割合は0〜100%、平均人数は1人以上です。</p>";return;}
   var rec=miss*days*per*rate;
   var sales=rec*spend*party;
   var el=document.getElementById("diagResult");el.style.display="block";
@@ -1275,16 +1333,28 @@ var SAVE_FIELD_IDS=["shopName","setupComplete","open","close","closedDay","seats
 var staffMembers=[];
 var saveTimer=null;
 var saveDisabled=false;
-var INITIAL_FIELDS=null;
-function captureInitialFields(){
-  INITIAL_FIELDS={};
-  SAVE_FIELD_IDS.forEach(function(id){var el=document.getElementById(id);if(el)INITIAL_FIELDS[id]={value:el.value,checked:!!el.checked};});
-}
+var INITIAL_FIELDS={"shopName":{"value":"","checked":false},"setupComplete":{"value":"no","checked":false},"open":{"value":"17:00","checked":false},"close":{"value":"23:00","checked":false},"closedDay":{"value":"3","checked":false},"seats":{"value":"12","checked":false},"slotMin":{"value":"60","checked":false},"maxParty":{"value":"6","checked":false},"course":{"value":"standard","checked":false},"blackStart":{"value":"21:00","checked":false},"blackEnd":{"value":"22:00","checked":false},"lastAccept":{"value":"60","checked":false},"courseMin":{"value":"1","checked":false},"cancelHours":{"value":"24","checked":false},"tone":{"value":"polite","checked":false},"langJa":{"value":"on","checked":true},"langEn":{"value":"on","checked":true},"langZhHans":{"value":"on","checked":false},"langZhHant":{"value":"on","checked":false},"langKo":{"value":"on","checked":false},"langTh":{"value":"on","checked":false},"langVi":{"value":"on","checked":false},"langId":{"value":"on","checked":false},"langEs":{"value":"on","checked":false},"langFr":{"value":"on","checked":false},"langDe":{"value":"on","checked":false},"langPt":{"value":"on","checked":false},"allergyHandoff":{"value":"on","checked":true},"shopType":{"value":"food","checked":false},"privateMin":{"value":"4","checked":false},"courseLead":{"value":"2","checked":false},"parking":{"value":"店の前に3台あります","checked":false},"payment":{"value":"現金とカードが使えます","checked":false},"childrenOk":{"value":"on","checked":true},"petsOk":{"value":"on","checked":false},"byobOk":{"value":"on","checked":false},"faqQ":{"value":"駐車場はありますか","checked":false},"faqA":{"value":"店の前に3台あります","checked":false},"exceptionNote":{"value":"大人数は希望受付にして店が確認","checked":false},"shopPhrase":{"value":"いつもありがとうございます","checked":false},"voiceType":{"value":"politeFemale","checked":false},"voicePace":{"value":"normal","checked":false},"voiceLang":{"value":"ja-JP","checked":false},"voiceShopPhrase":{"value":"on","checked":true},"voiceShort":{"value":"on","checked":true},"voicePause":{"value":"on","checked":true},"voiceSample":{"value":"今夜7時、2名様ですね。お席、取れました。","checked":false},"seatCounter":{"value":"6","checked":false},"seatTable":{"value":"12","checked":false},"seatPrivate":{"value":"8","checked":false},"counterMax":{"value":"2","checked":false},"importMethod":{"value":"photo","checked":false},"promoType":{"value":"vacancy","checked":false},"promoItem":{"value":"0","checked":false},"promoVacancy":{"value":"本日19時から空きがあります","checked":false},"missHours":{"value":"3","checked":false},"openDays":{"value":"25","checked":false},"perHour":{"value":"1","checked":false},"convRate":{"value":"40","checked":false},"avgSpend":{"value":"4500","checked":false},"avgParty":{"value":"2.5","checked":false},"rolePreview":{"value":"owner","checked":false},"checkStep1":{"value":"on","checked":false},"checkStep2":{"value":"on","checked":false},"checkStep3":{"value":"on","checked":false},"checkStep4":{"value":"on","checked":false},"checkStep5":{"value":"on","checked":false},"checkStep6":{"value":"on","checked":false},"checkStep7":{"value":"on","checked":false}};
+var INITIAL_MENU=JSON.parse(JSON.stringify(menuItems));
+var INITIAL_CANDIDATES=JSON.parse(JSON.stringify(importCandidates));
+function captureInitialFields(){/* 初期値は画面の復元値ではなく、決まった初期設定を使う */}
 function resetToInitial(){
-  if(!INITIAL_FIELDS)return;
   SAVE_FIELD_IDS.forEach(function(id){var el=document.getElementById(id),v=INITIAL_FIELDS[id];if(!el||!v)return;if(el.type==="checkbox")el.checked=!!v.checked;else el.value=v.value;});
   staffMembers=[];
-  try{renderMenu();renderLayout();renderCandidates();renderStaff();renderRolePreview();}catch(e){}
+  menuItems=JSON.parse(JSON.stringify(INITIAL_MENU));
+  importCandidates=JSON.parse(JSON.stringify(INITIAL_CANDIDATES));
+  bookings=[];seq=0;
+  ["staffName","demoEmail","demoPw","demoLoginEmail","demoLoginPw","demoCode","demoOldPw","demoNewPw"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});
+  var vc=document.getElementById("voiceConsent");if(vc)vc.checked=false;
+  ["result","promoResult","diagResult","importCompare","voiceResult","demoSignupResult","demoLoginResult","demoChangeResult","accountFlowResult"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.display="none";el.innerHTML="";}});
+  var mp=document.getElementById("menuPhoto");if(mp)mp.value="";
+  var mn=document.getElementById("menuPhotoName");if(mn)mn.textContent="まだ選ばれていません";
+  var pp=document.getElementById("photoPreview");if(pp)pp.innerHTML="";
+  var ps=document.getElementById("photoStatus");if(ps)ps.textContent="写真はまだ選ばれていません。選んでも保存・送信されません。";
+  var im=document.getElementById("importSettingsFile");if(im)im.value="";
+  var imn=document.getElementById("importSettingsName");if(imn)imn.textContent="まだ選ばれていません";
+  document.getElementById("photoImportPanel").style.display="block";
+  document.getElementById("manualImportPanel").style.display="none";
+  try{renderMenu();renderLayout();renderCandidates();renderStaff();renderRolePreview();renderBookings();}catch(e){}
   if(typeof updateDashboard==="function")updateDashboard();
 }
 function saveStatus(message,warn){
@@ -1315,6 +1385,7 @@ function collectSavedData(){
 function cleanText(v,max){return String(v==null?"":v).slice(0,max||500);}
 function applySavedData(data,sourceLabel){
   if(!data||data.app!=="torikoboshi-recovery-ai"||data.version!==1||!data.fields)throw new Error("このツールの設定ファイルではありません");
+  resetToInitial();
   SAVE_FIELD_IDS.forEach(function(id){
     var el=document.getElementById(id),saved=data.fields[id];
     if(!el||!saved)return;
@@ -1334,7 +1405,7 @@ function applySavedData(data,sourceLabel){
         tax:["unknown","included","excluded"].indexOf(c&&c.tax)>=0?c.tax:"unknown",
         desc:cleanText(c&&c.desc,1000),
         confidence:(c&&c.confidence)==="exact"?"exact":"ambiguous",
-        source:cleanText(c&&c.source,100)||"保存した候補"
+        source:cleanText(c&&c.source,100)||"保存した候補",approved:!!(c&&c.approved)
       };
     });
   }
@@ -1365,12 +1436,25 @@ function saveSettingsNow(reason){
     return false;
   }
 }
+var savePending=false;
 function scheduleSave(){
   if(saveDisabled)return;
+  savePending=true;
   saveStatus("変更があります。自動保存しています…",true);
   clearTimeout(saveTimer);
-  saveTimer=setTimeout(function(){saveSettingsNow("auto");},350);
+  saveTimer=setTimeout(function(){savePending=false;saveSettingsNow("auto");},350);
 }
+function markDirty(){
+  if(saveDisabled){saveDisabled=false;var dr=document.getElementById("deleteResult");if(dr)dr.style.display="none";}
+  scheduleSave();
+}
+window.addEventListener("pagehide",function(){if(savePending&&!saveDisabled){clearTimeout(saveTimer);savePending=false;saveSettingsNow("auto");}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&savePending&&!saveDisabled){clearTimeout(saveTimer);savePending=false;saveSettingsNow("auto");}});
+window.addEventListener("storage",function(ev){
+  if(ev.key!==SAVE_KEY)return;
+  if(ev.newValue===null){saveDisabled=true;clearTimeout(saveTimer);savePending=false;resetToInitial();saveStatus("別の画面で保存が消されたため、この画面も初期設定に戻しました。次に設定を変えるまで自動保存しません。",true);}
+  else saveStatus("別の画面で設定が保存されました。古い設定で上書きしないよう、開き直して確認してください。",true);
+});
 function loadSavedSettings(){
   if(!INITIAL_FIELDS)captureInitialFields();
   if(!storageAvailable()){
@@ -1406,7 +1490,7 @@ function renderStaff(){
   Array.prototype.forEach.call(el.querySelectorAll("[data-remove-staff]"),function(btn){
     btn.addEventListener("click",function(){
       staffMembers.splice(Number(btn.getAttribute("data-remove-staff")),1);
-      renderStaff();scheduleSave();
+      renderStaff();markDirty();
     });
   });
 }
@@ -1420,13 +1504,23 @@ document.addEventListener("change",function(ev){
   var t=ev.target;
   if(!t)return;
   if(t.id==="rolePreview")renderRolePreview();
-  if(SAVE_FIELD_IDS.indexOf(t.id)>=0||t.hasAttribute("data-cand"))scheduleSave();
+  if(SAVE_FIELD_IDS.indexOf(t.id)>=0||t.hasAttribute("data-cand"))markDirty();
 });
 document.getElementById("saveNowBtn").addEventListener("click",function(){saveDisabled=false;var dr=document.getElementById("deleteResult");if(dr)dr.style.display="none";saveSettingsNow("manual");});
 document.getElementById("restoreSavedBtn").addEventListener("click",loadSavedSettings);
 document.getElementById("deleteSavedBtn").addEventListener("click",function(){
-  if(!window.confirm("この端末に保存した店の設定を消しますか。消すと画面も初期設定に戻ります。"))return;
-  saveDisabled=true;
+  var c=document.getElementById("deleteConfirm");c.style.display="block";
+  var dr=document.getElementById("deleteResult");dr.style.display="none";
+  c.scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("deleteConfirmYes").focus();
+});
+document.getElementById("deleteConfirmNo").addEventListener("click",function(){
+  document.getElementById("deleteConfirm").style.display="none";
+  saveStatus("保存の削除をやめました。設定はそのまま保存されています。");
+});
+document.getElementById("deleteConfirmYes").addEventListener("click",function(){
+  document.getElementById("deleteConfirm").style.display="none";
+  saveDisabled=true;savePending=false;
   clearTimeout(saveTimer);saveTimer=null;
   var removed=false;
   try{localStorage.removeItem(SAVE_KEY);removed=(localStorage.getItem(SAVE_KEY)===null);}catch(e){}
@@ -1434,7 +1528,8 @@ document.getElementById("deleteSavedBtn").addEventListener("click",function(){
   var msg=removed?"✓ この端末の保存を消しました。画面は初期設定に戻っています。次に設定を変えるまで、自動保存はしません。":"保存を消せたか確認できませんでした。ブラウザの保存データを消してください。";
   saveStatus(msg,!removed);
   var dr=document.getElementById("deleteResult");
-  if(dr){dr.textContent=msg;dr.style.display="block";dr.className="saveStatus"+(removed?"":" warn");}
+  dr.textContent=msg;dr.style.display="block";dr.className="saveStatus"+(removed?"":" warn");
+  dr.scrollIntoView({behavior:"smooth",block:"center"});
 });
 document.getElementById("exportSettingsBtn").addEventListener("click",function(){
   var data=collectSavedData();
@@ -1448,17 +1543,20 @@ document.getElementById("exportSettingsBtn").addEventListener("click",function()
 });
 document.getElementById("importSettingsFile").addEventListener("change",function(ev){
   var file=ev.target.files&&ev.target.files[0];
-  if(!file)return;
-  if(!window.confirm("選んだ控えファイルの設定で、今の画面の設定を入れ替えますか。")){ev.target.value="";return;}
+  var nameEl=document.getElementById("importSettingsName");
+  if(!file){if(nameEl)nameEl.textContent="まだ選ばれていません";return;}
+  if(nameEl)nameEl.textContent="選んだファイル："+file.name;
+  if(file.size>1024*1024){saveStatus("控えファイルが大きすぎます。このツールで書き出したファイルを選んでください。",true);return;}
   var reader=new FileReader();
   reader.onload=function(){
     try{
+      saveDisabled=false;
       applySavedData(JSON.parse(String(reader.result||"")),"設定の控えから戻しました");
       saveSettingsNow("import");
+      if(nameEl)nameEl.textContent="選んだファイル："+file.name+"（戻しました）";
     }catch(e){
       saveStatus("控えファイルを読めませんでした。このツールで書き出したファイルを選んでください。",true);
     }
-    ev.target.value="";
   };
   reader.readAsText(file);
 });
@@ -1476,7 +1574,7 @@ document.getElementById("addStaffBtn").addEventListener("click",function(){
   if(!name){saveStatus("スタッフ表示名を入れてください。個人名やメールアドレスは入れないでください。",true);return;}
   staffMembers.push({name:name.slice(0,100),role:val("staffRole")});
   document.getElementById("staffName").value="";
-  renderStaff();scheduleSave();
+  renderStaff();markDirty();
 });
 renderStaff();renderRolePreview();loadSavedSettings();
 
@@ -1497,7 +1595,15 @@ function updateDashboard(){
 }
 var finishBtn=document.getElementById("finishSetupBtn");
 if(finishBtn)finishBtn.addEventListener("click",function(){
-  ["checkStep1","checkStep2","checkStep3","checkStep4","checkStep5","checkStep6","checkStep7"].forEach(function(id){document.getElementById(id).checked=true;});
+  var ids=["checkStep1","checkStep2","checkStep3","checkStep4","checkStep5","checkStep6","checkStep7"];
+  var remain=ids.filter(function(id){return !document.getElementById(id).checked;});
+  updateDashboard();
+  if(remain.length){
+    var t=document.getElementById("setupProgressText");
+    if(t)t.textContent="まだ終わっていない項目があります。残りはチェック"+remain.map(function(id){return id.replace("checkStep","");}).join("・")+"番です。終えた項目だけにチェックを入れてください。";
+    document.getElementById("accountSave").scrollIntoView({behavior:"smooth"});
+    return;
+  }
   document.getElementById("setupComplete").value="yes";
   document.getElementById("setupComplete").dispatchEvent(new Event("change",{bubbles:true}));
   updateDashboard();
