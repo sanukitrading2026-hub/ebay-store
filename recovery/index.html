@@ -543,11 +543,11 @@ body{overflow-wrap:break-word}.result,.saveStatus,.fileName{overflow-wrap:anywhe
 <div class="kpi">
 <div class="box"><div class="l">今日の予約</div><div class="n" id="dashToday">3件</div></div>
 <div class="box"><div class="l">回収できた予約（今月）</div><div class="n">3件</div></div>
-<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">27,000円</div><div class="sub">3件 × 平均客単価4,500円 × 2人。4,500円は価格表の通常コースと診断の平均客単価に合わせた例です。仮定の計算で、売上を保証しません。</div></div>
+<div class="box"><div class="l">見込み売上（今月・仮定）</div><div class="n">33,750円</div><div class="sub">3件 × 平均客単価4,500円 × 平均人数2.5人。4,500円は価格表の通常コースと診断の平均客単価に、2.5人は診断の平均人数に合わせた例です。仮定の計算で、売上を保証しません。</div></div>
 </div>
 <div class="dashCols">
 <div class="timeBox"><h3 style="margin-top:0">今日の予約（時間順）</h3>
-<ul id="dashBookings"><li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li></ul></div>
+<ul id="dashBookings"><li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　4名様　個室（例）</li></ul></div>
 <div class="actionBox"><h3 style="margin-top:0">今月の数字（例）</h3>
 <table>
 <tr><td>希望受付</td><td>5件（確認待ち2件）</td></tr>
@@ -556,7 +556,7 @@ body{overflow-wrap:break-word}.result,.saveStatus,.fileName{overflow-wrap:anywhe
 </table>
 <p id="dashShop" class="small"></p>
 </div></div>
-<p class="small">上の数字カードと予約は見え方の例です。客側の体験で予約を確定すると、今日の予約に体験分が増えます。見込み売上の平均客単価4,500円は、価格表の通常コース4,500円と診断の平均客単価4,500円に合わせています。</p>
+<p class="small">上の数字カードと予約は見え方の例です。客側の体験で予約を確定すると、今日の予約に体験分が増えます。見込み売上の平均客単価4,500円は価格表の通常コース4,500円と診断の平均客単価4,500円に、平均人数2.5人は診断の平均人数2.5人に合わせています（3件×4,500円×2.5人＝33,750円）。</p>
 <div class="btnRow"><a class="linkBtn" href="#accountSave">設定に戻る</a><a class="linkBtn" href="#m-dashboard">ダッシュボードの見方（マニュアル）</a></div>
 </div>
 
@@ -1099,7 +1099,7 @@ window.cancelBooking=function(i){bookings.splice(i,1);renderBookings();};
 function renderBookings(){
   var dashList=document.getElementById("dashBookings");
   if(dashList){
-    dashList.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　2名様　個室（例）</li>"+bookings.map(function(b){return "<li>"+esc(b.date)+"　"+toTime(b.slot)+"　"+b.party+"名様　確認番号"+esc(b.code)+"（体験で確定）</li>";}).join("");
+    dashList.innerHTML="<li>18:00　2名様　カウンター（例）</li><li>19:00　4名様　テーブル（例）</li><li>20:30　4名様　個室（例）</li>"+bookings.map(function(b){return "<li>"+esc(b.date)+"　"+toTime(b.slot)+"　"+b.party+"名様　確認番号"+esc(b.code)+"（体験で確定）</li>";}).join("");
     var _n=new Date();var _today=_n.getFullYear()+"-"+String(_n.getMonth()+1).padStart(2,"0")+"-"+String(_n.getDate()).padStart(2,"0");
     var dashToday=document.getElementById("dashToday");if(dashToday)dashToday.textContent=(3+bookings.filter(function(b){return b.date===_today;}).length)+"件";
   }
