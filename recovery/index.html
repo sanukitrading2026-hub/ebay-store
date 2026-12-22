@@ -102,19 +102,25 @@ summary{font-weight:900;cursor:pointer;font-size:1.02rem}
 textarea.out{min-height:130px}
 footer{color:var(--muted);font-size:.85rem;padding:26px 2px}
 .back-row{margin:0 0 16px}
-.bottom-nav{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:rgba(255,252,248,.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 16px 38px rgba(72,8,24,.24);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav-wrap{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:50}
+.bottom-nav-hint{display:flex;justify-content:flex-end;margin:0 4px 6px;pointer-events:none}
+.bottom-nav-hint span{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(92deg,var(--red),var(--red2));color:#fff;font-weight:900;font-size:.78rem;line-height:1;padding:7px 12px;border-radius:999px;box-shadow:0 8px 18px rgba(200,16,46,.34)}
+.bottom-nav-hint .bottom-nav-arrow{font-size:1rem;padding:0;background:none;box-shadow:none;animation:navArrow 1.2s ease-in-out infinite}
+@keyframes navArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.bottom-nav{display:none;background:rgba(255,252,248,.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 16px 38px rgba(72,8,24,.24);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .bottom-nav::-webkit-scrollbar{display:none}
 .bottom-nav button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;background:transparent;border:2px solid transparent;font-weight:900;font-size:.78rem;line-height:1.25;color:var(--muted);padding:7px 12px;border-radius:16px;cursor:pointer;min-width:76px}
 .bottom-nav button .ico{font-size:1.15rem;line-height:1}
 .bottom-nav button.active{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(200,16,46,.34)}
 @media(max-width:860px){
  .sidebar{display:none}
- .main{padding:0 14px 142px}
+ .main{padding:0 14px 172px}
  body{font-size:16.5px}
  .topbar{top:10px;border-radius:18px;padding:12px 16px}
  .card{padding:20px 18px;border-radius:22px}
  .alert{padding:22px 20px;border-radius:24px}
  .alert .big{font-size:1.7rem}.kpi .n{font-size:2.2rem}
+ .bottom-nav-wrap{display:block}
  .bottom-nav{display:flex}
  .stack-table thead{display:none}
  .stack-table,.stack-table tbody,.stack-table tr,.stack-table td{display:block;width:100%}
@@ -384,7 +390,7 @@ footer{color:var(--muted);font-size:.85rem;padding:26px 2px}
  <footer>取りこぼし回収AI 無料テスト　有料版案 月額4,980円＋回収予約1件300円（準備中・申込と決済は受け付けていません）　<a href="https://sanukitrading2026-hub.github.io/ebay-store/recovery-home/">専用ホームページ</a></footer>
 </div>
 </div>
-<nav class="bottom-nav" id="bottomNav" aria-label="管理メニュー"></nav>
+<div class="bottom-nav-wrap"><div class="bottom-nav-hint" id="bottomNavHint" aria-hidden="true"><span><span id="bottomNavHintText">メニューは横に送れます</span><span class="bottom-nav-arrow" id="bottomNavArrow">›</span></span></div><nav class="bottom-nav" id="bottomNav" aria-label="管理メニュー（横に送れます）"></nav></div>
 <script>
 "use strict";
 var LANGS=[["ja","日本語"],["en","英語"],["zh-CN","中国語（簡体）"],["zh-TW","中国語（繁体）"],["ko","韓国語"],["th","タイ語"],["vi","ベトナム語"],["id","インドネシア語"],["es","スペイン語"],["fr","フランス語"],["de","ドイツ語"],["pt","ポルトガル語"]];
@@ -401,7 +407,7 @@ function defaults(){return{
  voice:{kind:"preset-woman",lang:"ja",speed:1,pause:400,pitch:1,consent:false},
  staff:[{name:"店長",role:"店長（全部）"}],
  bookings:[],hopes:[],seq:1,guestDone:false,voiceDone:false,done:{basic:false,langs:false,layout:false,menu:false,rules:false}};}
-var S=defaults(), saveDisabled=false, saveTimer=null, account=null;
+var S=defaults(), saveDisabled=false, saveTimer=null, account=null, dirty=false;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){return Number(n).toLocaleString("ja-JP")}
@@ -414,12 +420,25 @@ function buildNav(){
  $("bottomNav").innerHTML=VIEWS.map(function(v){return '<button type="button" data-view="'+v[0]+'"><span class="ico" aria-hidden="true">'+v[2]+'</span><span>'+v[1]+"</span></button>"}).join("");
  document.querySelectorAll("[data-view]").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.view)})});
  document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.goto)})});
+ var bn=$("bottomNav");if(bn)bn.addEventListener("scroll",updateBottomNavHint);
+ window.addEventListener("resize",updateBottomNavHint);
+ updateBottomNavHint();
+}
+function updateBottomNavHint(){
+ var bn=$("bottomNav"),hint=$("bottomNavHint");if(!bn||!hint)return;
+ var overflow=bn.scrollWidth>bn.clientWidth+4;
+ hint.style.visibility=overflow?"visible":"hidden";
+ if(!overflow)return;
+ var atEnd=bn.scrollLeft+bn.clientWidth>=bn.scrollWidth-4;
+ $("bottomNavHintText").textContent=atEnd?"メニューは横に戻せます":"メニューは横に送れます";
+ $("bottomNavArrow").textContent=atEnd?"‹":"›";
 }
 function showView(name){
  VIEWS.forEach(function(v){$("view-"+v[0]).classList.toggle("active",v[0]===name)});
  document.querySelectorAll("[data-view]").forEach(function(b){var on=b.dataset.view===name;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  var activeBottom=document.querySelector('.bottom-nav button[data-view="'+name+'"]');
  if(activeBottom&&activeBottom.scrollIntoView)activeBottom.scrollIntoView({block:"nearest",inline:"center"});
+ setTimeout(updateBottomNavHint,350);
  var t=VIEWS.filter(function(v){return v[0]===name})[0];
  $("viewTitle").textContent=t?t[1]:"";
  if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
@@ -446,14 +465,14 @@ function apply(){
 }
 function saveNow(){
  if(saveDisabled)return;collect();
- try{localStorage.setItem(KEY,JSON.stringify(S));
+ try{localStorage.setItem(KEY,JSON.stringify(S));dirty=false;
   var t=new Date().toLocaleString("ja-JP");
   $("saveStatus").textContent="保存しました（"+t+"）";
   $("saveInfo").textContent="このブラウザの中に保存しました（保存日時："+t+"）。閉じて開き直しても戻ります。";
  }catch(e){$("saveStatus").textContent="保存できませんでした";}
  renderAll();
 }
-function scheduleSave(){if(saveDisabled)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,400)}
+function scheduleSave(){if(saveDisabled)return;dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,400)}
 function normalizeDone(d,base){
  if(d&&d.done){base.done=Object.assign({basic:false,langs:false,layout:false,menu:false,rules:false},d.done);return}
  var def=defaults();
@@ -466,8 +485,9 @@ function normalizeDone(d,base){
 function load(){
  try{var raw=localStorage.getItem(KEY);
   if(raw){var d=JSON.parse(raw);var base=defaults();
-   Object.keys(base).forEach(function(k){if(d[k]!==undefined)base[k]=d[k]});normalizeDone(d,base);S=base;
-   $("saveStatus").textContent="保存した設定を読み込みました";}
+   Object.keys(base).forEach(function(k){if(d[k]!==undefined)base[k]=d[k]});normalizeDone(d,base);
+   if(JSON.stringify(base)===JSON.stringify(defaults())){try{localStorage.removeItem(KEY)}catch(e2){}S=defaults();}
+   else{S=base;$("saveStatus").textContent="保存した設定を読み込みました";}}
  }catch(e){}
  apply();
 }
@@ -716,7 +736,7 @@ function init(){
  $("deleteBtn").addEventListener("click",function(){$("deleteConfirm").classList.add("show");$("deleteMsg").textContent=""});
  $("deleteNoBtn").addEventListener("click",function(){$("deleteConfirm").classList.remove("show")});
  $("deleteYesBtn").addEventListener("click",function(){
-  clearTimeout(saveTimer);saveDisabled=true;
+  clearTimeout(saveTimer);saveDisabled=true;dirty=false;
   try{localStorage.removeItem(KEY)}catch(e){}
   S=defaults();account=null;apply();
   ["suEmail","suPass","liEmail","liPass","liCode","cpCurrent","cpNew","photoName","importName"].forEach(function(id){var el=$(id);if(el)el.value=""});
@@ -797,7 +817,7 @@ function init(){
   var n=$("staffName").value.trim();if(!n)return;
   S.staff.push({name:n,role:$("staffRole").value});$("staffName").value="";saveDisabled=false;saveNow();
  });
- window.addEventListener("beforeunload",function(){if(!saveDisabled){collect();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}});
+ window.addEventListener("beforeunload",function(){if(dirty&&!saveDisabled){collect();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}});
 }
 document.addEventListener("DOMContentLoaded",init);
 </script>
