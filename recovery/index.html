@@ -50,6 +50,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>店ごとの決まりを育てられます。要求事項や店のやり方を追加して、テストしてから使います</li>
 <li>回収予約数と見込み売上を、毎月数字で出します</li>
 <li>現場対応トレーニングと、使い方マニュアルが付きます</li>
+<li>対応する声も選べます。規定の声か、本人の同意がある店の人の声です。文も声も、短く自然でAI感のない形にします</li>
 <li>クレームが来ない作りです。確定できない予約は約束せず、希望受付にします</li>
 </ul>
 </div>
@@ -104,6 +105,67 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <div><label>例外対応（例：大人数は希望受付）</label><input type="text" id="exceptionNote" value="大人数は希望受付にして店が確認"></div>
 <div><label>店の言い方（例：いつもありがとうございます）</label><input type="text" id="shopPhrase" value="いつもありがとうございます"></div>
 </div>
+</div>
+
+
+<div class="card" id="voice">
+<h2>対応する声の設定（体験）</h2>
+<p>声は2つから選べます。ツールに入っている規定の声か、店の人の実際の声です。実際の声は、本人が短い文を少し話すだけで、その声で対応マニュアルの文面を読み上げる形にします。</p>
+<p class="small">この体験ページでは録音しません。声の保存も送信もありません。規定の声のサンプルだけ、この端末の読み上げ機能で実際に聞けます。</p>
+<div class="grid">
+<div><label>声の種類</label><select id="voiceType">
+<option value="politeFemale">規定の声：丁寧な女性</option>
+<option value="calmMale">規定の声：落ち着いた男性</option>
+<option value="bright">規定の声：明るい声</option>
+<option value="shortVoice">規定の声：短く話す声</option>
+<option value="own">店の人の実際の声（本人の同意が必須）</option>
+</select></div>
+<div><label>話す速さと間</label><select id="voicePace">
+<option value="slow">ゆっくり、間を多めに</option>
+<option value="normal" selected>普通の速さ、自然な間</option>
+<option value="fast">短く、少し速めに</option>
+</select></div>
+<div><label>サンプルの言語</label><select id="voiceLang"><option value="ja-JP">日本語</option><option value="en-US">English</option></select></div>
+</div>
+<label class="check" style="margin-top:10px"><input type="checkbox" id="voiceShopPhrase" checked> 店の言い方を文の始めに入れる</label>
+<label class="check"><input type="checkbox" id="voiceShort" checked> 文を短くして、結論を先に言う</label>
+<label class="check"><input type="checkbox" id="voicePause" checked> 句読点で間を取る</label>
+<div style="margin-top:12px"><label>読み上げサンプルの文（変えられます）</label><input type="text" id="voiceSample" value="ありがとうございます。今夜7時、2名様で確定しました。確認番号はR0001です。"></div>
+<button id="voicePlayBtn">規定の声のサンプルを聞く</button>
+<button class="sub" id="voiceStopBtn">読み上げを止める</button>
+<div class="result wait" id="voiceResult"></div>
+<h3>店の人の実際の声にする流れ</h3>
+<ol>
+<li>声を使う本人が、自分の声を使うことに同意します。他人の声は使えません。</li>
+<li>本人が、次の短い読み上げ文を少し話します。長い録音はいりません。</li>
+<li>その声で、対応マニュアルの文面（予約確定、取れない場合の案内、代替時間の提案など）を読み上げます。</li>
+<li>店がサンプルを聞いて確認してから使い始めます。合わなければ規定の声に戻せます。</li>
+</ol>
+<p><strong>読み上げ文の例</strong></p>
+<ol>
+<li>「ありがとうございます。ご予約を承ります。希望の日時と人数を教えてください。」</li>
+<li>「申し訳ありません。その時間は満席です。代わりに7時なら取れます。」</li>
+<li>「希望を受け付けました。店で確認して連絡します。まだ確定ではありません。」</li>
+</ol>
+<label class="check"><input type="checkbox" id="voiceConsent"> 体験の確認：声を使うのは本人で、本人の同意がある場合だけにします（この体験では録音・保存・送信はしません）</label>
+<h3>客の性格・店の言葉遣いと声の組み合わせ</h3>
+<table>
+<tr><th>相手・設定</th><th>文と声の合わせ方</th></tr>
+<tr><td>急いでいる人／言葉遣い「短く」</td><td>結論だけ短く言い、間を少なく、少し速めに話します</td></tr>
+<tr><td>不安で何度も確認する人</td><td>ゆっくり話し、確定か希望受付かと確認番号をはっきり言います</td></tr>
+<tr><td>丁寧だが譲らない人</td><td>丁寧な声で、理由と代替時間を順番に言います</td></tr>
+<tr><td>外国人客</td><td>英語の声で、短い文に分けて話します</td></tr>
+<tr><td>言葉遣い「親しみ」</td><td>店の言い方を入れ、明るい声か店の人の声で話します</td></tr>
+</table>
+<h3>AI感を出さない決まり</h3>
+<ul>
+<li>文は短くします。結論を先に言い、長い説明を続けません。</li>
+<li>店の言い方を入れます。どの店でも同じ文にしません。</li>
+<li>句読点で間を取り、速すぎず、抑揚を付けすぎません。</li>
+<li>同じ言い回しを繰り返さず、確定・希望受付・取れない場合で言い方を変えます。</li>
+<li>分からないことは作らず、希望受付にして店へつなぎます。</li>
+</ul>
+<p class="small">ただし、AI音声であることは聞かれたら隠さず答えます。本人になりすます形にはしません。声のデータは契約中のみ保存し、解約したときと同意をやめたときに消します。削除は画面から申し込めます。</p>
 </div>
 
 <div class="card">
@@ -187,6 +249,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li><a href="#m-start">始め方</a></li>
 <li><a href="#m-settings">各設定項目の意味と入力例</a></li>
 <li><a href="#m-add">要求事項・店のやり方の追加方法</a></li>
+<li><a href="#m-voice">対応する声の設定方法</a></li>
 <li><a href="#m-guest">客側の使い方</a></li>
 <li><a href="#m-daily">毎日の確認方法</a></li>
 <li><a href="#m-trouble">困ったとき</a></li>
@@ -251,6 +314,54 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>効果を見ます。投稿ごとの表示、予約ページへの移動、回収予約数を毎月レポートで確認します。</li>
 </ol>
 <p>決まり：大量投稿と同じ文の繰り返しは禁止。誇張・作り話は禁止。価格は価格表と一致させ、PR表記が必要な場合は入れます。</p>
+
+
+<h3 id="m-voice">対応する声の設定方法</h3>
+<p>声は、規定の声と、店の人の実際の声から選べます。文も声もAI感を出さない形にします。ただしAI音声であることは聞かれたら隠さず、本人になりすます形にはしません。</p>
+<h4>規定の声にする手順</h4>
+<ol>
+<li>声の種類を選びます。丁寧な女性、落ち着いた男性、明るい声、短く話す声の4つです。</li>
+<li>話す速さと間を選びます。ゆっくり、普通、短く速めの3つです。</li>
+<li>「規定の声のサンプルを聞く」で聞きます。店の言葉遣いに合うか確認します。</li>
+<li>合わなければ声の種類と速さを変えて、もう一度聞きます。</li>
+</ol>
+<h4>店の人の実際の声にする手順</h4>
+<ol>
+<li>声を使う本人が同意します。本人の同意が必須で、他人の声は使えません。</li>
+<li>本人が短い読み上げ文を少し話します。読み上げ文の例は、声の設定欄にある3文です。長い録音はいりません。</li>
+<li>その声で対応マニュアルの文面を読み上げるサンプルを作ります。予約確定、取れない場合の案内、代替時間の提案、希望受付の案内です。</li>
+<li>本人がサンプルを聞いて確認します。合ったら使い始めます。合わなければ規定の声に戻します。</li>
+</ol>
+<h4>同意の取り方</h4>
+<ol>
+<li>声を使う本人に、自分の声で自動応対が話すこと、使う範囲はその店の予約対応だけであることを説明します。</li>
+<li>本人が画面で同意します。同意がない声は登録できません。</li>
+<li>同意をやめたいときは、画面から同意を取り消せます。取り消すとその声は使えなくなり、声のデータを消します。</li>
+</ol>
+<h4>声を変える・消す方法</h4>
+<ol>
+<li>声を変える：声の種類を選び直し、サンプルを聞いて確認してから切り替えます。</li>
+<li>声を消す：画面から削除を申し込みます。声のデータは契約中のみ保存し、解約したときと同意をやめたときに消します。</li>
+<li>削除が終わったら、その旨を表示します。消した声は戻せません。再び使う場合は、本人の同意と読み上げからやり直します。</li>
+</ol>
+<h4>AI感を出さない文と声の決まり</h4>
+<ul>
+<li>文は短く、結論を先に言います。長い説明や同じ言い回しの繰り返しをしません。</li>
+<li>店の言い方を文に入れます。店ごとに言い回しを変え、どの店でも同じ文にしません。</li>
+<li>句読点で間を取り、速すぎず、抑揚を付けすぎません。</li>
+<li>急ぐ人には短く速めに、不安な人にはゆっくり確認をはっきり、外国人客には英語で短い文に分けて話します。</li>
+<li>分からないことは作らず、希望受付にして店へつなぎます。</li>
+<li>AI音声であることは聞かれたら隠さず答えます。なりすましは禁止です。</li>
+</ul>
+<h4>声で困ったとき</h4>
+<table>
+<tr><th>困りごと</th><th>やること</th></tr>
+<tr><td>声が店に合わない</td><td>声の種類と速さを変え、サンプルを聞いて確認します。店の人の声が合わなければ規定の声に戻します。</td></tr>
+<tr><td>速すぎる・間が変</td><td>話す速さと間の設定を変え、句読点で間を取る設定を確認します。</td></tr>
+<tr><td>本人が声の使用をやめたい</td><td>画面から同意を取り消します。その声は使えなくなり、声のデータを消します。</td></tr>
+<tr><td>他人の声を使いたいと言われた</td><td>使えません。本人の同意がある声だけです。</td></tr>
+<tr><td>客に「本人の声か」と聞かれた</td><td>隠さず、自動応対の音声であることを答えます。</td></tr>
+</table>
 
 <h3>店に合ったツールに育てるやり方</h3>
 <p>勝手に覚えて間違える形にはしません。店が承認した物だけが増えます。</p>
@@ -351,6 +462,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <tr><th>返金</th><td>申込前に条件を大きく表示します。効果の保証はしません。</td></tr>
 <tr><th>個人情報</th><td>この体験の入力は保存・送信されません。有料版では予約に必要な最小限だけを扱い、保存期間と削除方法を申込前に明記します。削除は画面から申し込める形にします。</td></tr>
 <tr><th>AIであること</th><td>聞かれたら隠さず、自動応対であることを答えます。</td></tr>
+<tr><th>声のデータ</th><td>店の人の声は本人の同意が必須で、他人の声は使えません。契約中のみ保存し、解約したときと同意をやめたときに消します。削除は画面から申し込めます。この体験では録音・保存・送信はしません。</td></tr>
 </table>
 </div>
 
@@ -370,6 +482,8 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <dd>しません。店の設定に合わない場合は理由を明記して断り、代替時間を提案します。確定できない物は「希望受付」と明記します。</dd>
 <dt>アレルギーの判断はしますか</dt>
 <dd>しません。店へつないで、店が確認します。</dd>
+<dt>対応する声は選べますか</dt>
+<dd>選べます。規定の声（丁寧な女性、落ち着いた男性、明るい声、短く話す声）か、本人の同意がある店の人の実際の声です。実際の声は、本人が短い文を少し話すだけで、その声で対応マニュアルの文面を読み上げる形にします。他人の声は使えず、AI音声であることは聞かれたら隠しません。</dd>
 <dt>店ごとに設定を変えられますか</dt>
 <dd>営業時間、定休日、席数、時間枠、人数上限、コース、受け付けない時間、キャンセル条件、対応言語、言葉遣いを店ごとに変えられます。このページで実際に試せます。</dd>
 </dl>
@@ -537,6 +651,48 @@ document.getElementById("promoBtn").addEventListener("click",function(){
   var en=(type==="vacancy"?"Seats available today. ":type==="new"?"New menu item. ":"Seasonal item. ")+m.name+" "+m.price.toLocaleString()+" yen. "+m.descEn+" Book here: https://sanukitrading2026-hub.github.io/ebay-store/recovery/";
   var el=document.getElementById("promoResult");el.style.display="block";
   el.innerHTML="<p><strong>日本語：</strong>"+ja+"</p><p><strong>English：</strong>"+en+"</p><p class='small'>店が確認してから投稿してください。価格は価格表と一致しています。</p>";
+});
+
+document.getElementById("voiceStopBtn").addEventListener("click",function(){
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+});
+document.getElementById("voicePlayBtn").addEventListener("click",function(){
+  var el=document.getElementById("voiceResult");el.style.display="block";
+  var type=val("voiceType"),pace=val("voicePace"),lang=val("voiceLang");
+  var persona=val("persona"),tone=val("tone");
+  if(type==="own"&&!chk("voiceConsent")){
+    el.innerHTML="<p>店の人の実際の声は、本人の同意の確認が必要です。上の確認にチェックを入れてください。この体験では録音・保存・送信はしません。</p>";
+    return;
+  }
+  var text=val("voiceSample").trim();
+  if(!text){el.innerHTML="<p>読み上げサンプルの文を入れてください。</p>";return;}
+  if(lang==="en-US"&&text.indexOf("ありがとう")===0)text="Thank you. Your booking is confirmed for 7 p.m., 2 guests. Confirmation R0001.";
+  if(chk("voiceShopPhrase")&&lang==="ja-JP"&&text.indexOf(val("shopPhrase"))!==0)text=val("shopPhrase")+"。"+text;
+  var spoken=chk("voicePause")?text.replace(/。/g,"。 ").replace(/、/g,"、 "):text;
+  if(!window.speechSynthesis){
+    el.innerHTML="<p>この端末では読み上げ機能が使えません。読み上げ文："+text+"</p>";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(spoken);
+  u.lang=lang;
+  var rate=pace==="slow"?0.85:pace==="fast"?1.12:0.98;
+  var pitch=type==="politeFemale"?1.15:type==="calmMale"?0.8:type==="bright"?1.25:type==="shortVoice"?1.0:1.0;
+  if(persona==="hurry"||tone==="short")rate=Math.min(rate+0.12,1.3);
+  if(persona==="anxious")rate=Math.max(rate-0.12,0.7);
+  if(persona==="foreign"){u.lang="en-US";if(text.indexOf("ありがとう")>=0||text.indexOf("確定")>=0)spoken="Thank you. Your booking is confirmed. Confirmation R0001.";u.text=spoken;}
+  u.rate=rate;u.pitch=pitch;
+  var voices=window.speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(u.lang.slice(0,2))===0;});
+  var female=/female|woman|kyoko|haruka|nanami|ayumi|zira|samantha|google.*日本語/i;
+  var male=/male|man|otoya|ichiro|keita|david|daniel/i;
+  var picked=null;
+  if(type==="politeFemale"||type==="bright")picked=voices.filter(function(v){return female.test(v.name);})[0];
+  if(type==="calmMale")picked=voices.filter(function(v){return male.test(v.name);})[0];
+  if(!picked)picked=voices[0];
+  if(picked)u.voice=picked;
+  window.speechSynthesis.speak(u);
+  var label=type==="own"?"店の人の声の設定確認用に、規定の声でサンプルを読み上げています。この体験では録音・保存・送信はしていません。":"規定の声のサンプルを読み上げています。";
+  el.innerHTML="<p>"+label+"</p><p><strong>読み上げ文：</strong>"+u.text+"</p><p class='small'>速さ "+rate.toFixed(2)+"、相手 "+persona+"、言葉遣い "+tone+" に合わせて調整しました。端末にある声で読み上げるため、声の種類は端末により変わります。</p>";
 });
 document.getElementById("diagBtn").addEventListener("click",function(){
   var miss=num("missHours"),days=num("openDays"),per=num("perHour"),rate=num("convRate")/100,spend=num("avgSpend"),party=num("avgParty");
