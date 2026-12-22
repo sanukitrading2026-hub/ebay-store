@@ -32,7 +32,7 @@ button.sub{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
-.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
+.photoPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photoPreview figure{margin:0;max-width:180px}.photoPreview img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.photoPreview figcaption{font-size:.78rem;color:var(--sub);word-break:break-all}.warnTag{display:inline-block;background:#fdecec;color:#9b2226;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.okTag{display:inline-block;background:#e6f4ea;color:#137333;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
 </style>
 </head>
 <body>
@@ -51,6 +51,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>回収予約数と見込み売上を、毎月数字で出します</li>
 <li>現場対応トレーニングと、使い方マニュアルが付きます</li>
 <li>対応する声も選べます。規定の声か、本人の同意がある店の人の声です。文も声も、短く自然でAI感のない形にします</li>
+<li>メニュー表の写真から商品・価格・説明を取り込む方式と、自分で記入する方式の両方があります。100%正確な物だけ承認候補にし、少しでも曖昧な物は要確認にして自動で入れません</li>
 <li>クレームが来ない作りです。確定できない予約は約束せず、希望受付にします</li>
 </ul>
 </div>
@@ -182,6 +183,33 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <h3>商品・メニュー価格表と説明</h3>
 <div id="menuEditor"></div>
 <p class="small">説明にない材料・アレルギー情報は断定せず、店へつなぎます。価格表にない物は答えず、店へつなぎます。</p>
+<h3>商品・価格・説明の取り込み（2つの方式）</h3>
+<p><strong>決まり：100%正確に入った物だけを承認候補にします。</strong>価格の数字、税込・税別、商品名の一部、説明の欠けなど、少しでも曖昧な物は全て「要確認」にして、自動では価格表に入れません。要確認の物は店側の人が後で修正できます。承認した物だけが価格表に入り、客への回答に使われます。要確認のままの物は回答に使いません。</p>
+<div class="grid">
+<div><label>取り込み方式</label><select id="importMethod"><option value="photo">写真で取り込む方式</option><option value="manual">自分で記入する方式</option></select></div>
+</div>
+<div id="photoImportPanel">
+<h4>写真で取り込む方式</h4>
+<p class="small">有料版では、店のメニュー表の写真から商品名・価格・説明を読み取り、下の確認画面に一覧で出します。<strong>この無料体験では実際の読み取りはしません。</strong>写真はこの端末の中だけで表示し、保存も送信もしません。読み取ったふりはしません。下の一覧は、確認画面の形を示す例です。</p>
+<label>メニュー表の写真を選ぶ（複数枚可）</label>
+<input type="file" id="menuPhoto" accept="image/*" multiple>
+<button class="sub" id="clearPhotoBtn" type="button">選んだ写真を消す</button>
+<div id="photoPreview" class="photoPreview"></div>
+<div id="photoStatus" class="small">写真はまだ選ばれていません。選んでも保存・送信されません。</div>
+<p class="small"><strong>写真の撮り方：</strong>明るい場所で、メニュー表の正面から、全体が入るように撮ります。光の反射で文字が白くならないようにし、斜めから撮りません。メニューが多い店は、ページごとに分けて複数枚撮ります。人の顔、住所、電話番号など個人情報が写った写真は使わないでください。</p>
+</div>
+<div id="manualImportPanel" style="display:none">
+<h4>自分で記入する方式</h4>
+<p class="small">写真を使わず、店の人が商品名・価格・税込か税別か・説明を自分で記入できます。記入した物も、下の確認画面を通してから価格表に入れます。空欄や曖昧な所がある物は要確認のままです。</p>
+</div>
+<h4>読み取り・記入結果の確認画面（例）</h4>
+<p class="small">1つずつ確認してください。正確さが「100%正確」で、商品名・価格・税込価格・説明が全部入った物だけ、承認のチェックができます。要確認の物は、その場でも後でも直せます。直す前と直した後が分かるように、比較表示を出します。</p>
+<div id="importCandidates"></div>
+<button class="sub" id="addCandidateBtn" type="button">自分で記入する行を足す</button>
+<button class="sub" id="compareImportBtn" type="button">取り込む前と後を比べる</button>
+<button id="approveImportBtn" type="button">承認した物だけ価格表に入れる</button>
+<div class="result wait" id="importCompare"></div>
+<p class="small">価格が読めない物、税込・税別が分からない物、税別価格のままの物、商品名の一部が曖昧な物、説明が欠けた物は「要確認」です。店側の人が正しい内容に直し、正確さを「100%正確」にしてから承認してください。承認していない物と要確認の物は、価格表にも客への回答にも使いません。</p>
 </div>
 
 <div class="card">
@@ -249,6 +277,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li><a href="#m-start">始め方</a></li>
 <li><a href="#m-settings">各設定項目の意味と入力例</a></li>
 <li><a href="#m-add">要求事項・店のやり方の追加方法</a></li>
+<li><a href="#m-photo">メニュー写真・自分で記入の取り込み方法</a></li>
 <li><a href="#m-voice">対応する声の設定方法</a></li>
 <li><a href="#m-guest">客側の使い方</a></li>
 <li><a href="#m-daily">毎日の確認方法</a></li>
@@ -305,6 +334,37 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>予約一覧：確定した予約の時間、人数、席、確認番号が見えます。キャンセルすると空きに戻ります。</li>
 </ol>
 <p>各事業・店が、追加事項として自分で追加・変更できる形です。追加した内容が回答と判定に反映されます。</p>
+<h3 id="m-photo">メニュー写真・自分で記入の取り込み方法</h3>
+<p>商品・価格・説明の取り込みは、写真で取り込む方式と、店の人が自分で記入する方式の両方から選べます。どちらの方式でも、確認画面を通してから価格表に入れます。</p>
+<h4>写真で取り込む手順</h4>
+<ol>
+<li>メニュー表を明るい場所で、正面から、全体が入るように撮ります。反射で文字が白くならないようにします。</li>
+<li>メニューが多い場合は、ページごとに分けて複数枚撮ります。人の顔、住所、電話番号など個人情報が写った写真は使いません。</li>
+<li>写真を選びます。有料版では商品名・価格・説明を読み取り、確認画面に一覧で出します。この無料体験では実際の読み取りはせず、写真の保存も送信もしません。</li>
+<li>読み取り結果を1つずつ確認します。100%正確な物だけ承認候補です。</li>
+<li>少しでも曖昧な物は要確認です。店側の人が後で修正できます。修正前と修正後を比べてから承認します。</li>
+<li>承認した物だけ価格表に入ります。要確認のままの物は価格表に入らず、客への回答にも使いません。</li>
+</ol>
+<h4>自分で記入する手順</h4>
+<ol>
+<li>取り込み方式で「自分で記入する方式」を選びます。</li>
+<li>「自分で記入する行を足す」を押し、商品名・価格・税込か税別か・説明を書きます。</li>
+<li>書いた内容を1つずつ確認します。空欄や曖昧な所がある物は要確認のままです。</li>
+<li>全部正確に書けたら、正確さを「100%正確」にして承認します。</li>
+<li>承認した物だけ価格表に入ります。</li>
+</ol>
+<h4>要確認になる物と直し方</h4>
+<table>
+<tr><th>要確認になる場合</th><th>直し方</th></tr>
+<tr><td>価格の数字が読めない・曖昧</td><td>メニュー表を見て正しい価格を入れ直します</td></tr>
+<tr><td>税込・税別が分からない</td><td>店で確認し、税込価格を入れて「税込価格」と選びます</td></tr>
+<tr><td>税別価格のまま</td><td>税込価格に直してから承認します。勝手に税額を計算して入れません</td></tr>
+<tr><td>商品名の一部が曖昧・欠けている</td><td>正式な商品名に直します</td></tr>
+<tr><td>説明が欠けている</td><td>内容、材料、辛さ、量、おすすめなどを書き足します</td></tr>
+</table>
+<p>間違いに気付いたら、価格表に入れる前は確認画面で直します。入れた後に気付いたら、価格表の欄を直接直し、客側の体験で回答を試してから使います。要確認の物は、直して承認するまで回答に使いません。</p>
+<h4>写真の保存と削除</h4>
+<p>この無料体験では写真を保存も送信もしません。有料版では、読み取りと確認に必要な間だけ写真を扱い、確認が終わったら消す形を基本にします。保存期間と削除方法は申込前に明記し、画面から削除を申し込める形にし、解約時にも消します。個人情報が写った写真は使わず、写っていたら撮り直してください。</p>
 <h3>店の宣伝をSNSでする（追加事項）</h3>
 <ol>
 <li>宣伝の種類を選びます。空き枠、新メニュー、季節商品の3つです。</li>
@@ -427,6 +487,8 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <tr><td>客の希望が曖昧</td><td>確定せず希望受付にします。店が確認してから確定します。</td></tr>
 <tr><td>アレルギーの相談</td><td>AIは判断しません。希望受付にして店へつなぎます。</td></tr>
 <tr><td>通信が切れた</td><td>確定しません。希望受付として残し、店が確認します。</td></tr>
+<tr><td>メニュー写真が読み取れない</td><td>明るい場所で正面から全体を撮り直します。反射を避け、ページごとに分けて撮ります。それでも曖昧な物は要確認のままにし、自分で記入する方式で直します。</td></tr>
+<tr><td>価格や税込・税別が曖昧</td><td>自動で入れません。要確認として残し、店側の人が正しい税込価格に直してから承認します。</td></tr>
 <tr><td>料金・解約の質問</td><td>このページの料金・解約・返金の欄を見ます。解約は画面で即完了します。</td></tr>
 </table>
 <p>困ったときは、まずこのマニュアルとFAQを見ます。個別対応にしない作りにして、クレームを防ぎます。</p>
@@ -462,6 +524,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <tr><th>返金</th><td>申込前に条件を大きく表示します。効果の保証はしません。</td></tr>
 <tr><th>個人情報</th><td>この体験の入力は保存・送信されません。有料版では予約に必要な最小限だけを扱い、保存期間と削除方法を申込前に明記します。削除は画面から申し込める形にします。</td></tr>
 <tr><th>AIであること</th><td>聞かれたら隠さず、自動応対であることを答えます。</td></tr>
+<tr><th>メニュー写真</th><td>この体験では保存・送信しません。有料版では読み取りと確認に必要な間だけ扱い、確認が終わったら消す形を基本にします。保存期間と削除方法を申込前に明記し、画面から削除でき、解約時にも消します。個人情報が写った写真は使わないでください。</td></tr>
 <tr><th>声のデータ</th><td>店の人の声は本人の同意が必須で、他人の声は使えません。契約中のみ保存し、解約したときと同意をやめたときに消します。削除は画面から申し込めます。この体験では録音・保存・送信はしません。</td></tr>
 </table>
 </div>
@@ -693,6 +756,106 @@ document.getElementById("voicePlayBtn").addEventListener("click",function(){
   window.speechSynthesis.speak(u);
   var label=type==="own"?"店の人の声の設定確認用に、規定の声でサンプルを読み上げています。この体験では録音・保存・送信はしていません。":"規定の声のサンプルを読み上げています。";
   el.innerHTML="<p>"+label+"</p><p><strong>読み上げ文：</strong>"+u.text+"</p><p class='small'>速さ "+rate.toFixed(2)+"、相手 "+persona+"、言葉遣い "+tone+" に合わせて調整しました。端末にある声で読み上げるため、声の種類は端末により変わります。</p>";
+});
+
+var importCandidates=[
+ {name:"通常コース",price:4500,tax:"included",desc:"前菜、メイン、デザート。量は普通。辛さなし",confidence:"exact",source:"写真読み取りの例"},
+ {name:"本日のおすすめ",price:"",tax:"unknown",desc:"店がその日に決める一品",confidence:"ambiguous",source:"写真読み取りの例"},
+ {name:"ドリンクセット",price:1200,tax:"unknown",desc:"",confidence:"ambiguous",source:"写真読み取りの例"}
+];
+var photoUrls=[];
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function candidateReasons(c){
+ var r=[];
+ if(c.confidence!=="exact")r.push("正確さが100%ではありません");
+ if(!String(c.name||"").trim())r.push("商品名がありません");
+ if(!(Number(c.price)>0))r.push("価格が読めていません");
+ if(c.tax==="unknown")r.push("税込・税別が分かりません");
+ if(c.tax==="excluded")r.push("税別価格のままです。税込価格に直してください");
+ if(!String(c.desc||"").trim())r.push("説明が欠けています");
+ return r;
+}
+function renderCandidates(){
+ document.getElementById("importCandidates").innerHTML=importCandidates.map(function(c,i){
+  var reasons=candidateReasons(c);
+  var status=reasons.length?'<span class="warnTag">要確認</span> '+esc(reasons.join("／")):'<span class="okTag">承認候補</span> 100%正確です';
+  return '<div class="card" style="margin:10px 0;padding:14px"><p class="small">'+esc(c.source)+' '+(i+1)+'件目</p><div class="grid">'
+  +'<div><label>商品名</label><input type="text" data-cand="'+i+'" data-field="name" value="'+esc(c.name)+'"></div>'
+  +'<div><label>価格（円）</label><input type="number" min="0" data-cand="'+i+'" data-field="price" value="'+esc(c.price)+'"></div>'
+  +'<div><label>税込・税別</label><select data-cand="'+i+'" data-field="tax"><option value="unknown"'+(c.tax==="unknown"?" selected":"")+'>分からない（要確認）</option><option value="included"'+(c.tax==="included"?" selected":"")+'>税込価格</option><option value="excluded"'+(c.tax==="excluded"?" selected":"")+'>税別価格（要確認）</option></select></div>'
+  +'<div><label>正確さ</label><select data-cand="'+i+'" data-field="confidence"><option value="ambiguous"'+(c.confidence!=="exact"?" selected":"")+'>少しでも曖昧（要確認）</option><option value="exact"'+(c.confidence==="exact"?" selected":"")+'>100%正確</option></select></div>'
+  +'<div><label>説明</label><input type="text" data-cand="'+i+'" data-field="desc" value="'+esc(c.desc)+'"></div>'
+  +'</div><p id="candStatus'+i+'">'+status+'</p>'
+  +'<label class="check"><input type="checkbox" id="candApprove'+i+'" '+(reasons.length?"disabled":"")+'> この内容で承認する（承認した物だけ価格表に入ります）</label></div>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cand]"),function(el){
+  el.addEventListener("input",function(){
+   var i=Number(el.getAttribute("data-cand")),f=el.getAttribute("data-field");
+   importCandidates[i][f]=f==="price"?(el.value===""?"":Number(el.value)):el.value;
+   var reasons=candidateReasons(importCandidates[i]);
+   document.getElementById("candStatus"+i).innerHTML=reasons.length?'<span class="warnTag">要確認</span> '+esc(reasons.join("／")):'<span class="okTag">承認候補</span> 100%正確です';
+   var box=document.getElementById("candApprove"+i);box.disabled=!!reasons.length;if(reasons.length)box.checked=false;
+  });
+ });
+}
+function candidateListHtml(list,title){
+ return '<h4>'+title+'</h4>'+(list.length?'<ul>'+list.map(function(m){return '<li>'+esc(m.name)+' '+(Number(m.price)>0?Number(m.price).toLocaleString()+"円":"価格未確認")+'：'+esc(m.desc||"説明なし")+'</li>';}).join("")+'</ul>':'<p>ありません。</p>');
+}
+renderCandidates();
+document.getElementById("importMethod").addEventListener("change",function(){
+ var photo=val("importMethod")==="photo";
+ document.getElementById("photoImportPanel").style.display=photo?"block":"none";
+ document.getElementById("manualImportPanel").style.display=photo?"none":"block";
+});
+document.getElementById("menuPhoto").addEventListener("change",function(ev){
+ photoUrls.forEach(function(u){URL.revokeObjectURL(u);});photoUrls=[];
+ var files=Array.prototype.slice.call(ev.target.files||[]);
+ document.getElementById("photoPreview").innerHTML=files.map(function(f){
+  var u=URL.createObjectURL(f);photoUrls.push(u);
+  return '<figure><img src="'+u+'" alt="選んだメニュー表の写真"><figcaption>'+esc(f.name)+'</figcaption></figure>';
+ }).join("");
+ document.getElementById("photoStatus").textContent=files.length?files.length+"枚をこの端末の中だけで表示しています。保存も送信もしていません。この無料体験では実際の読み取りはしません。下の確認画面は例です。":"写真はまだ選ばれていません。選んでも保存・送信されません。";
+});
+document.getElementById("clearPhotoBtn").addEventListener("click",function(){
+ photoUrls.forEach(function(u){URL.revokeObjectURL(u);});photoUrls=[];
+ document.getElementById("menuPhoto").value="";document.getElementById("photoPreview").innerHTML="";
+ document.getElementById("photoStatus").textContent="選んだ写真を消しました。保存も送信もしていません。";
+});
+document.getElementById("addCandidateBtn").addEventListener("click",function(){
+ importCandidates.push({name:"",price:"",tax:"unknown",desc:"",confidence:"ambiguous",source:"自分で記入"});
+ renderCandidates();
+});
+document.getElementById("compareImportBtn").addEventListener("click",function(){
+ readMenu();
+ var el=document.getElementById("importCompare");el.style.display="block";
+ el.innerHTML='<p><strong>取り込む前と後の比較</strong></p>'
+ +candidateListHtml(menuItems,"今の価格表（取り込む前）")
+ +candidateListHtml(importCandidates,"確認画面の候補（取り込む後に入るのは、承認した100%正確な物だけ）")
+ +'<p class="small">要確認の物は価格表に入らず、客への回答にも使いません。店側の人が直してから承認できます。</p>';
+});
+document.getElementById("approveImportBtn").addEventListener("click",function(){
+ readMenu();
+ var before=menuItems.map(function(m){return Object.assign({},m);});
+ var approved=[],waiting=[];
+ importCandidates.forEach(function(c,i){
+  var box=document.getElementById("candApprove"+i);
+  if(box&&box.checked&&candidateReasons(c).length===0)approved.push(c);else waiting.push(c);
+ });
+ var el=document.getElementById("importCompare");el.style.display="block";
+ if(!approved.length){
+  el.innerHTML='<p><strong>承認された物がありません。</strong>100%正確で全部入った物にだけ承認のチェックができます。要確認の物は価格表に入れていません。</p>'
+  +candidateListHtml(before,"今の価格表（変わっていません）")
+  +candidateListHtml(waiting,"要確認・未承認（回答に使いません）");
+  return;
+ }
+ approved.slice(0,menuItems.length).forEach(function(c,i){
+  menuItems[i]={name:String(c.name).trim(),price:Number(c.price),desc:String(c.desc).trim(),descEn:menuItems[i].descEn||""};
+ });
+ renderMenu();
+ el.innerHTML='<p><strong>承認した物だけ価格表に入れました。</strong>この体験の価格表は3件まで表示します。有料版では承認した全件を入れます。</p>'
+ +candidateListHtml(before,"取り込む前")
+ +candidateListHtml(menuItems,"取り込んだ後（客への回答に使います）")
+ +candidateListHtml(waiting,"要確認・未承認（価格表に入れず、回答にも使いません）");
 });
 document.getElementById("diagBtn").addEventListener("click",function(){
   var miss=num("missHours"),days=num("openDays"),per=num("perHour"),rate=num("convRate")/100,spend=num("avgSpend"),party=num("avgParty");
