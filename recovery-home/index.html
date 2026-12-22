@@ -235,6 +235,14 @@ th{background:#b42318;color:#fff}
  .numbers{grid-template-columns:1fr}
 }
 
+
+/* 実画面指摘修正6（2026-12-22）：言葉の途中の改行を減らす */
+.phrase,.ph{display:inline-block;white-space:nowrap}
+body,p,li,td,.lead,.notice,.card,.reason,.painGrid div,.sceneCard figcaption,.langs,details{word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
+h1,h2,h3,.btn,.chip,.eyebrow,.assure span,.featList span,.point strong,.sceneCard strong,.number .big,.number .lab,.mock .t,.mock .b,th{word-break:keep-all;overflow-wrap:normal}
+h1,h2,h3,summary{text-wrap:balance}
+p,li,td,.lead,.notice{text-wrap:pretty}
+summary{word-break:auto-phrase;line-break:strict}
 </style>
 </head>
 <body>
@@ -245,7 +253,7 @@ th{background:#b42318;color:#fff}
 <div>
 <span class="eyebrow">飲食・美容・整体・宿泊向け</span>
 <h1><span class="ph">電話に</span><span class="ph">出られない</span><span class="ph">時間の予約、</span><span class="hl"><span class="ph">取りこぼして</span><span class="ph">いませんか。</span></span></h1>
-<p class="lead">閉まっている時間の予約希望をAIが12言語で受けて、回収できた金額を毎月数字で出します。店の決まり通りに「取れる・取れない・希望受付」を判定します。</p>
+<p class="lead"><span class="phrase">閉まっている時間の</span><span class="phrase">予約希望を</span><span class="phrase">AIが12言語で受けて、</span><span class="phrase">回収できた金額を</span><span class="phrase">毎月数字で出します。</span><span class="phrase">店の決まり通りに</span><span class="phrase">「取れる・取れない・</span><span class="phrase">希望受付」を</span><span class="phrase">判定します。</span></p>
 <div class="assure"><span>無料版は7日間</span><span>決済なし</span><span>設定は保存</span><span>12言語</span></div>
 <div class="cta"><a class="btn" href="https://recovery-ai.sanuki-trading2026.workers.dev/">無料版を始める（7日間）</a><a class="btn sub" href="#price">無料版と有料版の違い</a></div>
 <p class="priceLine">有料版案 <b>月額4,980円</b>＋回収予約1件300円（準備中）<span class="taxNote">税込・税別は申込開始時に明示します。</span></p>
