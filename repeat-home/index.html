@@ -21,6 +21,7 @@ h1{font-size:clamp(38px,6.4vw,66px);line-height:1.16;margin:16px 0 12px;font-wei
 .mock{background:rgba(255,255,255,.96);color:var(--ink);border-radius:22px;padding:20px 22px;margin-top:30px;box-shadow:0 16px 36px rgba(0,0,0,.20)}
 .mock h3{margin:0 0 12px;font-size:1rem}
 .mock .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.terms{background:#fff;color:var(--ink);border:3px solid #ffd166;border-radius:18px;padding:16px 20px;margin:18px 0;text-align:left}.terms ul{margin:8px 0 0}.terms li{margin:6px 0}
 .warn{background:#fdf0da;border:2px solid #e8b25c;border-radius:18px;padding:17px 20px;margin:20px 0}
 section{margin:40px 0}
 section>h2{font-size:1.7rem;font-weight:900;margin:0 0 8px;overflow-wrap:anywhere}
@@ -49,7 +50,14 @@ footer{color:var(--muted);font-size:.9rem;padding:30px 20px;max-width:1120px;mar
 <div class="hero"><span class="badge">無料診断 公開中</span>
 <h1>見つけてもらう。<br>また来てもらう。</h1>
 <p class="lead">AIで店を探す客に、店が承認した正しい情報を届ける。来てくれた客には、同意済みの人だけへ月2回まで、再来店の案内とクーポンを自動で作る。</p>
-<p class="price">有料版案：月額14,800円 <small>（税込・税別と返金条件は有料開始前に明示します）</small></p>
+<p class="price">有料版案：月額14,800円 <small>（現在、決済は受け付けていません）</small></p>
+<div class="terms"><strong>最初に確認してください</strong><ul>
+<li><strong>保証しません：</strong>AI検索などに必ず表示されること、客が来店すること、売上が増えることは保証しません。</li>
+<li><strong>決済は受け付けていません：</strong>現在は無料診断と無料申込だけです。お金はかかりません。有料版を始める時は、申込画面で料金（税込・税別）、支払方法、返金・解約条件を明示し、同意した店だけに課金します。</li>
+<li><strong>返金条件：</strong>表示されなかった、客が増えなかった、売上が増えなかったことを理由とする返金はしません。ただし、こちらの不具合でサービスが全く使えなかった期間、重複課金、誤課金は、確認できた分を返金します。</li>
+<li><strong>解約条件：</strong>有料版はいつでも解約を申し込めます。解約金はありません。解約した月の末日まで使え、翌月から課金しません。月の途中で解約しても日割り返金はしません。</li>
+</ul></div>
+
 <a class="btn" href="https://repeat-ai.sanuki-trading2026.workers.dev/">無料診断をする</a><a class="btn ghost" href="https://repeat-ai.sanuki-trading2026.workers.dev/">店のアカウントを作る</a>
 <div class="mock"><h3>ダッシュボード（記入例）</h3><div class="grid">
 <div class="card"><div class="num">42店</div><p>無料診断</p></div>
@@ -58,7 +66,7 @@ footer{color:var(--muted);font-size:.9rem;padding:30px 20px;max-width:1120px;mar
 <div class="card"><div class="num">85,000円</div><p>再来店売上</p></div>
 </div></div></div>
 
-<div class="warn"><strong>正直に書きます。</strong>AI検索に必ず表示される保証、来店の保証、売上の保証はありません。価格・営業時間は店が承認した情報だけを使います。案内は同意済みの客だけ、月2回まで、停止リンク必須です。</div>
+<div class="warn"><strong>正直に書きます。</strong>AI検索に必ず表示される保証、来店の保証、売上の保証はありません。現在、決済は受け付けていません。返金・解約条件は上の「最初に確認してください」のとおりです。価格・営業時間は店が承認した情報だけを使います。案内は同意済みの客だけ、月2回まで、停止リンク必須です。</div>
 
 <section id="features"><h2>何ができますか</h2><p class="sub">店が承認した情報だけで、見つけてもらう準備と再来店の案内を作ります。</p><div class="grid">
 <div class="card"><div class="num">1</div><h3>店の公式情報</h3><p>店名・住所・電話・営業時間・価格・特徴を一か所で管理します。</p></div>
@@ -75,5 +83,5 @@ footer{color:var(--muted);font-size:.9rem;padding:30px 20px;max-width:1120px;mar
 <section id="how"><h2>使い方</h2><ol class="steps"><li>無料診断で数字を見る</li><li>店のアカウントを作る</li><li>公式情報を入れて店が承認する</li><li>紹介ページを公開し、不一致を直す</li><li>同意済みの客CSVを取り込む</li><li>案内とクーポンを作り、店の送信手段で送る</li><li>来店時にコードを消し込み、レポートを見る</li></ol>
 <p>詳しいマニュアルと口コミ箱は本番画面の中にあります。</p></section>
 
-<section id="rules"><h2>クレームを減らす決まり</h2><div class="panel"><ul><li>同意済みの客だけ</li><li>月2回まで</li><li>停止リンク必須</li><li>価格・営業時間は店の承認情報だけ</li><li>表示・来店・売上を保証しない</li><li>特典条件は店が決めて客に伝える</li></ul></div></section>
-</div><footer>見つけて、また来てAI　有料版案 月額14,800円。表示・来店・売上は保証しません。Sanuki Trading</footer></body></html>
+<section id="rules"><h2>クレームを減らす決まり</h2><div class="panel"><ul><li>同意済みの客だけ</li><li>月2回まで</li><li>停止リンク必須</li><li>価格・営業時間は店の承認情報だけ</li><li>表示・来店・売上を保証しない</li><li>現在、決済は受け付けていない</li><li>表示・来店・売上が増えなかった理由では返金しない。こちらの不具合で全く使えなかった期間・重複課金・誤課金は確認できた分を返金する</li><li>解約はいつでも申込可、解約金なし、解約月の末日まで利用可、翌月から課金なし、日割り返金なし</li><li>特典条件は店が決めて客に伝える</li></ul></div></section>
+</div><footer>見つけて、また来てAI　有料版案 月額14,800円。現在、決済は受け付けていません。表示・来店・売上は保証しません。Sanuki Trading</footer></body></html>
