@@ -32,7 +32,7 @@ button.sub{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
-.photoPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photoPreview figure{margin:0;max-width:180px}.photoPreview img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.photoPreview figcaption{font-size:.78rem;color:var(--sub);word-break:break-all}.warnTag{display:inline-block;background:#fdecec;color:#9b2226;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.okTag{display:inline-block;background:#e6f4ea;color:#137333;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
+.btnRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.btnRow button{margin-top:0}.saveStatus{background:#eef7f5;border:1px solid #b9ddd6;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}.saveStatus.warn{background:#fff4d6;border-color:#ecd28a}.stepsBox{background:#fff8ee;border:1px solid var(--line);border-radius:14px;padding:14px 18px}.stepsBox li{margin:6px 0}.roleBox{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:12px;padding:12px 14px;margin-top:10px}button.danger{background:#fff;color:#9b2226;border:2px solid #d98c8c}input[type=file]{background:#fff}.photoPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photoPreview figure{margin:0;max-width:180px}.photoPreview img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.photoPreview figcaption{font-size:.78rem;color:var(--sub);word-break:break-all}.warnTag{display:inline-block;background:#fdecec;color:#9b2226;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.okTag{display:inline-block;background:#e6f4ea;color:#137333;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
 </style>
 </head>
 <body>
@@ -52,13 +52,106 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>現場対応トレーニングと、使い方マニュアルが付きます</li>
 <li>対応する声も選べます。規定の声か、本人の同意がある店の人の声です。文も声も、短く自然でAI感のない形にします</li>
 <li>メニュー表の写真から商品・価格・説明を取り込む方式と、自分で記入する方式の両方があります。100%正確な物だけ承認候補にし、少しでも曖昧な物は要確認にして自動で入れません</li>
+<li>設定は保存でき、ページを閉じて開き直しても残ります。無料版はこの端末の中、有料版は店のアカウントに保存して複数端末で使える形です</li>
+<li>ログイン、権限、プライバシー、セキュリティまで含め、店が管理画面で自分で管理できる形にします</li>
 <li>クレームが来ない作りです。確定できない予約は約束せず、希望受付にします</li>
 </ul>
 </div>
 
-<div class="card">
+
+<div class="card" id="accountSave">
+<h2>はじめに：設定の保存・ログイン・管理</h2>
+<p><strong>ページを閉じても、設定し直しにはなりません。</strong>無料版・有料版とも、店ごとに設定を保存して後から修正できます。</p>
+<div id="saveStatus" class="saveStatus" role="status" aria-live="polite">保存状態を確認しています。</div>
+<div class="grid">
+<div><label>店の名前（この体験では端末内だけに保存）</label><input type="text" id="shopName" placeholder="例：さぬき食堂" autocomplete="organization"></div>
+<div><label>設定の進み具合</label><select id="setupComplete"><option value="no">設定中</option><option value="yes">設定を終えてテスト済み</option></select></div>
+</div>
+<h3>新規の店は、ここから順番に設定してください</h3>
+<div class="stepsBox"><ol>
+<li><a href="#settingsCard">店の種類、営業時間、定休日</a>を入れる</li>
+<li><a href="#layoutCard">席・レイアウト、価格表、商品説明</a>を入れる</li>
+<li><a href="#settingsCard">店の決まり、対応言語、言葉遣い</a>を入れる</li>
+<li><a href="#voice">声</a>を選ぶ（規定の声か、本人の同意がある店の人の声）</li>
+<li><a href="#guestCard">客側の体験でテスト</a>し、判定が店の決まりと合うか確かめる</li>
+<li>下の「今すぐ保存」を押し、保存できた表示を見る</li>
+</ol></div>
+<h3>この無料体験での保存（実際に試せます）</h3>
+<p>設定を変えると、このブラウザの中へ自動保存します。ページを閉じて開き直しても、店の名前、営業時間、席、価格表、店の決まり、声の設定、取り込み候補、スタッフ表示名が戻ります。入力は送信されません。ただし、ブラウザの保存データを消す、別のブラウザや端末で開く、端末が壊れる場合は戻らないため、下の「設定の控えを書き出す」で控えを残してください。</p>
+<p class="small">保存しない物：パスワード、メニュー写真そのもの、声の録音、客側体験の希望内容、確定済み予約の体験データ。写真と声は、この体験では保存も送信もしません。</p>
+<div class="btnRow">
+<button type="button" id="saveNowBtn">今すぐ保存</button>
+<button type="button" class="sub" id="restoreSavedBtn">保存した設定を読み直す</button>
+<button type="button" class="sub" id="exportSettingsBtn">設定の控えを書き出す</button>
+<button type="button" class="danger" id="deleteSavedBtn">この端末の保存を消す</button>
+</div>
+<div style="margin-top:12px"><label>設定の控えから戻す（書き出したファイルを選ぶ）</label><input type="file" id="importSettingsFile" accept="application/json,.json"></div>
+<p class="small">控えファイルには店の設定が入ります。他の店や知らない人に渡さないでください。戻す前に、今の設定と入れ替わることを確認します。</p>
+
+<h3>ログインとパスワード（有料版の設計）</h3>
+<p>有料版は店ごとのアカウントを作り、設定と予約データを店のアカウントに保存します。携帯とパソコンなど複数端末で同じ設定を使えます。この無料体験ではアカウントを作らず、実際のメールアドレスやパスワードは集めません。</p>
+<table>
+<tr><th>項目</th><th>やり方</th></tr>
+<tr><td>新規登録</td><td>店のメールアドレスを登録し、確認メールで本人確認をしてから、パスワードと店の初期設定へ進みます</td></tr>
+<tr><td>ログイン</td><td>メールアドレスとパスワードで入ります。パスワードはそのまま保存せず、元に戻せない形に変えて保存します</td></tr>
+<tr><td>二段階認証</td><td>パスワードに加え、認証アプリや端末の確認など、もう1つの確認を使えます。店長アカウントでは最初から有効にする形を基本にします</td></tr>
+<tr><td>パスワード再設定</td><td>登録メールへ期限付きの再設定案内を送ります。古い案内は使えず、再設定後は他の端末のログインを止められます</td></tr>
+<tr><td>ログイン状態</td><td>長く使わないと自動でログアウトします。共用端末では使い終わったら必ずログアウトします</td></tr>
+</table>
+<div class="btnRow">
+<button type="button" class="sub" data-account-flow="login">ログインの流れを見る</button>
+<button type="button" class="sub" data-account-flow="reset">パスワード再設定の流れ</button>
+<button type="button" class="sub" data-account-flow="mfa">二段階認証の流れ</button>
+</div>
+<div class="result wait" id="accountFlowResult"></div>
+
+<h3>スタッフの権限と管理（体験）</h3>
+<p>有料版では、店長がスタッフを招待し、権限を分けます。退職したら店長がその人を削除し、その人のログインも止めます。ここでは表示名だけを端末内に保存して、追加・削除を試せます。メールアドレスやパスワードは入れないでください。</p>
+<div class="grid">
+<div><label>権限の見え方を試す</label><select id="rolePreview"><option value="owner">店長：全部できる</option><option value="manager">管理スタッフ：設定と予約確認</option><option value="staff">スタッフ：予約確認だけ</option><option value="viewer">閲覧だけ：レポート確認</option></select></div>
+<div><label>スタッフ表示名（例：Aさん）</label><input type="text" id="staffName" placeholder="個人名は入れないでください"></div>
+<div><label>スタッフ権限</label><select id="staffRole"><option value="manager">管理スタッフ</option><option value="staff">スタッフ（予約確認だけ）</option><option value="viewer">閲覧だけ</option></select></div>
+</div>
+<button type="button" class="sub" id="addStaffBtn">スタッフ表示名を追加する（体験）</button>
+<div id="rolePreviewResult" class="roleBox"></div>
+<div id="staffList" class="small" style="margin-top:10px"></div>
+<table>
+<tr><th>権限</th><th>できること</th><th>できないこと</th></tr>
+<tr><td>店長</td><td>設定、料金、スタッフ招待・削除、データ書き出し、解約</td><td>他の店のデータを見ること</td></tr>
+<tr><td>管理スタッフ</td><td>設定修正、予約確認、月次レポート確認</td><td>料金、解約、店長の削除</td></tr>
+<tr><td>スタッフ</td><td>予約と希望受付の確認</td><td>設定変更、料金、データ書き出し</td></tr>
+<tr><td>閲覧だけ</td><td>月次レポートの確認</td><td>予約や設定の変更</td></tr>
+</table>
+
+<h3>ダウンロード・インストール後の管理方法</h3>
+<ul>
+<li><strong>管理画面で店が自分で管理します。</strong>設定・修正、予約と希望受付の確認、月次レポート確認、スタッフ追加・削除、データ書き出し、解約まで店側でできます。運営側が店ごとに手作業で直す形にはしません。</li>
+<li><strong>更新は自動です。</strong>ウェブページ型のため、店が再ダウンロードし直す必要はありません。更新後も設定と予約データは残ります。大きな変更は事前に画面とメールで知らせます。</li>
+<li><strong>携帯のホーム画面に追加できます。</strong>iPhoneはSafariの共有ボタンから「ホーム画面に追加」、AndroidはChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。アイコンから管理画面を開けます。</li>
+<li><strong>端末を変えた時：</strong>有料版は新しい端末でログインすれば同じ店の設定が開きます。無料版は設定の控えを書き出し、新しい端末で控えから戻します。</li>
+<li><strong>控え：</strong>設定と予約データは管理画面から書き出せます。書き出したファイルは店の大切な情報として保管し、知らない人に渡さないでください。</li>
+<li><strong>困ったとき：</strong>まず画面の自動案内とFAQを見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にして、間違って約束しません。</li>
+<li><strong>解約時：</strong>解約前に設定と予約データを書き出せます。設計案として、解約後30日間は書き出しだけできる期間を置き、その後に店のデータを削除します。最終条件は申込前に大きく表示します。</li>
+</ul>
+
+<h3>プライバシーとセキュリティ</h3>
+<table>
+<tr><th>守り方</th><th>意味とやり方</th></tr>
+<tr><td>店ごとにデータを分ける</td><td>店のアカウントごとに設定と予約データを分け、他の店からは見えません。スタッフも自分の店の権限範囲だけ見られます</td></tr>
+<tr><td>通信の暗号化</td><td>暗号化とは、途中で読めない形に変えて送ることです。ログインと管理画面は暗号化された通信を使います</td></tr>
+<tr><td>保存時の保護</td><td>有料版の保存データは暗号化して守る設計にします。パスワードはそのまま保存せず、元に戻せない形で保存します</td></tr>
+<tr><td>客の個人情報</td><td>予約に必要な最小限だけにします。不要な情報は集めず、保存期間と削除方法を申込前に明記します</td></tr>
+<tr><td>写真と声</td><td>メニュー写真は読み取りと確認に必要な間だけ扱い、確認後削除を基本にします。声は本人の同意がある場合だけ契約中保存し、同意撤回・解約時に削除します</td></tr>
+<tr><td>操作記録</td><td>誰がいつ設定を変えたか、スタッフを追加・削除したかを記録し、店長が確認できます。設計案として1年間保存し、最終条件は申込前に明記します</td></tr>
+<tr><td>保存期間と削除</td><td>設定は利用中保存します。予約データ、操作記録、写真、声の保存期間と削除方法は申込前に明記し、画面から削除や書き出しができる形にします。法律で保存が必要な記録は、その範囲だけ分けます</td></tr>
+<tr><td>不正ログイン対策</td><td>二段階認証、ログイン試行の制限、パスワード再設定時の他端末ログアウト、退職者削除で守ります</td></tr>
+</table>
+<p class="small">セキュリティに絶対はありません。だからこそ、権限を分け、記録を残し、異常があれば知らせ、店がすぐパスワード変更とスタッフ削除をできる形にします。</p>
+</div>
+
+<div class="card" id="settingsCard">
 <h2>1. 店ごとの設定（体験用）</h2>
-<p class="small">設定を変えると、下の予約判定がその場で変わります。入力は保存・送信されません。</p>
+<p class="small">設定を変えると、下の予約判定がその場で変わり、このブラウザの中へ自動保存します。送信はされません。ページを閉じて開き直しても設定が戻ります。</p>
 <div class="grid">
 <div><label>開店時間</label><input type="time" id="open" value="17:00"></div>
 <div><label>閉店時間</label><input type="time" id="close" value="23:00"></div>
@@ -178,7 +271,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <p class="small">ただし、AI音声であることは聞かれたら隠さず答えます。本人になりすます形にはしません。声のデータは契約中のみ保存し、解約したときと同意をやめたときに消します。削除は画面から申し込めます。</p>
 </div>
 
-<div class="card">
+<div class="card" id="layoutCard">
 <h2>店のレイアウトと商品・価格表（追加・変更できます）</h2>
 <p class="small"><span class="tag">テスト</span>変更したら客側の体験で試してから使います。回答と判定は、ここに入れたデータから直接出します。</p>
 <h3>席の種類と席数</h3>
@@ -221,7 +314,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <p class="small">価格が読めない物、税込・税別が分からない物、税別価格のままの物、商品名の一部が曖昧な物、説明が欠けた物は「要確認」です。店側の人が正しい内容に直し、正確さを「100%正確」にしてから承認してください。承認していない物と要確認の物は、価格表にも客への回答にも使いません。</p>
 </div>
 
-<div class="card">
+<div class="card" id="guestCard">
 <h2>2. 客側の体験</h2>
 <div class="grid">
 <div><label>客のタイプ</label><select id="persona">
@@ -294,6 +387,10 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li><a href="#m-trouble">困ったとき</a></li>
 <li><a href="#m-line">できること／できないこと</a></li>
 <li><a href="#m-auto">完全自動化の範囲</a></li>
+<li><a href="#m-save">保存と修正、控えと引き継ぎ</a></li>
+<li><a href="#m-account">ログイン、パスワード、二段階認証、権限</a></li>
+<li><a href="#m-manage">ダウンロード後の管理、更新、ホーム画面への追加</a></li>
+<li><a href="#m-privacy">プライバシーとセキュリティ</a></li>
 <li><a href="#m-money">料金・解約・返金・個人情報</a></li>
 </ol>
 
@@ -306,6 +403,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>キャンセル条件、対応言語、店の言葉遣いを選ぶ。</li>
 <li>客側の体験で、取れる時間と取れない時間を1つずつ試す。</li>
 <li>判定が店の決まりと合ったら、使い始めます。合わなければ設定を直して、もう一度試します。</li>
+<li>「今すぐ保存」を押し、保存できた日時を確認します。次に開いた時は保存した設定から始まります。</li>
 </ol>
 
 <h3 id="m-settings">各設定項目の意味と入力例</h3>
@@ -495,7 +593,8 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <li>回収予約数を見ます。閉まっている時間や忙しい時間に受けて確定した予約の数です。</li>
 <li>見込み売上を見ます。回収予約数×平均客単価×平均人数の仮定計算です。実際の売上とは分けて見ます。</li>
 <li>希望受付が残っていないか見ます。残っていたら店が確認して、確定か断りかを客へ伝えます。</li>
-<li>設定と違う判定があったら、設定を直して体験で試し直します。</li>
+<li>設定と違う判定があったら、設定を直して体験で試し直します。修正は保存され、次に開いた時も残ります。</li>
+<li>保存状態の日時と、希望受付の残りを確認します。スタッフが退職したら、その人の権限を削除します。</li>
 </ol>
 
 <h3 id="m-trouble">困ったとき</h3>
@@ -507,6 +606,10 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <tr><td>通信が切れた</td><td>確定しません。希望受付として残し、店が確認します。</td></tr>
 <tr><td>メニュー写真が読み取れない</td><td>明るい場所で正面から全体を撮り直します。反射を避け、ページごとに分けて撮ります。それでも曖昧な物は要確認のままにし、自分で記入する方式で直します。</td></tr>
 <tr><td>価格や税込・税別が曖昧</td><td>自動で入れません。要確認として残し、店側の人が正しい税込価格に直してから承認します。</td></tr>
+<tr><td>設定が戻らない</td><td>同じ端末・同じブラウザで開いているか確認します。無料版はブラウザの保存データを消すと設定も消えるため、設定の控えから戻します。有料版はログインした店のアカウントが合っているか確認します。</td></tr>
+<tr><td>ログインできない</td><td>登録メールとパスワードを確認します。忘れた場合は再設定案内を使います。二段階認証の端末を失くした場合は、店長の確認手順で再設定します。</td></tr>
+<tr><td>退職したスタッフが残っている</td><td>店長が管理画面でその人を削除します。削除と同時にログインも止めます。</td></tr>
+<tr><td>障害が起きた</td><td>管理画面上部と登録メールの知らせを見ます。確定できない予約は希望受付として残し、復旧後に店が確認します。</td></tr>
 <tr><td>料金・解約の質問</td><td>このページの料金・解約・返金の欄を見ます。解約は画面で即完了します。</td></tr>
 </table>
 <p>困ったときは、まずこのマニュアルとFAQを見ます。個別対応にしない作りにして、クレームを防ぎます。</p>
@@ -535,12 +638,73 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <p>申込、決済、設定、予約受付、判定、確認番号、毎月の回収予約数と見込み売上レポート、請求、解約まで自動です。社長はタッチしません。</p>
 <p>正直に残る例外は、税務申告、銀行、本人確認と、重大なクレームの判断だけです。これは法律上ゼロにできません。</p>
 
+
+<h3 id="m-save">保存と修正、控えと引き継ぎ</h3>
+<h4>無料版の保存</h4>
+<ol>
+<li>設定を変えると、このブラウザの中へ自動保存します。「今すぐ保存」でも保存できます。</li>
+<li>ページを閉じて開き直すと、保存した設定が戻ります。修正したら、その修正も保存されます。</li>
+<li>保存状態の表示で、最後に保存した日時を確認します。</li>
+<li>別の端末や別のブラウザでは、そのままでは戻りません。「設定の控えを書き出す」でファイルを保存し、新しい端末で「設定の控えから戻す」を使います。</li>
+<li>ブラウザの保存データを消すと無料版の設定も消えます。大切な設定は控えを残してください。</li>
+<li>保存を消したい時は「この端末の保存を消す」を押します。画面の設定はそのまま残りますが、次に開いた時は初期設定に戻ります。</li>
+</ol>
+<h4>有料版の保存</h4>
+<ol>
+<li>設定と予約データは店のアカウントに保存します。携帯とパソコンで同じ設定を使えます。</li>
+<li>修正は管理画面で行い、保存した日時と変更した人を記録します。</li>
+<li>端末を変えたら、新しい端末でログインするだけです。再度設定し直す必要はありません。</li>
+<li>設定と予約データは管理画面から書き出せます。控えファイルは店の大切な情報として保管してください。</li>
+</ol>
+<p>保存しない物：この無料体験ではパスワード、メニュー写真そのもの、声の録音、客側体験の希望内容を保存しません。有料版でも、写真と声は必要な範囲と期間だけ扱います。</p>
+
+<h3 id="m-account">ログイン、パスワード、二段階認証、権限</h3>
+<ol>
+<li>新規の店は、店のメールアドレスを登録し、確認メールで本人確認をします。</li>
+<li>パスワードを設定します。他のサービスと同じパスワードは使わないでください。</li>
+<li>二段階認証を設定します。二段階認証とは、パスワードに加えて認証アプリや端末でもう1回確認することです。</li>
+<li>店の種類、営業時間、席、価格表、店の決まり、言葉遣いと声の順に初期設定をします。</li>
+<li>テストで判定を確かめてから、予約受付を始めます。</li>
+</ol>
+<table>
+<tr><th>困りごと</th><th>やり方</th></tr>
+<tr><td>パスワードを忘れた</td><td>ログイン画面の再設定から、登録メールへ期限付き案内を送ります。再設定後は他の端末のログインを止められます</td></tr>
+<tr><td>スタッフを追加する</td><td>店長がメールで招待し、権限を選びます。スタッフは自分のパスワードと二段階認証を設定します</td></tr>
+<tr><td>スタッフが退職した</td><td>店長が管理画面でその人を削除します。削除と同時に、その人のログインも止めます</td></tr>
+<tr><td>店長を交代する</td><td>新しい店長を招待し、権限を移してから、古い店長を削除します。店長が0人になる操作は止めます</td></tr>
+<tr><td>共用端末で使った</td><td>使い終わったら必ずログアウトします。長く使わないと自動でもログアウトします</td></tr>
+</table>
+<p>権限は店長、管理スタッフ、スタッフ（予約確認だけ）、閲覧だけに分けます。料金、解約、データ書き出し、スタッフ削除は店長だけです。</p>
+
+<h3 id="m-manage">ダウンロード後の管理、更新、ホーム画面への追加</h3>
+<ol>
+<li>管理画面を開きます。店が自分で設定・修正、予約と希望受付の確認、月次レポート確認をします。</li>
+<li>更新は自動です。ウェブページ型なので、再ダウンロードし直す必要はありません。更新後も設定と予約データは残ります。</li>
+<li>大きな変更は、事前に管理画面と登録メールで知らせます。</li>
+<li>携帯のホーム画面に追加すると、アプリのようにアイコンから開けます。iPhoneはSafariの共有ボタンから「ホーム画面に追加」、AndroidはChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</li>
+<li>端末を変えたら、有料版はログインで引き継ぎ、無料版は設定の控えから戻します。</li>
+<li>困った時は自動案内とFAQを見ます。障害時は管理画面の上部と登録メールで知らせ、確定できない予約は希望受付にします。</li>
+<li>解約する時は、先に設定と予約データを書き出します。設計案として解約後30日間は書き出しだけできる期間を置き、その後に店のデータを削除します。最終条件は申込前に大きく表示します。</li>
+</ol>
+
+<h3 id="m-privacy">プライバシーとセキュリティ</h3>
+<ul>
+<li>店ごとにデータを分け、他の店からは見えない形にします。スタッフは自分の店の権限範囲だけ見られます。</li>
+<li>通信は暗号化します。暗号化とは、途中で読めない形に変えて送ることです。</li>
+<li>パスワードはそのまま保存せず、元に戻せない形で保存します。</li>
+<li>客の個人情報は予約に必要な最小限だけにし、保存期間と削除方法を申込前に明記します。</li>
+<li>メニュー写真は読み取りと確認に必要な間だけ扱い、確認後削除を基本にします。声は本人の同意がある場合だけ契約中保存し、同意撤回・解約時に削除します。</li>
+<li>設定変更、スタッフ追加・削除、データ書き出しなどの操作記録を残し、店長が確認できます。</li>
+<li>不正ログイン対策として、二段階認証、ログイン試行の制限、退職者削除、パスワード再設定時の他端末ログアウトを使います。</li>
+<li>セキュリティに絶対はありません。異常があれば知らせ、店がすぐパスワード変更とスタッフ削除をできる形にします。</li>
+</ul>
+
 <h3 id="m-money">料金・解約・返金・個人情報</h3>
 <table>
 <tr><th>料金</th><td>月額4,980円＋回収予約1件300円（案）。申込前に大きく表示します。有料版は準備中で、申込・決済は受け付けていません。</td></tr>
 <tr><th>解約</th><td>画面で即完了。引き止め画面は作りません。</td></tr>
 <tr><th>返金</th><td>申込前に条件を大きく表示します。効果の保証はしません。</td></tr>
-<tr><th>個人情報</th><td>この体験の入力は保存・送信されません。有料版では予約に必要な最小限だけを扱い、保存期間と削除方法を申込前に明記します。削除は画面から申し込める形にします。</td></tr>
+<tr><th>個人情報</th><td>無料体験の設定はこのブラウザの中だけに保存し、送信しません。写真、声の録音、客側体験の希望内容は保存しません。有料版では店のアカウントに設定を保存し、客の個人情報は予約に必要な最小限だけを扱います。保存期間と削除方法を申込前に明記し、削除と書き出しは画面からできる形にします。</td></tr>
 <tr><th>AIであること</th><td>聞かれたら隠さず、自動応対であることを答えます。</td></tr>
 <tr><th>メニュー写真</th><td>この体験では保存・送信しません。有料版では読み取りと確認に必要な間だけ扱い、確認が終わったら消す形を基本にします。保存期間と削除方法を申込前に明記し、画面から削除でき、解約時にも消します。個人情報が写った写真は使わないでください。</td></tr>
 <tr><th>声のデータ</th><td>店の人の声は本人の同意が必須で、他人の声は使えません。契約中のみ保存し、解約したときと同意をやめたときに消します。削除は画面から申し込めます。この体験では録音・保存・送信はしません。</td></tr>
@@ -553,7 +717,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <tr><th>料金案</th><td>月額4,980円＋回収予約1件300円。有料版は準備中で、申込・決済は受け付けていません。</td></tr>
 <tr><th>解約</th><td>画面で即完了。引き止め画面は作りません。</td></tr>
 <tr><th>返金</th><td>申込前に条件を大きく表示します。効果の保証はしません。</td></tr>
-<tr><th>個人情報</th><td>この体験の入力は保存・送信されません。有料版でも予約に必要な最小限だけにします。</td></tr>
+<tr><th>個人情報</th><td>無料体験の設定はこのブラウザの中だけに保存し、送信しません。有料版は店のアカウントに保存し、客の個人情報は予約に必要な最小限だけにします。</td></tr>
 <tr><th>口コミ</th><td>口コミと引き換えの特典は付けません。</td></tr>
 </table>
 <dl class="faq">
@@ -565,6 +729,12 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <dd>しません。店へつないで、店が確認します。</dd>
 <dt>対応する声は選べますか</dt>
 <dd>選べます。規定の声（丁寧な女性、落ち着いた男性、明るい声、短く話す声）か、本人の同意がある店の人の実際の声です。実際の声は、本人が短い文を少し話すだけで、その声で対応マニュアルの文面を読み上げる形にします。他人の声は使えず、AI音声であることは聞かれたら隠しません。</dd>
+<dt>ページを閉じたら設定は消えますか</dt>
+<dd>消えません。無料版はこのブラウザの中に保存し、開き直すと戻ります。別の端末へ移す時は設定の控えを書き出して戻します。有料版は店のアカウントに保存し、ログインすれば複数端末で同じ設定を使えます。</dd>
+<dt>ログインやパスワードはどうなりますか</dt>
+<dd>有料版は店ごとのアカウント、メールとパスワード、二段階認証、パスワード再設定、スタッフ権限を用意する設計です。この無料体験では実際のパスワードは集めません。</dd>
+<dt>ダウンロード後の管理は誰がしますか</dt>
+<dd>店が管理画面で自分で管理します。設定・修正、予約確認、月次レポート、スタッフ追加・削除、データ書き出し、解約まで店側でできます。更新は自動で、再ダウンロードは不要です。</dd>
 <dt>店ごとに設定を変えられますか</dt>
 <dd>営業時間、定休日、席数、時間枠、人数上限、コース、受け付けない時間、キャンセル条件、対応言語、言葉遣いを店ごとに変えられます。このページで実際に試せます。</dd>
 </dl>
@@ -676,12 +846,13 @@ var menuItems=[
  {name:"プレミアムコース",price:8000,desc:"前菜2種、メイン2種、デザート。量は多め。記念日におすすめ",descEn:"Two starters, two mains and dessert. Large portion. Good for anniversaries."},
  {name:"本日のおすすめ",price:1800,desc:"店がその日に決める一品。材料は店で確認してください",descEn:"Today's special. Please ask the restaurant about ingredients."}
 ];
+function escAttr(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function renderMenu(){
   document.getElementById("menuEditor").innerHTML=menuItems.map(function(m,i){
-    return "<div class='grid'><div><label>商品"+(i+1)+" 名前</label><input type='text' id='menuName"+i+"' value='"+m.name+"'></div>"+
-    "<div><label>価格（円）</label><input type='number' id='menuPrice"+i+"' value='"+m.price+"'></div>"+
-    "<div><label>説明（内容・材料・辛さ・量・おすすめ）</label><input type='text' id='menuDesc"+i+"' value='"+m.desc+"'></div>"+
-    "<div><label>説明 English</label><input type='text' id='menuDescEn"+i+"' value='"+m.descEn+"'></div></div>";
+    return "<div class='grid'><div><label>商品"+(i+1)+" 名前</label><input type='text' id='menuName"+i+"' value='"+escAttr(m.name)+"'></div>"+
+    "<div><label>価格（円）</label><input type='number' id='menuPrice"+i+"' value='"+escAttr(m.price)+"'></div>"+
+    "<div><label>説明（内容・材料・辛さ・量・おすすめ）</label><input type='text' id='menuDesc"+i+"' value='"+escAttr(m.desc)+"'></div>"+
+    "<div><label>説明 English</label><input type='text' id='menuDescEn"+i+"' value='"+escAttr(m.descEn)+"'></div></div>";
   }).join("");
 }
 function readMenu(){menuItems=menuItems.map(function(m,i){return{name:val("menuName"+i),price:num("menuPrice"+i),desc:val("menuDesc"+i),descEn:val("menuDescEn"+i)};});}
@@ -848,7 +1019,7 @@ document.getElementById("clearPhotoBtn").addEventListener("click",function(){
 });
 document.getElementById("addCandidateBtn").addEventListener("click",function(){
  importCandidates.push({name:"",price:"",tax:"unknown",desc:"",confidence:"ambiguous",source:"自分で記入"});
- renderCandidates();
+ renderCandidates();if(typeof scheduleSave==="function")scheduleSave();
 });
 document.getElementById("compareImportBtn").addEventListener("click",function(){
  readMenu();
@@ -876,7 +1047,7 @@ document.getElementById("approveImportBtn").addEventListener("click",function(){
  approved.slice(0,menuItems.length).forEach(function(c,i){
   menuItems[i]={name:String(c.name).trim(),price:Number(c.price),desc:String(c.desc).trim(),descEn:menuItems[i].descEn||""};
  });
- renderMenu();
+ renderMenu();if(typeof scheduleSave==="function")scheduleSave();
  el.innerHTML='<p><strong>承認した物だけ価格表に入れました。</strong>この体験の価格表は3件まで表示します。有料版では承認した全件を入れます。</p>'
  +candidateListHtml(before,"取り込む前")
  +candidateListHtml(menuItems,"取り込んだ後（客への回答に使います）")
@@ -889,6 +1060,192 @@ document.getElementById("diagBtn").addEventListener("click",function(){
   var el=document.getElementById("diagResult");el.style.display="block";
   el.innerHTML="<div class='big'>回収予約見込み 月"+rec.toFixed(1)+"件</div><p>見込み売上 月"+Math.round(sales).toLocaleString()+"円</p><p class='small'>計算："+miss+"時間×"+days+"日×"+per+"件×"+(rate*100)+"%＝"+rec.toFixed(1)+"件。"+rec.toFixed(1)+"件×"+spend.toLocaleString()+"円×"+party+"人＝"+Math.round(sales).toLocaleString()+"円。仮定の計算で、売上を保証しません。</p>";
 });
+
+/* 保存・ログイン体験・管理（無料版は端末内保存、有料版は店アカウント保存の設計） */
+var SAVE_KEY="torikoboshi-recovery-settings-v1";
+var SAVE_FIELD_IDS=["shopName","setupComplete","open","close","closedDay","seats","slotMin","maxParty","course","blackStart","blackEnd","lastAccept","courseMin","cancelHours","tone","langJa","langEn","langZhHans","langZhHant","langKo","langTh","langVi","langId","langEs","langFr","langDe","langPt","allergyHandoff","shopType","privateMin","courseLead","parking","payment","childrenOk","petsOk","byobOk","faqQ","faqA","exceptionNote","shopPhrase","voiceType","voicePace","voiceLang","voiceShopPhrase","voiceShort","voicePause","voiceSample","seatCounter","seatTable","seatPrivate","counterMax","importMethod","promoType","promoItem","promoVacancy","missHours","openDays","perHour","convRate","avgSpend","avgParty","rolePreview"];
+var staffMembers=[];
+var saveTimer=null;
+function saveStatus(message,warn){
+  var el=document.getElementById("saveStatus");
+  el.textContent=message;
+  el.className="saveStatus"+(warn?" warn":"");
+}
+function storageAvailable(){
+  try{var k=SAVE_KEY+"-test";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}
+}
+function collectSavedData(){
+  try{readMenu();}catch(e){}
+  var fields={};
+  SAVE_FIELD_IDS.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)fields[id]={value:el.value,checked:!!el.checked};
+  });
+  return {
+    app:"torikoboshi-recovery-ai",
+    version:1,
+    savedAt:new Date().toISOString(),
+    fields:fields,
+    menuItems:menuItems,
+    importCandidates:importCandidates,
+    staffMembers:staffMembers
+  };
+}
+function cleanText(v,max){return String(v==null?"":v).slice(0,max||500);}
+function applySavedData(data,sourceLabel){
+  if(!data||data.app!=="torikoboshi-recovery-ai"||data.version!==1||!data.fields)throw new Error("このツールの設定ファイルではありません");
+  SAVE_FIELD_IDS.forEach(function(id){
+    var el=document.getElementById(id),saved=data.fields[id];
+    if(!el||!saved)return;
+    if(el.type==="checkbox")el.checked=!!saved.checked;
+    else el.value=cleanText(saved.value,1000);
+  });
+  if(Array.isArray(data.menuItems)&&data.menuItems.length){
+    menuItems=data.menuItems.slice(0,20).map(function(m){
+      return {name:cleanText(m&&m.name,200),price:Number(m&&m.price)||0,desc:cleanText(m&&m.desc,1000),descEn:cleanText(m&&m.descEn,1000)};
+    });
+  }
+  if(Array.isArray(data.importCandidates)){
+    importCandidates=data.importCandidates.slice(0,50).map(function(c){
+      return {
+        name:cleanText(c&&c.name,200),
+        price:(c&&c.price===""?"":Number(c&&c.price)||""),
+        tax:["unknown","included","excluded"].indexOf(c&&c.tax)>=0?c.tax:"unknown",
+        desc:cleanText(c&&c.desc,1000),
+        confidence:(c&&c.confidence)==="exact"?"exact":"ambiguous",
+        source:cleanText(c&&c.source,100)||"保存した候補"
+      };
+    });
+  }
+  staffMembers=Array.isArray(data.staffMembers)?data.staffMembers.slice(0,100).map(function(m){
+    return {name:cleanText(m&&m.name,100),role:["manager","staff","viewer"].indexOf(m&&m.role)>=0?m.role:"staff"};
+  }).filter(function(m){return m.name;}):[];
+  renderMenu();renderLayout();renderCandidates();renderStaff();renderRolePreview();
+  var photo=val("importMethod")==="photo";
+  document.getElementById("photoImportPanel").style.display=photo?"block":"none";
+  document.getElementById("manualImportPanel").style.display=photo?"none":"block";
+  var when=data.savedAt?new Date(data.savedAt).toLocaleString("ja-JP"):"日時不明";
+  saveStatus((sourceLabel||"保存した設定を読み込みました")+"（保存日時："+when+"）。修正すると自動保存します。");
+}
+function saveSettingsNow(reason){
+  if(!storageAvailable()){
+    saveStatus("このブラウザでは保存できません。設定の控えを書き出して保管してください。",true);
+    return false;
+  }
+  try{
+    var data=collectSavedData();
+    localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+    saveStatus("保存しました（"+new Date(data.savedAt).toLocaleString("ja-JP")+"）。ページを閉じて開き直しても、この設定が戻ります。");
+    return true;
+  }catch(e){
+    saveStatus("保存できませんでした。ブラウザの保存容量や設定を確認し、設定の控えを書き出してください。",true);
+    return false;
+  }
+}
+function scheduleSave(){
+  saveStatus("変更があります。自動保存しています…",true);
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){saveSettingsNow("auto");},350);
+}
+function loadSavedSettings(){
+  if(!storageAvailable()){
+    saveStatus("新規の店は、まず下の順番で設定してください。このブラウザでは自動保存が使えないため、設定の控えを書き出してください。",true);
+    return;
+  }
+  var raw=null;
+  try{raw=localStorage.getItem(SAVE_KEY);}catch(e){}
+  if(!raw){
+    saveStatus("新規の店は、まず下の順番で設定してください。設定を変えると、このブラウザの中へ自動保存します。",true);
+    return;
+  }
+  try{applySavedData(JSON.parse(raw),"保存した設定を読み込みました");}
+  catch(e){saveStatus("保存データを読めませんでした。設定の控えから戻すか、保存を消して設定し直してください。",true);}
+}
+function roleText(role){
+  if(role==="owner")return "店長として表示しています。設定、料金、スタッフ招待・削除、データ書き出し、解約までできます。他の店のデータは見えません。";
+  if(role==="manager")return "管理スタッフとして表示しています。設定修正、予約確認、月次レポート確認ができます。料金、解約、店長の削除はできません。";
+  if(role==="viewer")return "閲覧だけとして表示しています。月次レポートの確認だけできます。予約や設定は変更できません。";
+  return "スタッフとして表示しています。予約と希望受付の確認だけできます。設定変更、料金、データ書き出しはできません。";
+}
+function renderRolePreview(){
+  document.getElementById("rolePreviewResult").textContent=roleText(val("rolePreview"));
+}
+function renderStaff(){
+  var el=document.getElementById("staffList");
+  if(!staffMembers.length){el.textContent="スタッフ表示名はまだありません。有料版では店長がメールで招待し、退職時は削除してログインも止めます。";return;}
+  el.innerHTML="<strong>スタッフ表示名（体験・端末内保存）</strong><br>"+staffMembers.map(function(m,i){
+    var label=m.role==="manager"?"管理スタッフ":m.role==="viewer"?"閲覧だけ":"スタッフ（予約確認だけ）";
+    return esc(m.name)+"（"+label+"） <button type='button' class='sub' style='width:auto;padding:4px 10px;margin:4px 0' data-remove-staff='"+i+"'>削除</button>";
+  }).join("<br>");
+  Array.prototype.forEach.call(el.querySelectorAll("[data-remove-staff]"),function(btn){
+    btn.addEventListener("click",function(){
+      staffMembers.splice(Number(btn.getAttribute("data-remove-staff")),1);
+      renderStaff();scheduleSave();
+    });
+  });
+}
+document.addEventListener("input",function(ev){
+  var t=ev.target;
+  if(!t)return;
+  if(SAVE_FIELD_IDS.indexOf(t.id)>=0||/^menu(Name|Price|Desc|DescEn)\d+$/.test(t.id||"")||t.hasAttribute("data-cand"))scheduleSave();
+});
+document.addEventListener("change",function(ev){
+  var t=ev.target;
+  if(!t)return;
+  if(t.id==="rolePreview")renderRolePreview();
+  if(SAVE_FIELD_IDS.indexOf(t.id)>=0||t.hasAttribute("data-cand"))scheduleSave();
+});
+document.getElementById("saveNowBtn").addEventListener("click",function(){saveSettingsNow("manual");});
+document.getElementById("restoreSavedBtn").addEventListener("click",loadSavedSettings);
+document.getElementById("deleteSavedBtn").addEventListener("click",function(){
+  if(!window.confirm("この端末に保存した店の設定を消しますか。画面の設定は残りますが、次に開いた時は初期設定に戻ります。"))return;
+  try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+  saveStatus("この端末の保存を消しました。画面の設定は残っていますが、次に開いた時は初期設定に戻ります。必要なら設定の控えを書き出してください。",true);
+});
+document.getElementById("exportSettingsBtn").addEventListener("click",function(){
+  var data=collectSavedData();
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="torikoboshi-recovery-settings.json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  saveStatus("設定の控えを書き出しました。店の大切な情報として保管し、知らない人に渡さないでください。");
+});
+document.getElementById("importSettingsFile").addEventListener("change",function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  if(!file)return;
+  if(!window.confirm("選んだ控えファイルの設定で、今の画面の設定を入れ替えますか。")){ev.target.value="";return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      applySavedData(JSON.parse(String(reader.result||"")),"設定の控えから戻しました");
+      saveSettingsNow("import");
+    }catch(e){
+      saveStatus("控えファイルを読めませんでした。このツールで書き出したファイルを選んでください。",true);
+    }
+    ev.target.value="";
+  };
+  reader.readAsText(file);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-account-flow]"),function(btn){
+  btn.addEventListener("click",function(){
+    var kind=btn.getAttribute("data-account-flow"),el=document.getElementById("accountFlowResult");
+    el.style.display="block";
+    if(kind==="login")el.innerHTML="<p><strong>ログインの流れ（有料版の設計）</strong></p><ol><li>店のメールアドレスとパスワードを入れます。</li><li>二段階認証で、認証アプリや端末の確認をします。</li><li>自分の店の管理画面だけが開きます。他の店のデータは見えません。</li></ol><p class='small'>この無料体験では実際のパスワードは集めません。</p>";
+    else if(kind==="reset")el.innerHTML="<p><strong>パスワード再設定の流れ（有料版の設計）</strong></p><ol><li>登録メールへ、期限付きの再設定案内を送ります。</li><li>案内を開いて新しいパスワードを設定します。古い案内は使えません。</li><li>再設定後は、他の端末のログインを止められます。</li></ol>";
+    else el.innerHTML="<p><strong>二段階認証の流れ（有料版の設計）</strong></p><ol><li>パスワードで確認します。</li><li>認証アプリや端末で、もう1回確認します。</li><li>両方合った時だけ管理画面を開きます。店長アカウントでは最初から有効にする形を基本にします。</li></ol>";
+  });
+});
+document.getElementById("addStaffBtn").addEventListener("click",function(){
+  var name=val("staffName").trim();
+  if(!name){saveStatus("スタッフ表示名を入れてください。個人名やメールアドレスは入れないでください。",true);return;}
+  staffMembers.push({name:name.slice(0,100),role:val("staffRole")});
+  document.getElementById("staffName").value="";
+  renderStaff();scheduleSave();
+});
+renderStaff();renderRolePreview();loadSavedSettings();
+
 }
 </script>
 </body>
