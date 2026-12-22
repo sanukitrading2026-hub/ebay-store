@@ -107,6 +107,22 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </div>
 
 <div class="card">
+<h2>店のレイアウトと商品・価格表（追加・変更できます）</h2>
+<p class="small"><span class="tag">テスト</span>変更したら客側の体験で試してから使います。回答と判定は、ここに入れたデータから直接出します。</p>
+<h3>席の種類と席数</h3>
+<div class="grid">
+<div><label>カウンター席数</label><input type="number" id="seatCounter" value="6" min="0" max="100"></div>
+<div><label>テーブル席数</label><input type="number" id="seatTable" value="12" min="0" max="200"></div>
+<div><label>個室席数</label><input type="number" id="seatPrivate" value="8" min="0" max="100"></div>
+<div><label>カウンターの1組上限</label><input type="number" id="counterMax" value="2" min="1" max="20"></div>
+</div>
+<div id="layoutView" class="small"></div>
+<h3>商品・メニュー価格表と説明</h3>
+<div id="menuEditor"></div>
+<p class="small">説明にない材料・アレルギー情報は断定せず、店へつなぎます。価格表にない物は答えず、店へつなぎます。</p>
+</div>
+
+<div class="card">
 <h2>2. 客側の体験</h2>
 <div class="grid">
 <div><label>客のタイプ</label><select id="persona">
@@ -121,8 +137,8 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <div><label>希望コース</label><select id="wantCourse"><option value="standard">通常コース</option><option value="premium">プレミアムコース</option><option value="none">コースなし（席のみ）</option></select></div>
 </div>
 <div class="grid" style="margin-top:10px">
-<div><label>席の希望</label><select id="seatType"><option value="table">通常席</option><option value="private">個室</option></select></div>
-<div><label>質問（任意）</label><select id="guestQ"><option value="">なし</option><option value="parking">駐車場はありますか</option><option value="payment">支払い方法は</option><option value="faq">よくある質問の内容</option></select></div>
+<div><label>席の希望</label><select id="seatType"><option value="counter">カウンター</option><option value="table" selected>テーブル</option><option value="private">個室</option></select></div>
+<div><label>質問（任意）</label><select id="guestQ"><option value="">なし</option><option value="parking">駐車場はありますか</option><option value="payment">支払い方法は</option><option value="faq">よくある質問の内容</option><option value="menu1">商品1の価格と説明</option><option value="menu2">商品2の価格と説明</option><option value="menu3">商品3の価格と説明</option><option value="menuX">価格表にない商品</option></select></div>
 </div>
 <label class="check" style="margin-top:10px"><input type="checkbox" id="allergy"> アレルギーの相談がある</label>
 <label class="check"><input type="checkbox" id="withChildren"> 子連れ</label>
@@ -203,6 +219,16 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 </ol>
 <p>決まりは、店が承認した物だけを使います。書いていないことは勝手に答えず、希望受付にして店へつなぎます。</p>
 
+<h3>レイアウト・価格表・商品説明・予約情報の追加と変更</h3>
+<ol>
+<li>レイアウト：カウンター、テーブル、個室の席数と、席ごとの人数条件を入れます。客が席を選ぶと、その席の空きで判定します。</li>
+<li>価格表：商品名、価格、コース内容、人数条件、締切を入れます。客の質問には価格表から答え、価格表にない物は答えず店へつなぎます。</li>
+<li>商品説明：内容、材料、辛さ、量、おすすめの相手を書きます。英語の説明も書けます。説明にない材料・アレルギー情報は断定せず店へつなぎます。</li>
+<li>店の決まり、よくある質問、例外対応、言葉遣いも、同じ欄で追加・変更できます。</li>
+<li>追加・変更したら、客側の体験でテストします。回答と判定が追加した内容と合うか確認してから使います。</li>
+<li>予約一覧：確定した予約の時間、人数、席、確認番号が見えます。キャンセルすると空きに戻ります。</li>
+</ol>
+<p>各事業・店が、追加事項として自分で追加・変更できる形です。追加した内容が回答と判定に反映されます。</p>
 <h3 id="m-guest">客側の使い方</h3>
 <ol>
 <li>希望日、希望時間、人数、コースを入れます。</li>
@@ -329,8 +355,11 @@ function judge(s,g,bookings){
   if(g.withPet&&!s.petsOk)return{status:"ng",reason:"ペット同伴は受け付けていないため取れません",slot:slotStart};
   if(g.byob&&!s.byobOk)return{status:"ng",reason:"持ち込みは受け付けていないため取れません",slot:slotStart};
   if(g.allergy&&s.allergyHandoff)return{status:"wait",reason:"アレルギーの相談があるため、希望受付として店が確認します",slot:slotStart};
-  var used=bookings.filter(function(b){return b.date===g.date&&b.slot===slotStart;}).reduce(function(a,b){return a+b.party;},0);
-  if(used+g.party>s.seats)return{status:"ng",reason:"その時間枠は満席のため取れません（確定済み "+used+"人／席数 "+s.seats+"人）",slot:slotStart,alt:findAlt(s,g,bookings)};
+  var seatCap=s.seats;
+  if(s.seatCaps&&g.seatType&&s.seatCaps[g.seatType]!=null)seatCap=s.seatCaps[g.seatType];
+  if(g.seatType==="counter"&&s.counterMax&&g.party>s.counterMax)return{status:"ng",reason:"カウンターは1組"+s.counterMax+"名までです。その人数では取れません",slot:slotStart};
+  var used=bookings.filter(function(b){return b.date===g.date&&b.slot===slotStart&&(!g.seatType||b.seatType===g.seatType);}).reduce(function(a,b){return a+b.party;},0);
+  if(used+g.party>seatCap)return{status:"ng",reason:"その時間枠は満席のため取れません（確定済み "+used+"人／その席の席数 "+seatCap+"人）",slot:slotStart,alt:findAlt(s,g,bookings)};
   return{status:"ok",reason:"予約が取れます",slot:slotStart,used:used};
 }
 function findAlt(s,g,bookings){
@@ -377,15 +406,35 @@ if(typeof module!=="undefined"&&module.exports){module.exports={judge:judge,find
 
 if(typeof document!=="undefined"){
 var bookings=[],seq=0;
+var menuItems=[
+ {name:"通常コース",price:4500,desc:"前菜、メイン、デザート。量は普通。辛さなし。初めての人におすすめ",descEn:"Starter, main and dessert. Regular portion, not spicy. Good for first-time guests."},
+ {name:"プレミアムコース",price:8000,desc:"前菜2種、メイン2種、デザート。量は多め。記念日におすすめ",descEn:"Two starters, two mains and dessert. Large portion. Good for anniversaries."},
+ {name:"本日のおすすめ",price:1800,desc:"店がその日に決める一品。材料は店で確認してください",descEn:"Today's special. Please ask the restaurant about ingredients."}
+];
+function renderMenu(){
+  document.getElementById("menuEditor").innerHTML=menuItems.map(function(m,i){
+    return "<div class='grid'><div><label>商品"+(i+1)+" 名前</label><input type='text' id='menuName"+i+"' value='"+m.name+"'></div>"+
+    "<div><label>価格（円）</label><input type='number' id='menuPrice"+i+"' value='"+m.price+"'></div>"+
+    "<div><label>説明（内容・材料・辛さ・量・おすすめ）</label><input type='text' id='menuDesc"+i+"' value='"+m.desc+"'></div>"+
+    "<div><label>説明 English</label><input type='text' id='menuDescEn"+i+"' value='"+m.descEn+"'></div></div>";
+  }).join("");
+}
+function readMenu(){menuItems=menuItems.map(function(m,i){return{name:val("menuName"+i),price:num("menuPrice"+i),desc:val("menuDesc"+i),descEn:val("menuDescEn"+i)};});}
+function renderLayout(){
+  document.getElementById("layoutView").innerHTML="レイアウト：カウンター "+num("seatCounter")+"席 ／ テーブル "+num("seatTable")+"席 ／ 個室 "+num("seatPrivate")+"席。空きは確定済み予約を引いて判定します。";
+}
+
 function val(id){return document.getElementById(id).value;}
 function num(id){return Number(val(id));}
 function chk(id){return document.getElementById(id).checked;}
-function settings(){return{open:val("open"),close:val("close"),closedDay:num("closedDay"),seats:num("seats"),slotMin:num("slotMin"),maxParty:num("maxParty"),course:val("course"),blackStart:val("blackStart"),blackEnd:val("blackEnd"),cancelHours:num("cancelHours"),lastAccept:num("lastAccept"),courseMin:num("courseMin"),tone:val("tone"),langEn:chk("langEn"),allergyHandoff:chk("allergyHandoff"),privateMin:num("privateMin"),courseLead:num("courseLead"),childrenOk:chk("childrenOk"),petsOk:chk("petsOk"),byobOk:chk("byobOk")};}
+function settings(){return{open:val("open"),close:val("close"),closedDay:num("closedDay"),seats:num("seats"),slotMin:num("slotMin"),maxParty:num("maxParty"),course:val("course"),blackStart:val("blackStart"),blackEnd:val("blackEnd"),cancelHours:num("cancelHours"),lastAccept:num("lastAccept"),courseMin:num("courseMin"),tone:val("tone"),langEn:chk("langEn"),allergyHandoff:chk("allergyHandoff"),privateMin:num("privateMin"),courseLead:num("courseLead"),childrenOk:chk("childrenOk"),petsOk:chk("petsOk"),byobOk:chk("byobOk"),counterMax:num("counterMax"),seatCaps:{counter:num("seatCounter"),table:num("seatTable"),private:num("seatPrivate")}};}
+window.cancelBooking=function(i){bookings.splice(i,1);renderBookings();};
 function renderBookings(){
   var el=document.getElementById("bookings");
   if(!bookings.length){el.textContent="まだありません。同じ時間枠は席数の範囲でしか確定しません（二重予約防止）。";return;}
-  el.innerHTML=bookings.map(function(b){return "<span class='tag'>"+b.code+"</span>"+b.date+" "+toTime(b.slot)+" "+b.party+"名";}).join("<br>");
+  el.innerHTML=bookings.map(function(b,i){return "<span class='tag'>"+b.code+"</span>"+b.date+" "+toTime(b.slot)+" "+b.party+"名 "+(b.seatType||"")+" <button class='sub' style='width:auto;padding:4px 10px;margin:0' onclick='cancelBooking("+i+")'>キャンセル</button>";}).join("<br>")+"<br>キャンセルすると、その枠は空きに戻ります。";
 }
+renderMenu();renderLayout();["seatCounter","seatTable","seatPrivate"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLayout);});
 var d=new Date();d.setDate(d.getDate()+1);
 document.getElementById("date").value=d.toISOString().slice(0,10);
 document.getElementById("judgeBtn").addEventListener("click",function(){
@@ -393,7 +442,7 @@ document.getElementById("judgeBtn").addEventListener("click",function(){
   var g={persona:val("persona"),date:val("date"),time:val("time"),party:num("party"),course:val("wantCourse"),allergy:chk("allergy"),seatType:val("seatType"),withChildren:chk("withChildren"),withPet:chk("withPet"),byob:chk("byob")};
   var r=judge(s,g,bookings);
   var code="";
-  if(r.status==="ok"){seq++;code="R"+String(seq).padStart(4,"0");bookings.push({date:g.date,slot:r.slot,party:g.party,code:code});renderBookings();}
+  if(r.status==="ok"){seq++;code="R"+String(seq).padStart(4,"0");bookings.push({date:g.date,slot:r.slot,party:g.party,code:code,seatType:g.seatType});renderBookings();}
   var el=document.getElementById("result");
   el.className="result "+(r.status==="error"?"ng":r.status);el.style.display="block";
   var title=r.status==="ok"?"取れます（確定）":(r.status==="wait"?"希望受付（まだ確定ではありません）":(r.status==="error"?"設定を直してください":"取れません"));
@@ -401,6 +450,10 @@ document.getElementById("judgeBtn").addEventListener("click",function(){
   if(val("guestQ")==="parking")extra="<p><strong>質問への答え：</strong>"+val("parking")+"</p>";
   if(val("guestQ")==="payment")extra="<p><strong>質問への答え：</strong>"+val("payment")+"</p>";
   if(val("guestQ")==="faq")extra="<p><strong>質問への答え：</strong>"+val("faqQ")+" → "+val("faqA")+"</p>";
+  readMenu();
+  var mq=val("guestQ");
+  if(mq.indexOf("menu")===0&&mq!=="menuX"){var mi=menuItems[Number(mq.slice(4))-1];extra="<p><strong>質問への答え：</strong>"+mi.name+"は"+mi.price.toLocaleString()+"円です。"+(g.persona==="foreign"?mi.descEn:mi.desc)+"</p>";}
+  if(mq==="menuX")extra="<p><strong>質問への答え：</strong>価格表にないため、店へつないで確認します。勝手に答えません。</p>";
   el.innerHTML="<div class='big'>"+title+"</div><p>"+r.reason+"</p><p><strong>客への返信：</strong>"+val("shopPhrase")+"。"+replyText(s,g,r,code)+"</p>"+extra+(r.alt&&r.status==="ng"?"<p>代替時間の提案："+r.alt+"</p>":"")+"<p class='small'><span class='tag'>テスト</span>追加した決まり（個室"+num("privateMin")+"名から、コース"+num("courseLead")+"日前まで、子連れ"+(chk("childrenOk")?"可":"不可")+"、ペット"+(chk("petsOk")?"可":"不可")+"、持ち込み"+(chk("byobOk")?"可":"不可")+"）で判定しました。例外対応："+val("exceptionNote")+"</p>";
 });
 document.getElementById("resetBtn").addEventListener("click",function(){bookings=[];seq=0;renderBookings();document.getElementById("result").style.display="none";});
