@@ -131,6 +131,51 @@ table.cmp td:nth-child(3)::before{content:"また来て日和　";display:block;
 .sec{margin:16px 0}
 .jcard,.step,.fit{padding:20px 18px}
 }
+
+/* 見やすさ改善 第2弾 2026-12-23（携帯重視・文言と料金は変更なし） */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:96px}
+body{line-break:strict}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;line-height:1.45;text-align:center}
+.top-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;line-height:1.4}
+.kicker{display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:4px;border-radius:99px;background:currentColor;flex:0 0 auto}
+.sec h3,.pc-body h3,.step h3,.jcard h3,.fit h3{font-size:1.18rem;line-height:1.5}
+.sec p,.pc-body p,.step p,.jcard p{line-height:1.8}
+li{line-height:1.75}
+.fit li,.terms li{margin:.5em 0}
+details{margin:14px 0}
+summary{font-size:1.03rem;line-height:1.55}
+details[open] summary{color:#8f1226}
+details p{line-height:1.85}
+.final>p{margin-inline:auto}
+.final .btn{min-width:min(420px,100%)}
+.photo-note{opacity:.95;font-size:.8rem;line-height:1.6}
+.points span{line-height:1.45;text-align:center}
+.btn:focus-visible,.sticky-cta:focus-visible,.top-cta:focus-visible{outline:3px solid #0c7a4b;outline-offset:3px}
+@media(max-width:700px){
+.topbar{gap:10px}
+.brand{font-size:1.08rem;line-height:1.35}
+.top-cta{padding:10px 16px}
+.sec .btn,.final .btn{display:flex;width:100%;margin:16px 0 0;padding:16px 18px;font-size:1.05rem;min-height:58px}
+.hero-copy .btn{min-height:58px}
+.sticky-cta{min-height:58px;display:flex;align-items:center;justify-content:center;line-height:1.4;font-size:1.03rem}
+.photo-card img{height:190px}
+.pc-body{padding:18px}
+.quick div{padding:16px 18px}
+.quick span{font-size:1.02rem;line-height:1.55}
+.fit{padding:20px 18px}
+.incl li{padding:12px 14px;line-height:1.6}
+details{padding:4px 16px}
+summary{min-height:56px}
+footer{line-height:1.8;padding-bottom:8px}
+}
+@media(min-width:560px) and (max-width:700px){.quick{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){
+.brand{font-size:1rem}
+.top-cta{padding-inline:13px;font-size:.92rem}
+.sec{padding-inline:15px}
+.hero-copy{padding-inline:17px}
+}
 </style></head><body>
 <div class="topbar"><div class="brand">また来て<span>日和</span></div><nav><a href="#why">なぜ必要か</a><a href="#problem">こんな悩み</a><a href="#how">しくみ</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a class="top-cta" href="https://repeat-ai.sanuki-trading2026.workers.dev/#diagnosis" data-metric="homepage_diagnosis_click">無料診断</a></nav></div>
 <div class="wrap">
