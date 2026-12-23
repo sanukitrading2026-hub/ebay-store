@@ -56,6 +56,25 @@ table.cmp th{background:#fff1e6}table.cmp td:last-child{font-weight:700}
 .final .kicker{color:#ffd166}.final h2{color:#fff}
 @media(max-width:700px){.journey{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}table.cmp th,table.cmp td{padding:10px;font-size:.94rem}.topbar nav{display:flex}.topbar nav a:not(.top-cta){display:none}}
 @media(max-width:700px){.sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:#c8102e;color:#fff;text-align:center;font-weight:900;text-decoration:none;border-radius:999px;padding:16px;box-shadow:0 14px 32px rgba(122,18,36,.35)}body{padding-bottom:84px}.quick{grid-template-columns:1fr 1fr}}{.hero-photo{min-height:500px}.hero-copy{padding:32px 24px}.terms{padding:18px 24px}.sec{padding:26px 20px}.topbar{margin:10px 12px 0}.topbar nav{display:none}body{font-size:16.5px}}
+
+/* 携帯料金欄の途切れ修正 2026-12-23 */
+.price-box>*{min-width:0}
+@media(max-width:700px){
+.wrap{padding:12px}
+.sec{padding:24px 16px}
+.price-box{flex-direction:column;align-items:stretch;gap:16px;padding:24px 18px}
+.price-box>*{width:100%;max-width:100%}
+.amount{font-size:clamp(30px,9.5vw,42px);overflow-wrap:anywhere}
+.per{overflow-wrap:anywhere}
+.price-box p,.price-box li{overflow-wrap:anywhere}
+.price-box ul{padding-left:1.2em}
+.incl{grid-template-columns:1fr}
+.incl li{min-width:0}
+.price-box .btn{display:block;text-align:center;margin-right:0;max-width:100%}
+.two,.steps,.photo-grid{grid-template-columns:1fr}
+.quick{grid-template-columns:1fr}
+table.cmp th,table.cmp td{overflow-wrap:anywhere}
+}
 </style></head><body>
 <div class="topbar"><div class="brand">また来て<span>日和</span></div><nav><a href="#problem">こんな悩み</a><a href="#how">しくみ</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a class="top-cta" href="https://repeat-ai.sanuki-trading2026.workers.dev/#diagnosis" data-metric="homepage_diagnosis_click">無料診断</a></nav></div>
 <div class="wrap">
