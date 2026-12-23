@@ -89,6 +89,48 @@ img{max-width:100%}
 table.cmp th,table.cmp td{padding:8px;font-size:.88rem}
 .topbar{padding:10px 14px}
 }
+
+/* 見やすさ改善 2026-12-23（社長許可「よくしてもかまんぞ」） */
+/* 日本語の文節で改行し、見出しの孤立した1文字を減らす（対応ブラウザのみ、他は従来どおり） */
+h1,h2,h3,p,li,summary,.lead,.mock{word-break:auto-phrase}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.sec>p{max-width:44em}
+.lead{max-width:38em}
+.kicker{font-size:.85rem;letter-spacing:.18em}
+/* カードごとに色を変えて、どこを見ているか分かりやすく */
+.quick div:nth-child(1){border-top-color:#c8102e}.quick div:nth-child(2){border-top-color:#e8930c}
+.quick div:nth-child(3){border-top-color:#0c7a4b}.quick div:nth-child(4){border-top-color:#7a3b8f}
+.quick div:nth-child(2) b{color:#b96f04}.quick div:nth-child(3) b{color:#0c7a4b}.quick div:nth-child(4) b{color:#7a3b8f}
+.steps .step{border-top:5px solid #c8102e}
+.steps .step:nth-child(2){border-top-color:#e8930c}.steps .step:nth-child(2) .num{color:#b96f04}
+.steps .step:nth-child(3){border-top-color:#0c7a4b}.steps .step:nth-child(3) .num{color:#0c7a4b}
+.steps .step:nth-child(4){border-top-color:#7a3b8f}.steps .step:nth-child(4) .num{color:#7a3b8f}
+/* FAQは押しやすく、開いていることが分かる形に */
+details{padding:6px 20px}
+summary{min-height:52px;display:flex;align-items:center;gap:10px;list-style:none;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#ffe9d6;color:#c8102e;font-weight:900;display:flex;align-items:center;justify-content:center}
+details[open]{background:#fffaf3;border-color:#f0c9b8}
+details[open] summary::after{content:"－";background:#c8102e;color:#fff}
+details p{margin:2px 0 16px;max-width:44em}
+@media(max-width:700px){
+/* 比較表：3列の窮屈な表を、項目ごとのカードに積み替える */
+table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+table.cmp{background:transparent;overflow:visible}
+table.cmp tr:first-child{display:none}
+table.cmp tr{background:#fff;border:1px solid #f3d7cf;border-radius:18px;padding:14px 16px;margin:0 0 12px;box-shadow:0 8px 22px rgba(122,18,36,.08)}
+table.cmp td{border-bottom:0;padding:5px 0;font-size:1rem;line-height:1.65}
+table.cmp td:first-child{font-size:1.08rem;color:#8f1226;padding-bottom:8px;border-bottom:2px solid #ffe3d3;margin-bottom:6px}
+table.cmp td:nth-child(2)::before{content:"今のまま／他社　";display:block;font-size:.8rem;font-weight:900;letter-spacing:.06em;color:#a85a08}
+table.cmp td:nth-child(3){background:#e7f6ee;border-radius:12px;padding:10px 12px;margin-top:8px}
+table.cmp td:nth-child(3)::before{content:"また来て日和　";display:block;font-size:.8rem;font-weight:900;letter-spacing:.06em;color:#0c7a4b}
+/* 最初の画面のボタンは横いっぱいで押しやすく */
+.hero-copy .btn{display:block;text-align:center;margin:12px 0 0;padding:16px 20px;font-size:1.05rem}
+.points span{padding:8px 14px}
+.sec{margin:16px 0}
+.jcard,.step,.fit{padding:20px 18px}
+}
 </style></head><body>
 <div class="topbar"><div class="brand">また来て<span>日和</span></div><nav><a href="#why">なぜ必要か</a><a href="#problem">こんな悩み</a><a href="#how">しくみ</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a class="top-cta" href="https://repeat-ai.sanuki-trading2026.workers.dev/#diagnosis" data-metric="homepage_diagnosis_click">無料診断</a></nav></div>
 <div class="wrap">
