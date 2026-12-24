@@ -259,6 +259,21 @@ body{padding-bottom:80px}
 @media(max-width:380px){
 .topbar nav a{font-size:.9rem;padding:8px 10px}
 }
+
+/* 契約前後の流れ 2026-12-24 */
+.flow-list{display:grid;gap:14px;margin:22px 0;padding:0;list-style:none;counter-reset:flow}
+.flow-list li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:#fff7ee;border:2px solid #f6ddcf;border-radius:20px;padding:20px}
+.flow-list li::before{counter-increment:flow;content:counter(flow);width:44px;height:44px;border-radius:50%;background:#c8102e;color:#fff;font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.flow-list h3{margin:4px 0 6px}.flow-list p{margin:0}
+.benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.benefit{background:#e7f6ee;border:2px solid #0c7a4b;border-radius:20px;padding:20px}
+.benefit h3{margin:0 0 8px;color:#075c38}.benefit p{margin:0}
+.safe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.safe{background:#fff;border:2px solid #ead9d2;border-top:5px solid #0c7a4b;border-radius:20px;padding:20px}
+.safe h3{margin:0 0 8px}.safe p{margin:0}
+.csv-example{background:#2a151c;color:#fff;border-radius:16px;padding:16px;overflow-x:auto;font-size:.92rem;line-height:1.7}
+.csv-example code{white-space:pre}
+@media(max-width:700px){.flow-list li{grid-template-columns:44px 1fr;gap:12px;padding:18px 16px}.flow-list li::before{width:38px;height:38px}.benefit-grid,.safe-grid{grid-template-columns:1fr}}
 </style></head><body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><div class="brand">また来て<span>日和</span></div><nav aria-label="ページ内メニュー"><a href="#why">なぜ必要か</a><a href="#problem">こんな悩み</a><a href="#how">仕組み</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="check/">無料チェック記事</a><a class="top-cta" href="https://repeat-ai.sanuki-trading2026.workers.dev/#diagnosis" data-metric="homepage_diagnosis_click">無料診断</a></nav></header>
@@ -329,6 +344,43 @@ body{padding-bottom:80px}
 <div class="fit good"><h3>◎ 向いている店</h3><ul><li>地元のお客さまが多い店</li><li>再来店で売上が決まる店</li><li>営業時間・価格の掲載がばらばらな店</li></ul></div>
 <div class="fit bad"><h3>△ 向いていないかもしれない店</h3><ul><li>観光客が中心で、再来店が少ない店</li><li>客の連絡先と同意がまったくない店</li><li>すぐの結果だけを求める店</li></ul></div>
 </div><p>迷ったら、まず無料診断で合うかどうかを確かめてください。</p><p><a class="btn" style="background:#c8102e;color:#fff" href="https://repeat-ai.sanuki-trading2026.workers.dev/#diagnosis" data-metric="homepage_diagnosis_click">無料診断をする</a></p></div>
+
+
+<div class="sec" id="flow"><div class="kicker" aria-hidden="true">After you click</div><h2>クリックした後、<span class="accent">どう進むのか。</span></h2>
+<p>いきなり契約にはなりません。まず無料診断でお店に合うかを見て、内容と料金に納得してから申し込む流れです。契約後は、店の情報をそろえ、客を登録し、案内とクーポンを作り、毎月の結果表で確かめる、という順番で使えます。</p>
+<h3>契約までの流れ</h3>
+<ol class="flow-list">
+<li><div><h3>無料診断をする</h3><p>業種・地域・月の新規客数・客単価・再来店率・休眠客数・店情報の整い具合を入れます。ログインなしで、診断スコアと再来店の取りこぼし見込みが分かります。見込みは入れた数字からの仮定計算です。</p></div></li>
+<li><div><h3>内容と料金を確認する</h3><p>現在提供中なのは通常プラン月額14,800円（税込）・初期費用なしです。申込前に、料金・解約・返金の条件を画面で確認できます。合わなければ、ここで終わりで構いません。</p></div></li>
+<li><div><h3>無料アカウントを作る</h3><p>メールとパスワードで店のアカウントを作ります。アカウント作成だけでは課金されません。</p></div></li>
+<li><div><h3>申込画面で条件に同意して、カードで支払う</h3><p>申込時に初回課金、その後は毎月自動更新・自動課金です。カード情報は決済会社Stripeが扱い、また来て日和では保存しません。</p></div></li>
+<li><div><h3>ログインして、店の公式情報を登録する</h3><p>店名・住所・電話・営業時間・定休日・価格・特典など、店が承認した情報だけを入れます。その情報で紹介ページとFAQを作り、他の掲載との食い違いを見つけて、直すための文を用意します。</p></div></li>
+<li><div><h3>客CSVを取り込む</h3><p>見本CSVをダウンロードして、客ID・名前・連絡先・同意・最終来店日・来店回数・累計金額を入れて取り込みます。Excelで作った表はCSV形式で保存してから取り込みます。取り込むと初回・再来店・常連・休眠に自動で分かれます。</p></div></li>
+<li><div><h3>案内とクーポンを作る</h3><p>案内は、同意した客だけに、月2回まで作れます。停止リンクを必ず入れ、停止した客には次から案内を作りません。現在は案内文とクーポンを作成して書き出す形で、送信は店が使っている送信手段で行います。</p></div></li>
+<li><div><h3>クーポンの使用を記録する</h3><p>客がクーポンを使ったら、使用と金額を記録します。クーポンを使わない来店や売上は自動では分からないため、記録した分だけが結果表に出ます。</p></div></li>
+<li><div><h3>毎月の結果表を見る</h3><p>客の分類、案内の件数、クーポン使用、クーポンで確認できた再来店・紹介の売上を毎月見られます。数字を見て、次にどの客へ案内するか、特典をどうするかを決められます。</p></div></li>
+</ol>
+<h3>契約したら、どんな得があるのか</h3>
+<div class="benefit-grid">
+<div class="benefit"><h3>店情報の食い違いが減る</h3><p>営業時間・定休日・価格などを店が承認した情報にそろえ、他の掲載との違いを見つけて直す文を用意します。外部の掲載サイト自体は書き換えられないため、貼り直す文を使って直します。</p></div>
+<div class="benefit"><h3>同意した客へ案内を作れる</h3><p>忙しい営業中でも、同意済みの客だけに月2回まで、停止リンク付きの案内文とクーポンを用意できます。しつこくならない形で、思い出してもらうきっかけを作れます。</p></div>
+<div class="benefit"><h3>再来店と売上を見られる</h3><p>クーポンの使用を記録すると、どのくらい戻ってきて、いくら使ったかが見えます。効いているかどうかを感覚ではなく数字で確かめられます。</p></div>
+<div class="benefit"><h3>毎月の結果表で次を決められる</h3><p>初回・再来店・常連・休眠の客数と、クーポンで確認できた売上を見て、次に声をかける客や特典を決められます。</p></div>
+</div>
+<h3>客CSVの入れ方</h3>
+<p>列はこの形です。同意した客だけ「同意」を1にしてください。同意していない客、停止した客には案内を作りません。</p>
+<div class="csv-example"><code>id,name,contact,consent,last_visit,visits,total_spend
+1,山田さん,yamada@example.com,1,2026-12-01,3,15000</code></div>
+<p>日本語の見出し、Excelからの貼り付け、和暦などにも対応しています。客は1店舗あたり20,000人まで登録できます。</p>
+<h3>セキュリティとプライバシー</h3>
+<div class="safe-grid">
+<div class="safe"><h3>客リストは店ごと</h3><p>客リストは店ごとに分かれ、他の店から見えない形にしています。案内は同意した客だけに作り、停止した客は古いCSVを取り込み直しても同意ありに戻りません。</p></div>
+<div class="safe"><h3>カード情報は保存しない</h3><p>カード決済はStripeが扱います。また来て日和ではカード番号を保存しません。</p></div>
+<div class="safe"><h3>パスワードとログインの守り</h3><p>パスワードは読めない形で保存し、ログインの失敗が続くと一時的に止めます。店の削除やパスワード変更では、現在のパスワードの確認をします。</p></div>
+<div class="safe"><h3>書き出しと削除ができる</h3><p>店のデータは書き出せます。客1人の削除や店の削除もできます。解約はいつでも申し込め、解約金はかかりません。次回更新日時の直前まで使え、翌月の課金はございません。日割り返金の対象とはなりません。</p></div>
+</div>
+<p>表示・来店・売上の増加が見られなかった場合につきましては、返金の対象外となります。こちらの不具合で全く使えなかった期間、重複課金、誤課金は確認できた分を返金します。</p>
+<p><a class="btn" style="background:#c8102e;color:#fff" href="https://repeat-ai.sanuki-trading2026.workers.dev/#diagnosis" data-metric="homepage_diagnosis_click">無料診断をする</a></p></div>
 
 <div class="sec" id="price"><div class="kicker" aria-hidden="true">Price</div><h2>料金は、<span class="accent">シンプルに。</span></h2>
 <div class="price-box"><div><div class="amount">月額14,800円</div><div class="per">税込・初期費用なし／1日あたり約490円</div></div>
