@@ -1,13 +1,13 @@
 {
   "_note": "ホームページの「買った方の声」。eBay の評価ページ（出品者として受け取った評価）から本物だけを写す。名前は伏せ字（最初と最後の1字）。自動の「評価の更新」が新しくする。",
-  "asOf": "2026-12-25",
-  "feedbackScore": 121,
+  "asOf": "2026-12-27",
+  "feedbackScore": 122,
   "positivePercent": "100%",
   "positive12m": 145,
   "topRated": true,
   "reviews": [
+    {"text": "Sanuki Trading made the nice list again! My Japanese Pokémon Future Flash booster box arrived exactly as described, with the shrink wrap intact and the corners in great shape. Communication was clear and friendly, shipping was prompt, and the careful packaging was worth every penny of my $20 shipping fee.", "who": "n***t", "item": "Pokemon Future Flash Booster Box sv4M"},
     {"text": "Brilliant seller! Fast delivery, great communication and exactly as described! 5 stars!", "who": "l***2", "item": "Trafalgar Law DXF Jeans Freak Vol.4 Figure"},
-    {"text": "Amazing service and very responsive", "who": "a***8", "item": "Sylveon ex SAR 130/103 M6a 30th Celebration"},
-    {"text": "Extremely good communication. Postage was very quick. They even sent it via EMS as I needed it by a specific date.", "who": "p***e", "item": "Eevee & Snorlax GX Tag Bolt PSA 10"}
+    {"text": "Amazing service and very responsive", "who": "a***8", "item": "Sylveon ex SAR 130/103 M6a 30th Celebration"}
   ]
 }
