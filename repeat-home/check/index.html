@@ -154,6 +154,18 @@ th[scope="row"]{width:100%;background:transparent;border-bottom:2px solid #ffe3d
 <p>そろえたら、次は「しばらく来ていないお客さま」が何人いるかを数える番です。掲載の食い違いと休眠客の人数は、どちらも無料診断で数えられます。</p>
 </div>
 
+<div class="sec" id="year-end-hours">
+<div class="kicker" aria-hidden="true">Year-end hours</div>
+<h2>年末年始の営業時間、<span class="accent">Google・予約サイト・店頭で同じですか</span></h2>
+<p>年末年始は、普段の営業時間と違う日が続きます。どこか1か所だけ古いままだと、「営業中と書いてあったのに閉まっていた」となり、せっかく来ようとした方がそのまま離れてしまいます。休みに入る前に、次の3つだけ見てください。</p>
+<div class="rules">
+<div class="rule"><h3>①特別営業時間を日付で入れる</h3><p>Googleビジネスプロフィールに、年末年始の日付ごとの営業時間・休業日を入れます。普段の営業時間を書き換えるのではなく、特別営業として分けて入れると、年明けに戻し忘れが減ります。</p></div>
+<div class="rule"><h3>②予約サイト・SNSも同じ日付にする</h3><p>予約サイト、グルメサイト、SNSのプロフィールと固定投稿、店頭の貼り紙で、休む日と開ける日が同じになっているか見ます。1か所でも違うと、お客さまにはどちらが正しいか分かりません。</p></div>
+<div class="rule"><h3>③年明けに戻す日を決めておく</h3><p>特別営業の表示をいつ外すか、通常の営業時間へいつ戻すかを先に決めておきます。戻し忘れると、開いているのに「休み」と表示されたままになります。</p></div>
+</div>
+<p>掲載をそろえたら、次は年明けに「しばらく来ていないお客さま」が何人いるかを数える番です。最終来店から90日空いた方と常連の方を分けると、声をかける相手が見えてきます。</p>
+</div>
+
 <div class="sec" id="second-visit">
 <div class="kicker" aria-hidden="true">Hair salon</div>
 <h2>美容室で2回目が来ないとき、<span class="accent">まず3つに分けて数えます</span></h2>
@@ -197,5 +209,5 @@ th[scope="row"]{width:100%;background:transparent;border-bottom:2px solid #ffe3d
 </main>
 <footer>また来て日和　見つけてもらう、また来てもらう仕組み。Sanuki Trading<br><a href="../">また来て日和トップへ戻る</a></footer>
 </div>
-<script>(function(){var endpoint='https://repeat-ai.sanuki-trading2026.workers.dev/api/metric';function metric(event){try{var data=JSON.stringify({event:event});if(navigator.sendBeacon){navigator.sendBeacon(endpoint,new Blob([data],{type:'application/json'}));}else{fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:data,keepalive:true});}}catch(e){}}metric('homepage_view');document.querySelectorAll('[data-metric]').forEach(function(el){el.addEventListener('click',function(){metric(el.dataset.metric);});});})();</script>
+<script>(function(){var endpoint='https://repeat-ai.sanuki-trading2026.workers.dev/api/metric';function metric(event){try{if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;var data=JSON.stringify({event:event});if(navigator.sendBeacon){navigator.sendBeacon(endpoint,new Blob([data],{type:'application/json'}));}else{fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:data,keepalive:true});}}catch(e){}}metric('homepage_view');document.querySelectorAll('[data-metric]').forEach(function(el){el.addEventListener('click',function(){metric(el.dataset.metric);});});})();</script>
 </body></html>
