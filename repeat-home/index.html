@@ -371,6 +371,8 @@ html{scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .decided td:nth-child(2){min-width:118px}.decided tr.ours td{background:#e7f6ee;font-weight:700}
 .decided .note{font-size:.92rem;color:#5f3a43;line-height:1.8}
 @media(max-width:700px){.decided .pain-grid,.decided .work-grid,.decided .plan-grid2{grid-template-columns:1fr}.cta-btn{width:100%;min-height:58px}.decided table{min-width:680px;font-size:.9rem}.decided th,.decided td{padding:10px}}
+/* 2026-12-30 画像直し：携帯では冒頭写真を背景に潰さず、横長写真として見せる */
+@media(max-width:700px){.hero-photo{flex-direction:column;align-items:stretch}.hero-photo img.bg{position:relative;inset:auto;width:100%;height:230px;object-fit:cover;object-position:62% 50%;display:block}.hero-photo::after{display:none}.hero-copy{background:linear-gradient(160deg,#2a0a12,#4a0d1c)}}
 </style></head><body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><div class="brand">また来て<span>日和</span></div><p class="brand-sub2" style="margin:2px 0 8px;font-size:1.08rem;font-weight:800;line-height:1.6">飲食店・美容室・整体のための、公式情報の食い違いを確認し、直すための貼り直し用の文を用意し、同意したお客さまへ再来店の案内を作る仕事です。</p><nav aria-label="ページ内メニュー"><a href="#problem">こんな悩み</a><a href="#how">仕組み</a><a href="#decided-plans">料金</a><a href="#free-diagnosis">無料診断で分かること</a><a href="#faq">よくある質問</a><a href="check/">無料チェック記事</a><a href="https://repeat-ai.sanuki-trading2026.workers.dev/?intent=inquiry#feedback" data-metric="homepage_inquiry_click" data-cta="nav">お問い合わせ</a><a href="https://repeat-ai.sanuki-trading2026.workers.dev/#login" style="background:#a30f2a;color:#fff;border-radius:999px;padding:10px 18px;font-weight:900;white-space:nowrap">マイページ（ログイン）</a></nav></header>
