@@ -1,0 +1,27 @@
+# また来て日和
+
+> また来て日和は、飲食店・美容室・整体など既存客の連絡先を持つ店舗向けの再来店支援サービスです。公式情報の食い違い確認、お客様情報の整理、しばらく来ていない方の見直し、同意したお客様への案内文作成（月2回まで）を行います。送信はお店が行います。有料受付は停止中で、無料診断とお問い合わせを受け付けています。
+
+## 対象店舗
+- 客単価8,000円以上、既存客名簿1,000〜5,000件が目安
+- 設定や運用をする人がいない店舗
+- 安い道具を自分で使える店舗、送信代行・口コミ対応・広告が欲しい店舗には合いません
+
+## 料金（開始時予定・有料受付は停止中）
+- 基本: 月22,800円（税込・登録客1,000人まで）
+- 標準: 月24,800円（税込・登録客2,000人まで）
+- しっかり: 月29,800円（税込・登録客3,000人まで）
+- 初期設定費なし、解約金なし、縛りなし。客数追加は1,000人ごとに月1,500円（登録客は1店舗5,000人まで）
+
+## 提供範囲外
+- 来店・売上の保証、口コミ返信文、投稿文、送信代行、LINE自動送信、外部サイトの書き換え
+
+## 主要ページ
+- [トップ](https://repeat-ai.sanuki-trading2026.workers.dev/): サービス内容、プラン、他社比較、返金条件
+- [無料診断](https://repeat-ai.sanuki-trading2026.workers.dev/diagnosis): ログインなし・無料、契約にはなりません
+- [お問い合わせ](https://repeat-ai.sanuki-trading2026.workers.dev/contact?intent=inquiry)
+- [契約したい（案内希望）](https://repeat-ai.sanuki-trading2026.workers.dev/contact?intent=contract): 有料受付開始の案内希望として受け付けます
+- [資料PDF](https://repeat-ai.sanuki-trading2026.workers.dev/material.pdf)
+- [ストレスチェック準備](https://repeat-ai.sanuki-trading2026.workers.dev/stress-check): 準備表・期限見張り・委託先記録のみ。実施代行ではありません
+- [専用ホームページ](https://sanukitrading2026-hub.github.io/ebay-store/repeat-home/)
+- [チェックページ](https://sanukitrading2026-hub.github.io/ebay-store/repeat-home/check/)
